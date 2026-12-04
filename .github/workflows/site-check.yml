@@ -1,7 +1,7 @@
 name: Site check
 
 # Builds the Astro site and runs every test on each pull request.
-# Deploys nothing and changes no Pages setting (deploy is ticket #33).
+# Deploys nothing; deploy.yml deploys main.
 
 on:
   pull_request:
@@ -44,9 +44,8 @@ jobs:
       - name: Build
         run: npm run build
 
-      # Ticket #33 adds --strict, so that no address is still pending.
       - name: Parity with the live site
-        run: npm run parity
+        run: npm run parity -- --strict
 
       - name: Feed validator
         run: command -v xmllint || (sudo apt-get update && sudo apt-get install -y libxml2-utils)

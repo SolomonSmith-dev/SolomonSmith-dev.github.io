@@ -2,6 +2,8 @@ name: Weekly activity
 
 # Rebuilds src/data/activity.json and src/data/activity_log.json from the GitHub API
 # and commits them to the branch it runs on. Only those two files are touched.
+# On main it then starts deploy.yml: a commit made with the workflow token
+# starts no workflow, but a workflow_dispatch event does.
 on:
   schedule:
     - cron: "0 15 * * 1" # Monday 15:00 UTC: 08:00 PDT, 07:00 PST
@@ -13,7 +15,7 @@ on:
 
 permissions:
   contents: write
-  pages: write
+  actions: write # start deploy.yml with workflow_dispatch
 
 concurrency:
   group: weekly-activity
@@ -38,8 +40,8 @@ jobs:
         run: python3 scripts/activity.py ${WEEK_START:+--week-start "$WEEK_START"}
 
       - name: Commit data
+        id: commit
         env:
-          GH_TOKEN: ${{ github.token }}
           WEEK: ${{ steps.build.outputs.week_start }}
         run: |
           git add src/data/activity.json src/data/activity_log.json
@@ -51,7 +53,10 @@ jobs:
               -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
               commit -m "Weekly activity: week of $WEEK"
           git push origin "HEAD:$GITHUB_REF_NAME"
-          if [ "$GITHUB_REF_NAME" = main ]; then
-            gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent \
-              || echo "Pages build request failed; the push should still trigger one"
-          fi
+          echo "committed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Deploy the new data
+        if: steps.commit.outputs.committed == 'true' && github.ref_name == 'main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy.yml --repo "$GITHUB_REPOSITORY" --ref main
