@@ -1,0 +1,20 @@
+---
+// The one analytics slot: Cloudflare Web Analytics, which sets no cookie and
+// needs no consent banner. Off until a site token is set in src/site.ts.
+import {site} from '../site';
+
+// SITE_ANALYTICS_TOKEN replaces the configured token for one build (the tests
+// use it). `astro dev` never sends anything.
+const token = (process.env.SITE_ANALYTICS_TOKEN ?? site.analyticsToken).trim();
+---
+
+{
+  token && import.meta.env.PROD && (
+    <script
+      is:inline
+      type="module"
+      src="https://static.cloudflareinsights.com/beacon.min.js"
+      data-cf-beacon={JSON.stringify({token})}
+    />
+  )
+}

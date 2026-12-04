@@ -10,6 +10,9 @@ export const site = {
   linkedin: 'https://linkedin.com/in/solomonsmithdev',
   resumePdf: '/assets/resume/SolomonSmithResume.pdf',
   feed: '/feed.xml',
+  // Cloudflare Web Analytics site token. Empty means off: no analytics script
+  // is built. It is public (every page shows it), so it belongs here.
+  analyticsToken: '' as string,
 } as const;
 
 export const nav: ReadonlyArray<{label: string; href: string}> = [

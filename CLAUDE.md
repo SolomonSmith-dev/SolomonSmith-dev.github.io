@@ -160,6 +160,14 @@ When `graphify-out/graph.json` exists, answer codebase questions with `graphify 
 - Data: `src/data/` (activity, activity log, featured numbers, log notes). Jekyll reads the same files through `data_dir` until #33.
 - Parity: `npm run parity` after a build checks `scripts/parity-manifest.json`: every live address and required file, the redirects, the sitemap, the feed, and no repo file (a new file under `assets/` needs a line in `files`). `pending` lists pages whose ticket has not landed; remove an entry when its page is built. `npm run parity -- --strict` ignores `pending` (ticket #33).
 - `/redirects.json` is not built: nothing was found that reads it.
+- Page titles use `Page: Solomon Smith` (the Jekyll site used `Page | Solomon Smith`).
+
+## Astro site: analytics (#32)
+
+- Provider: Cloudflare Web Analytics (Solomon, 2026-12-04, recorded on issue #32). Free, no cookies, no consent banner.
+- To turn it on: put the site token in `analyticsToken` in `src/site.ts` and build. The token is in the JS snippet under Web Analytics, Manage site, in the Cloudflare dashboard. It is public. While it is empty, no analytics script is built.
+- The slot is `src/components/Analytics.astro`, in the head of `Base.astro`. `astro dev` never loads it. `SITE_ANALYTICS_TOKEN=... npm run build` replaces the token for one build.
+- The old Plausible tag of the Jekyll layout was not carried over.
 
 <!-- ASTRYX:START -->
 Astryx v0.7.18 · 174 components
