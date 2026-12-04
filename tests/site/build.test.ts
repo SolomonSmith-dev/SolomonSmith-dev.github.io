@@ -54,7 +54,10 @@ describe('PhishGuard page', () => {
     const islands = html.match(/<astro-island\b/g) ?? [];
     expect(islands).toHaveLength(1);
     expect(html).toMatch(/component-url="\/_astro\/ThemeToggle\.[^"]+\.js"/);
-    const externalScripts = html.match(/<script[^>]+src=/g) ?? [];
+    // The analytics script is there once a token is set (analytics.test.ts).
+    const externalScripts = (html.match(/<script[^>]+src=[^>]*>/g) ?? []).filter(
+      (tag) => !tag.includes('static.cloudflareinsights.com'),
+    );
     expect(externalScripts).toHaveLength(0);
   });
 
