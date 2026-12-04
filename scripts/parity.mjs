@@ -11,7 +11,7 @@
 // Exit codes: 0 ok, 1 something is missing or leaked, 2 cannot run.
 
 import {existsSync, readFileSync, readdirSync, statSync} from 'node:fs';
-import {join} from 'node:path';
+import {join, relative} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {parseArgs} from 'node:util';
 
@@ -22,19 +22,26 @@ function cannotRun(message) {
   process.exit(2);
 }
 
-const {values} = parseArgs({
-  options: {
-    strict: {type: 'boolean', default: false},
-    dist: {type: 'string', default: here('../dist')},
-    manifest: {type: 'string', default: here('./parity-manifest.json')},
-  },
-});
+function setUp() {
+  try {
+    const {values} = parseArgs({
+      options: {
+        strict: {type: 'boolean', default: false},
+        dist: {type: 'string', default: here('../dist')},
+        manifest: {type: 'string', default: here('./parity-manifest.json')},
+      },
+    });
+    return {...values, list: JSON.parse(readFileSync(values.manifest, 'utf8'))};
+  } catch (error) {
+    cannotRun(error.message);
+  }
+}
 
+const values = setUp();
 const dist = values.dist;
 if (!existsSync(dist)) cannotRun(`no build at ${dist}. Run \`npm run build\` first.`);
 
-const manifest = JSON.parse(readFileSync(values.manifest, 'utf8'));
-const {origin, addresses, files, redirects, notInSitemap, pending} = manifest;
+const {origin, addresses, files, redirects, notInSitemap, pending} = values.list;
 for (const address of pending) {
   if (!addresses.includes(address)) cannotRun(`pending entry ${address} is not in "addresses"`);
 }
@@ -53,11 +60,7 @@ const read = (path) => readFileSync(join(dist, path), 'utf8');
 
 const built = readdirSync(dist, {recursive: true, withFileTypes: true})
   .filter((entry) => !entry.isDirectory())
-  .map((entry) =>
-    join(entry.parentPath, entry.name)
-      .slice(dist.replace(/\/$/, '').length + 1)
-      .replaceAll('\\', '/'),
-  )
+  .map((entry) => relative(dist, join(entry.parentPath, entry.name)).replaceAll('\\', '/'))
   .sort();
 
 // 1. Every live address and required file is there.
