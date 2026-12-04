@@ -109,6 +109,24 @@ describe('parity check', () => {
     expect(text).toContain(path);
   });
 
+  // A copied HTML file is not a page just because of its name.
+  it.each(['assets/images/docs/card/index.html', 'assets/images/page.html', '_astro/page.html'])(
+    'fails on HTML at %s, redirect tag or not',
+    (path) => {
+      for (const body of [stub, '<h1>x</h1>']) {
+        const {code, text} = run({[path]: body});
+        expect(code).toBe(1);
+        expect(text).toContain(`repo file in the build: ${path}`);
+      }
+    },
+  );
+
+  it('fails on a redirect page at an address nobody listed', () => {
+    const {code, text} = run({'elsewhere/index.html': stub});
+    expect(code).toBe(1);
+    expect(text).toContain('/elsewhere/');
+  });
+
   it('allows a post about agents (the doc-name rule is for files, not slugs)', () => {
     const {text} = run({'blog/agents/index.html': '<h1>Agents</h1>'});
     expect(text).not.toContain('repo file');

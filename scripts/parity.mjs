@@ -94,9 +94,10 @@ for (const [from, to] of Object.entries(redirects)) {
   }
 }
 
-// 3. Nothing from the repository is published. This is an allow list: pages,
-// the build's own output under _astro/, and the files named in the manifest.
-// A new file at a fixed address (anything under assets/) needs a manifest line.
+// 3. Nothing from the repository is published. This is an allow list: the files
+// named in the manifest, the build's own output under _astro/, and pages
+// (HTML outside assets/ and _astro/). So a new file at a fixed address, which
+// is anything under assets/, needs a manifest line.
 const BUILD_OUTPUT = new Set('js css woff woff2 png jpg jpeg webp avif gif svg ico'.split(' '));
 // Folders of this repository that must never be a part of the site.
 const REPO_FOLDERS = new Set(
@@ -117,8 +118,10 @@ function isAllowed(path) {
   // repository folder at any depth.
   const folders = extension === 'html' ? parts.slice(0, 1) : parts.slice(0, -1);
   if (folders.some((folder) => REPO_FOLDERS.has(folder.toLowerCase()))) return false;
-  if (listed.has(path) || extension === 'html') return true;
-  return parts.length > 1 && parts[0] === '_astro' && BUILD_OUTPUT.has(extension);
+  if (listed.has(path)) return true;
+  if (parts.length > 1 && parts[0] === 'assets') return false;
+  if (parts.length > 1 && parts[0] === '_astro') return BUILD_OUTPUT.has(extension);
+  return extension === 'html';
 }
 for (const path of built) {
   if (!isAllowed(path)) fail(`repo file in the build: ${path}`);
@@ -142,6 +145,14 @@ if (isFile('sitemap.xml')) {
     const html = read(path);
     if (isStub(html) || isNoindex(html)) continue;
     if (!locations.includes(origin + address)) fail(`sitemap does not list ${address}`);
+  }
+}
+// A page that only sends the visitor on is left out of the sitemap, so it must
+// be one the manifest knows.
+for (const path of built.filter((p) => p.endsWith('.html'))) {
+  const address = addressFor(path);
+  if (isStub(read(path)) && !Object.hasOwn(redirects, address) && !addresses.includes(address)) {
+    fail(`redirect page at an address the manifest does not name: ${address}`);
   }
 }
 
