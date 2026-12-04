@@ -57,7 +57,7 @@ describe('project entries', () => {
     });
   }
 
-  for (const field of ['value', 'label', 'source']) {
+  for (const field of ['value', 'label']) {
     it(`the schema rejects a result with no ${field}`, () => {
       const data = entry('phishguard');
       const result = {...(data.result as Record<string, string>)};
@@ -79,6 +79,24 @@ describe('project entries', () => {
     for (const value of ['608', '57']) {
       expect(projectSchema.safeParse({...data, result: {...result, value}}).success, value).toBe(false);
     }
+  });
+
+  it('take the result source from the evidence row that states the number', () => {
+    for (const slug of SLUGS) {
+      const raw = entry(slug).result as Record<string, string>;
+      expect(Object.keys(raw).sort(), slug).toEqual(['label', 'value']);
+      const {result, evidence} = projectSchema.parse(entry(slug));
+      expect(evidence.filter((row) => row.reproduce === result.source).length, slug).toBeGreaterThan(0);
+    }
+    expect(projectSchema.parse(entry('arda')).result.source).toContain('uv run pytest tests/ -q');
+  });
+
+  it('the schema rejects a second copy of the source, or a number in two rows', () => {
+    const data = entry('arda');
+    const result = data.result as Record<string, string>;
+    expect(projectSchema.safeParse({...data, result: {...result, source: 'x'}}).success).toBe(false);
+    const evidence = data.evidence as {result: string; reproduce: string}[];
+    expect(projectSchema.safeParse({...data, evidence: [...evidence, evidence[0]]}).success).toBe(false);
   });
 
   it('matches whole numbers only', () => {

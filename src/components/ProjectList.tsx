@@ -144,7 +144,8 @@ export function ProjectList({lede, projects}: {lede: string; projects: ListedPro
           {lede}
         </Text>
       </header>
-      <ol {...stylex.props(styles.list)}>
+      {/* Safari VoiceOver drops list semantics when list-style is none. */}
+      <ol role="list" {...stylex.props(styles.list)}>
         {projects.map((p) => (
           <li key={p.slug}>
             <BogolanRule />

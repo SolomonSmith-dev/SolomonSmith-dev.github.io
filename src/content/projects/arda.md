@@ -19,7 +19,6 @@ image:
 result:
   value: "577"
   label: "tests pass offline, with no API keys or network"
-  source: "`uv run pytest tests/ -q` from a clean clone"
 evidence:
   - result: "577 passed, 5 skipped, 582 collected, 29 s"
     reproduce: "`uv run pytest tests/ -q` from a clean clone, no network; the skips need a real `ANTHROPIC_API_KEY`"

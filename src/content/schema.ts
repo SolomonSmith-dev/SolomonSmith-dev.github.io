@@ -18,12 +18,13 @@ const evidenceRow = z.object({
 });
 
 // The one measured result that stands for a project, on the projects list and
-// the home page. `value` is the number alone, `label` finishes the sentence,
-// `source` says what reproduces it. `label` and `source` are inline Markdown.
-const result = z.object({
+// the home page. `value` is the number alone and `label` finishes the sentence.
+// `result.source` (what reproduces the number) is not written in the entry: it
+// is read from the one evidence row that states `value`. `label` and `source`
+// are inline Markdown.
+const result = z.strictObject({
   value: text,
   label: text,
-  source: text,
 });
 
 // A screenshot in assets/img/projects/. Width and height are the file's pixels.
@@ -62,10 +63,19 @@ export const projectSchema = z
     // Markdown shown under the evidence table.
     evidenceNotes: z.string().optional(),
   })
-  // The headline number must also be an evidence row, so the two cannot drift.
-  .refine((p) => p.evidence.some((row) => statesValue(row.result, p.result.value)), {
-    path: ['result', 'value'],
-    message: 'result.value must appear in one of the evidence rows',
+  // The headline number is tied to exactly one evidence row, so the two cannot
+  // drift, and that row supplies its source.
+  .transform((project, ctx) => {
+    const rows = project.evidence.filter((row) => statesValue(row.result, project.result.value));
+    if (rows.length !== 1) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['result', 'value'],
+        message: `result.value must appear in exactly one evidence row, found ${rows.length}`,
+      });
+      return z.NEVER;
+    }
+    return {...project, result: {...project.result, source: rows[0].reproduce}};
   });
 
-export type Project = z.infer<typeof projectSchema>;
+export type Project = z.output<typeof projectSchema>;
