@@ -120,7 +120,8 @@ export function HomeHero({courtrulesUrl}: {courtrulesUrl?: string}) {
         <Text type="large" weight="normal" as="p" display="block">
           Founding Engineer building grounded, fail-closed legal AI at Recursa AI /{' '}
           {courtrulesUrl ? (
-            <Link href={courtrulesUrl} rel="noopener" type="inherit">
+            // Underlined: inside a paragraph, colour alone does not mark a link.
+            <Link href={courtrulesUrl} rel="noopener" type="inherit" hasUnderline>
               CourtRules
             </Link>
           ) : (

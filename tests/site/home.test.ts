@@ -91,7 +91,9 @@ describe('/', () => {
       expect(read(title)).toBe(data.title);
       expect(title?.getAttribute('href')).toBe(`/projects/${slug}/`);
       expect(read(li)).toContain(data.heading);
-      expect(read(li)).toContain(`${data.result.value} ${plain(data.result.label)}.`);
+      // Exactly two paragraphs: the sentence, then the one result line.
+      const paragraphs = [...li.querySelectorAll('p')].map(read);
+      expect(paragraphs).toEqual([data.heading, `${data.result.value} ${plain(data.result.label)}.`]);
     });
   });
 
@@ -122,10 +124,12 @@ describe('/', () => {
   });
 
   it('turns the opening motion off under reduced motion', () => {
-    const css = readdirSync(join(dist, '_astro'))
-      .filter((f) => f.endsWith('.css'))
-      .map((f) => readFileSync(join(dist, '_astro', f), 'utf8'))
-      .join('\n');
+    // Only the stylesheets `/` links to, so CSS the page never loads cannot pass.
+    const hrefs = [...doc().querySelectorAll('link[rel="stylesheet"]')]
+      .map((l) => l.getAttribute('href') ?? '')
+      .filter((h) => h.startsWith('/_astro/'));
+    expect(hrefs.length).toBeGreaterThan(0);
+    const css = hrefs.map((h) => readFileSync(join(dist, h), 'utf8')).join('\n');
     // The opening section itself must carry both rules: an animation by
     // default, and `animation-name: none` under reduced motion.
     const classes = (doc().querySelector('section[aria-labelledby="home-title"]')?.className ?? '').split(/\s+/);
