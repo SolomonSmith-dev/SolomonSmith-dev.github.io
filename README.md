@@ -46,7 +46,7 @@ Open `http://localhost:4000`.
 
 ## Featured numbers
 
-The "Numbers you can re-run" section on the home page is rendered from `_data/featured.json` by `_includes/featured.html` (one include line in `index.md`). Each row holds a value and, for `derived` rows, a read-only `rederive` command that prints it from a committed ref in a source repo under `~/Projects`. `manual` rows (private data) carry an `evidence` sentence instead.
+The "Numbers you can re-run" section on the home page is rendered from `src/data/featured.json` by `_includes/featured.html` (one include line in `index.md`). Each row holds a value and, for `derived` rows, a read-only `rederive` command that prints it from a committed ref in a source repo under `~/Projects`. `manual` rows (private data) carry an `evidence` sentence instead.
 
 ```bash
 python3 scripts/check_featured.py          # exit 0 verified/manual, 1 drift/error, 2 bad data file

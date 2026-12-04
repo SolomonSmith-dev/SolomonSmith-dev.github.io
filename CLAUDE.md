@@ -66,7 +66,7 @@ Replaced the Matrix terminal theme. No terminal motifs, no rain, no katakana, no
 - `blog.md`: post index (layout: page, Liquid for-loop renders posts).
 - `_posts/`: blog posts (Solomon writes these himself -- do not generate unless asked).
 - `404.html`: "Off the menu." 404.
-- `log.md` (`/log/`): weekly activity log, newest first, from `_data/activity_log.json` plus Solomon's notes in `_data/log_notes.yml` (keyed by the week's Monday).
+- `log.md` (`/log/`): weekly activity log, newest first, from `src/data/activity_log.json` plus Solomon's notes in `src/data/log_notes.yml` (keyed by the week's Monday).
 - `_includes/activity-week.html`: renders one week; used by `/log/`.
 - `activity.json` (`/activity.json`): the latest week, published for the profile README workflow.
 - `assets/resume/SolomonSmithResume.pdf`: current downloadable resume.
@@ -110,7 +110,7 @@ Sauron Stack no longer has its own card; it is ARDA's deployment.
 - **Update resume PDF**: `scripts/sync-resume.sh` copies it to `assets/resume/SolomonSmithResume.pdf` (same filename; linked from header-adjacent CTAs, footer, home, resume).
 
 ## Weekly Activity
-- `.github/workflows/weekly-activity.yml` runs Monday 15:00 UTC (and on workflow_dispatch with an optional `week_start`). It runs `scripts/activity.py` and commits only `_data/activity.json` and `_data/activity_log.json` straight to `main` (standing approval for those bot commits only), then requests a Pages build.
+- `.github/workflows/weekly-activity.yml` runs Monday 15:00 UTC (and on workflow_dispatch with an optional `week_start`). It runs `scripts/activity.py` and commits only `src/data/activity.json` and `src/data/activity_log.json` straight to `main` (standing approval for those bot commits only), then requests a Pages build.
 - Never hand-edit those two JSON files. Rerun the workflow for a week instead; it upserts by `week_start`.
 - Token: `ACTIVITY_TOKEN` secret (fine-grained PAT, read-only Metadata, Contents, Pull requests on all repos) adds private repos; without it the run is public only. Private repos are totals only unless listed in `.github/activity-config.json` `private_named`. The script refuses to write if an anonymized repo name appears as a listed repo or link.
 - Commits are counted on default branches, authored by SolomonSmith-dev. Forks are skipped.

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Re-derive the Featured numbers and fail when one has drifted.
 
-Reads _data/featured.json. For each `derived` row it runs the `rederive`
+Reads src/data/featured.json. For each `derived` row it runs the `rederive`
 command with cwd set to the source repo and CLAIM_REF set to the row's `ref`,
 then compares the last non-empty stdout line to `value`. `manual` rows are
 listed and never fail.
@@ -138,7 +138,7 @@ def check_row(r, repo_root, timeout):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Re-derive Featured numbers.")
-    ap.add_argument("--data", default=str(ROOT / "_data" / "featured.json"))
+    ap.add_argument("--data", default=str(ROOT / "src" / "data" / "featured.json"))
     ap.add_argument("--repo-root", default=os.environ.get(
         "CLAIMS_REPO_ROOT", str(Path.home() / "Projects")))
     ap.add_argument("--json", action="store_true", help="print JSON")

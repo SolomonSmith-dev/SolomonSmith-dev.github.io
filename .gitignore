@@ -25,3 +25,6 @@ Thumbs.db
 node_modules/
 dist/
 .astro/
+
+# Python
+__pycache__/

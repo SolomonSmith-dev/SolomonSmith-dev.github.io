@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Build one week of GitHub activity for the portfolio.
 
-Writes _data/activity.json (the week just built) and upserts that week into
-_data/activity_log.json (newest first). Every value comes from the GitHub REST
+Writes src/data/activity.json (the week just built) and upserts that week into
+src/data/activity_log.json (newest first). Every value comes from the GitHub REST
 API; nothing is summarized or rewritten.
 
 Private repos are reduced to counts unless listed in private_named in
@@ -24,8 +24,8 @@ from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parent.parent
 CONFIG = ROOT / ".github" / "activity-config.json"
-LATEST = ROOT / "_data" / "activity.json"
-LOG = ROOT / "_data" / "activity_log.json"
+LATEST = ROOT / "src" / "data" / "activity.json"
+LOG = ROOT / "src" / "data" / "activity_log.json"
 API = "https://api.github.com"
 MAX_MESSAGES = 5
 USER_AGENT = "solomonsmith-dev-weekly-activity (+https://github.com/SolomonSmith-dev/SolomonSmith-dev.github.io)"

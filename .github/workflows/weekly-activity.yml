@@ -1,6 +1,6 @@
 name: Weekly activity
 
-# Rebuilds _data/activity.json and _data/activity_log.json from the GitHub API
+# Rebuilds src/data/activity.json and src/data/activity_log.json from the GitHub API
 # and commits them to the branch it runs on. Only those two files are touched.
 on:
   schedule:
@@ -42,7 +42,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           WEEK: ${{ steps.build.outputs.week_start }}
         run: |
-          git add _data/activity.json _data/activity_log.json
+          git add src/data/activity.json src/data/activity_log.json
           if git diff --cached --quiet; then
             echo "No change for week of $WEEK"
             exit 0
