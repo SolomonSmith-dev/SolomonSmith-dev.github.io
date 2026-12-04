@@ -1,0 +1,32 @@
+/* Global CSS: the Astryx prebuilt styles and the built A3sthetic theme.
+   Astryx is never compiled from node_modules; these are its shipped files. */
+@import "@astryxdesign/core/reset.css";
+@import "@astryxdesign/core/astryx.css";
+@import "../themes/a3sthetic/a3sthetic.css";
+
+/* <html> carries data-astryx-theme="a3sthetic" from the server (Base.astro),
+   so the theme tokens resolve at the page root and the overscroll area and
+   the first paint use the theme's page colour. */
+html {
+  background-color: var(--color-background-body);
+  color: var(--color-text-primary);
+  scroll-padding-top: 5rem;
+}
+
+/* Focus ring in the accent for any control Astryx does not style itself
+   (the skip link, the TopNav heading link). In the lowest layer, so every
+   Astryx component keeps its own focus style. */
+@layer reset {
+  :where(a, button, [tabindex]):focus-visible {
+    outline: var(--focus-outline-width) var(--focus-outline-style) var(--focus-outline-color);
+    outline-offset: var(--focus-outline-offset);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

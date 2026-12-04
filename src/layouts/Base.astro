@@ -1,0 +1,53 @@
+---
+// The HTML document for every page: head, fonts, the pre-paint theme script,
+// and the site shell with the theme toggle island.
+import '../styles/global.css';
+import {SiteShell} from '../components/SiteShell';
+import ThemeToggle from '../components/ThemeToggle';
+import {PRE_PAINT_SCRIPT} from '../lib/themeMode';
+import {site, type Section} from '../site';
+import favicon from '../../assets/images/favicon.svg?url';
+
+interface Props {
+  title: string;
+  description: string;
+  current?: Section;
+}
+
+const {title, description, current} = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site ?? site.url);
+---
+
+<!doctype html>
+<html lang="en" data-astryx-theme="a3sthetic">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#F7F6F2" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#111210" media="(prefers-color-scheme: dark)" />
+    <script is:inline set:html={PRE_PAINT_SCRIPT} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href={favicon} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap"
+    />
+  </head>
+  <body>
+    <SiteShell current={current}>
+      <ThemeToggle slot="toggle" client:only="react">
+        <span
+          slot="fallback"
+          aria-hidden="true"
+          style="display:inline-block;inline-size:var(--size-element-md);block-size:var(--size-element-md)"
+        ></span>
+      </ThemeToggle>
+      <slot />
+    </SiteShell>
+  </body>
+</html>

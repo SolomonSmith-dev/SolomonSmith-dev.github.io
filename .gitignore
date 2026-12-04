@@ -20,3 +20,8 @@ Thumbs.db
 .playwright-mcp/
 .superpowers/
 ~/
+
+# Astro site
+node_modules/
+dist/
+.astro/
