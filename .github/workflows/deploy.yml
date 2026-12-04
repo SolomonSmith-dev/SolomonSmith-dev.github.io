@@ -17,6 +17,12 @@ on:
 permissions:
   contents: read
 
+# One whole run at a time, build and deploy together, so runs deploy in the
+# order they started; a newer run waits instead of cancelling one in flight.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -59,11 +65,6 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    # One deploy at a time; a newer one waits instead of cancelling one in
-    # flight. Only a run that passed the main check above gets here.
-    concurrency:
-      group: pages
-      cancel-in-progress: false
     permissions:
       pages: write
       id-token: write
