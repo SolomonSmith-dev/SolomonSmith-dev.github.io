@@ -1,7 +1,7 @@
 // The checking logic of the CourtRules quote verifier demo. Pure: no DOM, no
 // React. It is a standalone illustration of the fail-closed rule, not
 // CourtRules code. Behaviour and messages follow the inline script it
-// replaces (_projects/courtrules.md until #33).
+// replaced (the Jekyll CourtRules page).
 
 export const SOURCE_ID = 'frcp-6a-1b';
 export const SOURCE_URL = 'https://www.law.cornell.edu/rules/frcp/rule_6';

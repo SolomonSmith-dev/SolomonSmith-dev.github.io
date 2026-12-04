@@ -1,6 +1,6 @@
 // The posts collection: schema-checked, and word for word the Jekyll posts.
 
-import {existsSync, readFileSync, readdirSync} from 'node:fs';
+import {readFileSync, readdirSync} from 'node:fs';
 import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {parse} from 'yaml';
@@ -39,23 +39,6 @@ describe('post entries', () => {
     }
   });
 
-  const jekyll: Record<string, string> = {
-    'building-soc-triage-copilot.md': '_posts/2026-04-30-building-soc-triage-copilot.md',
-    'solomon-loop.md': '_posts/2026-11-03-solomon-loop.md',
-  };
-
-  for (const [file, source] of Object.entries(jekyll)) {
-    it(`${file} is the Jekyll post word for word`, () => {
-      if (!existsSync(join(root, source))) return; // Removed with the Jekyll files (#33).
-      const old = split(join(root, source));
-      const moved = split(join(postsDir, file));
-      // Jekyll shows " -- " as an en dash, so the moved text holds the en dash.
-      expect(moved.body).toBe(old.body.replaceAll(' -- ', ' – '));
-      expect(moved.data.title).toBe(old.data.title);
-      expect(moved.data.description).toBe(old.data.description);
-      expect(moved.data.categories).toEqual(String(old.data.categories).split(' '));
-    });
-  }
 });
 
 describe('post helpers', () => {

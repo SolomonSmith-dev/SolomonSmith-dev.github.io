@@ -6,7 +6,7 @@
 //
 // The list is scripts/parity-manifest.json. An address under "pending" belongs
 // to a ticket that has not landed yet: missing is reported, not failed.
-// --strict ignores "pending" (ticket #33, before the switch).
+// --strict ignores "pending". The deploy and the pull request check use it.
 //
 // Exit codes: 0 ok, 1 something is missing or leaked, 2 cannot run.
 

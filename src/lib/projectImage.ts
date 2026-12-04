@@ -1,5 +1,6 @@
-// The project screenshots stay in assets/img/projects/ (the folder the Jekyll
-// site uses until #33). Vite copies each one into the build under a hashed name.
+// The project screenshots stay in assets/img/projects/, where the Jekyll site
+// had them. Vite copies each one into the build under a hashed name; the
+// static-files integration also keeps the old addresses.
 
 const urls = import.meta.glob<string>('../../assets/img/projects/*', {
   eager: true,

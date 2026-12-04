@@ -1,6 +1,6 @@
 // A3sthetic house tokens mapped onto Astryx tokens.
 //
-// Source of truth for the house palette: assets/main.scss (the Jekyll site)
+// Source of truth for the house palette: this file (it replaced the Jekyll site's assets/main.scss)
 // and ~/dotfiles/skills/solomon-a3sthetic/SKILL.md. Two values differ from
 // that source on purpose, to close contrast gaps found in the trial theme:
 //   borderStrong: #CBC7BB (1.56:1 on bg) -> a darker warm grey, >= 3:1 on

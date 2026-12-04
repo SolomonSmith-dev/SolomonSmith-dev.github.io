@@ -1,6 +1,6 @@
 // Files that live at a fixed address (domain, robots, resume PDF, social image,
 // icons). They stay where they are, so there is one copy of each, and the build
-// copies them to the same address. Jekyll serves the same files until #33.
+// copies them to the same address.
 
 import {cpSync, existsSync, readFileSync, statSync} from 'node:fs';
 import {basename, extname, join, normalize} from 'node:path';

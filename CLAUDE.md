@@ -3,8 +3,8 @@
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
 ## What This Is
-Personal portfolio site for Solomon Smith. Jekyll + GitHub Pages, editorial design with light and dark themes.
-Live at: https://solomonsmith.dev (CNAME in repo root; falls back to https://solomonsmith-dev.github.io)
+Personal portfolio site for Solomon Smith. A static Astro + React + Astryx site, deployed to GitHub Pages by GitHub Actions. Editorial design with light and dark themes.
+Live at: https://solomonsmith.dev (custom domain set in the repo's Pages settings; `CNAME` is copied into the build; falls back to https://solomonsmith-dev.github.io)
 
 ## Owner
 Solomon Smith. CS senior at CSUSB, targeting AI/ML engineering roles starting January 2027.
@@ -13,75 +13,35 @@ Email: solomonsmithdev@gmail.com | GitHub: SolomonSmith-dev | LinkedIn: solomons
 ## Commands
 
 ```bash
-# Use Homebrew Ruby 3.3 -- system Ruby 2.6 is incompatible with bundler 2.6.8
-PATH="/opt/homebrew/opt/ruby@3.3/bin:$PATH" bundle install
-PATH="/opt/homebrew/opt/ruby@3.3/bin:$PATH" bundle exec jekyll serve --livereload
-PATH="/opt/homebrew/opt/ruby@3.3/bin:$PATH" bundle exec jekyll build
-scripts/sync-resume.sh   # copy the canonical resume .md and .pdf from ~/Projects/swe-job-hunt/MATERIALS and regenerate the resume content (see "Astro site" below)
+npm ci
+npm run dev                    # local dev server
+npm run build                  # static output in dist/
+npm run check                  # astro check (types)
+npm test                       # vitest: tests/site/ (build output tests need `npm run build` first)
+npm run parity -- --strict     # after a build: every live address and file is there, no repo file leaked
+npm run preview                # serve dist/ locally; stop with `npx astro preview stop`
+npm run theme                  # rebuild src/themes/a3sthetic after editing tokens.ts
+python3 -m unittest discover -s tests   # activity, featured check, resume generator
+scripts/sync-resume.sh         # copy the canonical resume .md and .pdf from ~/Projects/swe-job-hunt/MATERIALS and regenerate src/content/resume/resume.json
 ```
 
-Pages CI triggers on every push to `main` (30-60s build). Local build requires Homebrew Ruby 3.3 -- system Ruby is 2.6 and incompatible with bundler 2.6.8.
-
-## Stack
-- Jekyll 4.4.x on GitHub Pages.
-- `assets/main.scss` is the single, standalone stylesheet. It does NOT import Minima. Minima is still declared as the gem `theme` but all layouts and styles are fully overridden.
-- Plugins: jekyll-feed, jekyll-seo-tag, jekyll-sitemap, jekyll-redirect-from.
-- Fonts (Google Fonts, loaded in `_layouts/default.html`): Newsreader (display serif), IBM Plex Sans (body), IBM Plex Mono (labels, stack tags, data only).
-- No site JS beyond two inline snippets in `default.html`: a pre-paint theme loader and the theme toggle. `/card/` is only a redirect to https://card.solomonsmith.dev (the business-card repo, hosted on Cloudflare).
-
-## Architecture
-
-### The only stylesheet that matters
-`assets/main.scss` is the entire design system: tokens on `:root`, dark palette via a `dark-palette` mixin applied under `prefers-color-scheme: dark` (unless `data-theme="light"`) and under `:root[data-theme="dark"]`.
-
-### `_sass/minima/` is dead weight
-Not imported anywhere. Do not edit.
-
-### Layout inheritance chain
-All layouts extend `default.html`:
-- `default.html`: HTML shell, sticky header (Work / About / Resume / Writing + theme toggle + Contact), footer, JSON-LD.
-- `home.html`: hero (name, "Forward Deployed Engineer" as the display heading, subheadline, CTAs: Email, Resume, GitHub, LinkedIn, location line, headshot). Front matter `hero_sub`, `hero_lede` and `availability` in `index.md` feed it.
-- `page.html`: `.intro` (optional `eyebrow`, `heading` overrides `title` for the H1, `lede`) + `.prose`. `wide: true` lets components span the container.
-- `project.html`: extends `page.html` for the `_projects/` collection. Front matter: `heading` (hero line), `lede` (what it does), `status`, `live`, `stack`, `links`, optional `image` fields. Body sections: What it does, Why it is hard, Evidence (a table with `{: .evidence}` whose rows pair each number with the command or file that reproduces it).
-- `post.html`: date, title, description, prose, back link.
-
-### `docs/` -- plans and specs, excluded from build
-`docs/superpowers/specs/` holds design specs. Current: `2026-10-03-editorial-redesign.md`.
-
-## Design System (editorial, Oct 2026)
-Replaced the Matrix terminal theme. No terminal motifs, no rain, no katakana, no `>` glyphs, no `~/` nav.
-
-**Palette** (light / dark): bg `#F7F6F2` / `#111210`, surface `#FFFFFF` / `#181A17`, text `#161614` / `#ECEBE5`, secondary `#55554F` / `#B0AFA7`, border `#E2DFD6` / `#2B2D29`, accent `#1E5B47` / `#8BCFB2`, live dot `#23935F` / `#4CC38A`. One accent only.
-
-**Components**: `.btn` / `.btn--primary` (pill), `.section` + `.section__head`, `.metrics`, `.project` cards with `.project__facts` dl (Problem / Built / Result rows: only rows backed by real facts), `.stack` tags, `.status` (`--live` adds dot), `.timeline` (compact experience), `.entry` (full resume rows), `.skills` grid, `.split`, `.contact` band, `.principles`.
-
-**Accessibility**: global `:focus-visible` ring, skip link, `aria-current` nav, reduced-motion kills the single hero fade-in.
-
-## File Map
-- `index.md`: metrics strip (CourtRules 1,653 judges, ARDA 577 tests, PhishGuard AUC 0.9943), Selected work (CourtRules, ARDA, PhishGuard, SOC Triage AI), Experience timeline, Skills, Background split, Contact band. The weekly GitHub feed lives on `/log/` only (removed from home 2026-11-12).
-- `about.md`: positioning bio, How I work, Before engineering, What I am looking for, Education. Experience lives on the resume only.
-- `projects.md`: seven cards in order: CourtRules, ARDA, SOC Triage AI, Sentinel, PhishGuard, agentic-engineering-os, DocMind. Each card title links to its `/projects/<slug>/` page. claude-agents, adversarial-search-csp (removed 2026-10-03) and the Sauron Stack card (folded into ARDA 2026-11-03) are gone; do not re-add.
-- `_projects/<slug>.md`: one page per project at `/projects/<slug>/`, 150 to 300 words, numbers only from that repo's README (CourtRules: the resume). Screenshots live in `assets/img/projects/` and are copied only from images the README already references.
-- `resume.md`: generated by `scripts/sync-resume.sh` from the canonical resume. Front matter is hand-kept; the body (Education, Experience, Open source, Projects, Skills) is overwritten on every sync.
-- `blog.md`: post index (layout: page, Liquid for-loop renders posts).
-- `_posts/`: blog posts (Solomon writes these himself -- do not generate unless asked).
-- `404.html`: "Off the menu." 404.
-- `log.md` (`/log/`): weekly activity log, newest first, from `src/data/activity_log.json` plus Solomon's notes in `src/data/log_notes.yml` (keyed by the week's Monday).
-- `_includes/activity-week.html`: renders one week; used by `/log/`.
-- `activity.json` (`/activity.json`): the latest week, published for the profile README workflow.
-- `assets/resume/SolomonSmithResume.pdf`: current downloadable resume.
+## Deploy
+- `.github/workflows/deploy.yml` runs on every push to `main` (and on workflow_dispatch). It builds, runs the strict parity check, and deploys `dist/` to GitHub Pages. The Pages source must be "GitHub Actions".
+- `.github/workflows/site-check.yml` builds and runs every test on each pull request.
+- The way back to the old Jekyll site is written on issue #33.
 
 ## Key Content Rules
 - **No em dashes anywhere** -- in frontmatter, body copy, descriptions, or commit messages. Use a colon, a period, `--`, or rewrite.
 - No emojis on the rendered site unless explicitly requested.
 - Target language: "Graduating December 2026. Open to full-time Forward Deployed Engineer and AI/ML engineering roles starting January 2027." No internship language.
 - **No GPA and no Dean's List anywhere on the site.** Do not add either back without Solomon's explicit confirmation.
-- **Source of truth for experience and skills:** `~/Projects/swe-job-hunt/MATERIALS/Solomon-Smith_AI-Backend-Engineer_resume.md` and the PDF beside it. `resume.md` and `_includes/skills.html` are generated from it by `scripts/sync-resume.sh`; never hand-edit them. The phone number in the resume's contact line is deliberately left off the page. **Source of truth for project numbers:** each project's README (CourtRules: the resume). Every number on the site must appear in one of those files. Exception: the weekly GitHub activity block (home) and `/log/` show API counts that are exempt from this rule (Solomon, 2026-10-25).
+- **Source of truth for experience and skills:** `~/Projects/swe-job-hunt/MATERIALS/Solomon-Smith_AI-Backend-Engineer_resume.md` and the PDF beside it. `src/content/resume/resume.json` is generated from it by `scripts/sync-resume.sh`; never hand-edit it. The phone number in the resume's contact line is deliberately left off the page. **Source of truth for project numbers:** each project's README (CourtRules: the resume). Every number on the site must appear in one of those files. Exception: `/log/` shows GitHub API counts that are exempt from this rule (Solomon, 2026-10-25).
 - **There was no Recursa internship (Dec 2025 to Mar 2026).** Never reintroduce it or its metrics: 200K documents, 99% extraction, 4s to 600ms, 12% hallucination regression, 70% fewer incidents.
 - RideSplits is "Full-Stack Developer (contract)". No percentages for that role.
 - ARDA uses LangGraph, not LangChain. LangChain, Milvus, Django, React, R, Stripe, and Socket.IO are not skills on this site.
-- Skills live once in `_includes/skills.html` (used by `index.md` and `resume.md`) and are regenerated from the resume's SKILLS block by `scripts/sync-resume.sh`.
+- Skills live once, in the `skills` section of `src/content/resume/resume.json`, regenerated from the resume's SKILLS block by `scripts/sync-resume.sh`.
 - Solomon writes blog posts himself. Do not generate blog posts unless explicitly asked.
+- Projects: seven, in order CourtRules, ARDA, SOC Triage AI, Sentinel, PhishGuard, agentic-engineering-os, DocMind. claude-agents, adversarial-search-csp and the Sauron Stack card are gone; do not re-add. Project pages are 150 to 300 words. Screenshots live in `assets/img/projects/` and are copied only from images the project README already references.
 
 ## Active Projects (for portfolio accuracy, aligned to GitHub pin slate)
 
@@ -102,23 +62,27 @@ Sauron Stack no longer has its own card; it is ARDA's deployment.
 4. Culinary Leadership, 10+ years (Head Chef, Chef de Cuisine, Kitchen Manager).
 
 ## Common Tasks
-- **Add a project**: write `_projects/<slug>.md` (see `project.html` fields), add `_includes/card-<slug>.html` with the title linking to `/projects/<slug>/`, and include the card in `projects.md` (and `index.md` if it is selected work).
-- **Update resume**: edit the canonical resume in `~/Projects/swe-job-hunt/MATERIALS/`, run `scripts/sync-resume.sh`, then check the `index.md` timeline, the `_includes/card-*.html` facts, and the hero metrics against it.
-- **Change target language**: update `availability` front matter and the contact band in `index.md`, `about.md` "What I am looking for", `_config.yml` description, bio and og alt, `llms.txt`, `site.webmanifest`.
+- **Add a project**: write `src/content/projects/<slug>.md` (schema `src/content/schema.ts`: facts, `result`, evidence rows in front matter). The list and the page read it. Add the slug to `addresses` in `scripts/parity-manifest.json`. A lead project on the home page is listed in `LEAD_ORDER` in `src/components/home/homeContent.ts`.
+- **Update resume**: edit the canonical resume in `~/Projects/swe-job-hunt/MATERIALS/`, run `scripts/sync-resume.sh`, then check the home page and the project facts against it.
+- **Change target language**: `src/components/home/homeContent.ts`, `src/content/about.md` "What I am looking for", `src/lib/seo.ts` and `src/site.ts`, `llms.txt`, `site.webmanifest`.
 - **Add a skill**: add it to the canonical resume's SKILLS block and run `scripts/sync-resume.sh`.
-- **Recolor or retype**: edit the `:root` CSS variables at the top of `assets/main.scss`. Token-driven; one change cascades.
-- **Update resume PDF**: `scripts/sync-resume.sh` copies it to `assets/resume/SolomonSmithResume.pdf` (same filename; linked from header-adjacent CTAs, footer, home, resume).
+- **Recolor or retype**: edit `src/themes/a3sthetic/tokens.ts`, then `npm run theme`. Token-driven; one change cascades.
+- **Update resume PDF**: `scripts/sync-resume.sh` copies it to `assets/resume/SolomonSmithResume.pdf` (same filename and address).
 
 ## Weekly Activity
-- `.github/workflows/weekly-activity.yml` runs Monday 15:00 UTC (and on workflow_dispatch with an optional `week_start`). It runs `scripts/activity.py` and commits only `src/data/activity.json` and `src/data/activity_log.json` straight to `main` (standing approval for those bot commits only), then requests a Pages build.
+- `.github/workflows/weekly-activity.yml` runs Monday 15:00 UTC (and on workflow_dispatch with an optional `week_start`). It runs `scripts/activity.py` and commits only `src/data/activity.json` and `src/data/activity_log.json` straight to `main` (standing approval for those bot commits only). A commit made with the workflow token starts no workflow, so it then starts `deploy.yml` itself with workflow_dispatch.
 - Never hand-edit those two JSON files. Rerun the workflow for a week instead; it upserts by `week_start`.
 - Token: `ACTIVITY_TOKEN` secret (fine-grained PAT, read-only Metadata, Contents, Pull requests on all repos) adds private repos; without it the run is public only. Private repos are totals only unless listed in `.github/activity-config.json` `private_named`. The script refuses to write if an anonymized repo name appears as a listed repo or link.
 - Commits are counted on default branches, authored by SolomonSmith-dev. Forks are skipped.
+- `/log/` shows the weeks with Solomon's notes from `src/data/log_notes.yml` (keyed by the week's Monday). `/activity.json` is the latest week, for the profile README workflow.
+
+## Featured numbers
+`src/data/featured.json` holds re-runnable numbers; `python3 scripts/check_featured.py` re-derives each one (exit 0 verified/manual, 1 drift/error, 2 bad data file). The Astro home page does not render this file.
 
 ## Build Notes
-- Local build: `bundle exec jekyll serve --livereload`. Pages CI: every push to `main` triggers `pages-build-deployment`.
 - HTTPS enforced. HSTS set by GitHub Pages once HTTPS enforcement is on.
-- Custom domain: `solomonsmith.dev` via `CNAME` file in repo root. If the domain lapses, remove `CNAME` and update `url:` in `_config.yml` back to `https://solomonsmith-dev.github.io`.
+- Custom domain: `solomonsmith.dev`, set in Settings > Pages. If the domain lapses, remove it there, delete `CNAME`, and change `site` in `astro.config.mjs` and `url` in `src/site.ts` to `https://solomonsmith-dev.github.io`.
+- `docs/` holds plans and specs. It is not published.
 
 ## Reconciliation Notes (pending)
 - LinkedIn degree field shows "Computational Science" but should be "Computer Science".
@@ -126,16 +90,8 @@ Sauron Stack no longer has its own card; it is ARDA's deployment.
 - RideSplits title: standardize to "Full-Stack Developer Intern" on LinkedIn.
 
 <!-- BEGIN icm-graphify generated -->
-## Astro site (migration, branch `astro-migration`)
-Spec: issue #25. The Astro + React + Astryx 0.7.18 site lives at the repo root beside the Jekyll files. The Jekyll site on `main` stays live until the switch (#33).
-
-```bash
-npm ci
-npm run theme   # astryx theme build: rebuild src/themes/a3sthetic after editing tokens.ts
-npm run check   # astro check (types)
-npm run build   # static output in dist/
-npm test        # vitest: tests/site/ (build output tests need `npm run build` first)
-```
+## Astro site
+Spec: issue #25. Astro 7, React 19, Astryx 0.7.18 (pinned), StyleX. Fonts (Google Fonts, loaded in `Base.astro`): Newsreader (display), IBM Plex Sans (body), IBM Plex Mono (labels and data only).
 
 - Theme: `src/themes/a3sthetic/tokens.ts` holds every value; `a3stheticTheme.ts` feeds it to `defineTheme`; the built `a3sthetic.css/.js/.d.ts` are committed and CI fails if they drift. House sizes with no Astryx field are local tokens: `var(--a3-container)`, `var(--a3-measure)`, `var(--a3-space-8)`, `var(--a3-text-3)`.
 - Content: typed collections in `src/content.config.ts`, schemas in `src/content/schema.ts`, entries in `src/content/<collection>/`. Project facts and evidence rows live in front matter, stored once.
@@ -145,7 +101,6 @@ npm test        # vitest: tests/site/ (build output tests need `npm run build` f
 - Layout exception: page structure may use raw elements and StyleX (`astryx doctor` purity warnings for these are expected). Use Astryx parts where one fits (TopNav, Heading, Text, Button, Link, Table, Markdown, MetadataList). The Astryx IconButton adds about 67 KB gzip of JavaScript per island, so the toggle uses a styled `<button>`.
 - Signature: `BogolanRule` (Bogolan mudcloth dotted rule) separates sections.
 - Plain pages: posts are `src/content/posts/<slug>.md` (schema `src/content/postSchema.ts`); about text is `src/content/about.md`; `/log/` reads `src/data/` through `src/lib/activity.ts`; `/card/` is a redirect page with no shell.
-- Resume on this branch: `scripts/sync-resume.sh` writes only `src/content/resume/resume.json` (never hand-edit it) and the PDF. The Jekyll `resume.md` and `_includes/skills.html` are no longer written here; the Jekyll lines above that say so apply to `main` until the switch (#33).
 
 ## ICM / Graphify
 
@@ -157,17 +112,16 @@ When `graphify-out/graph.json` exists, answer codebase questions with `graphify 
 - Head data: `src/components/SeoHead.astro`, used by `Base.astro`. Pass `title` and `description`; optional `image`, `imageAlt`, `type="article"`, `publishedTime`, `noindex`. Site-wide words and the WebSite and Person JSON-LD are in `src/lib/seo.ts`.
 - Files at fixed addresses (`CNAME`, `robots.txt`, `llms.txt`, `site.webmanifest`, `assets/images`, `assets/img`, `assets/resume`) stay where they are; `src/integrations/static-files.mjs` copies them into the build.
 - `/sitemap.xml` is written by `src/integrations/sitemap.mjs` from the built pages (`noindex` pages are left out). `/feed.xml` is Atom (`src/lib/atom.ts`). `/activity.json` is `src/data/activity.json`. Old addresses redirect from `src/lib/redirects.ts`.
-- Data: `src/data/` (activity, activity log, featured numbers, log notes). Jekyll reads the same files through `data_dir` until #33.
-- Parity: `npm run parity` after a build checks `scripts/parity-manifest.json`: every live address and required file, the redirects, the sitemap, the feed, and no repo file (a new file under `assets/` needs a line in `files`). `pending` lists pages whose ticket has not landed; remove an entry when its page is built. `npm run parity -- --strict` ignores `pending` (ticket #33).
+- Data: `src/data/` (activity, activity log, featured numbers, log notes).
+- Parity: `npm run parity` after a build checks `scripts/parity-manifest.json`: every live address and required file, the redirects, the sitemap, the feed, and no repo file (a new file under `assets/` needs a line in `files`). `pending` lists addresses that may be missing; it is empty, and the deploy runs `--strict`, which ignores it. The check also fails if a `public/_astro` folder exists.
 - `/redirects.json` is not built: nothing was found that reads it.
-- Page titles use `Page: Solomon Smith` (the Jekyll site used `Page | Solomon Smith`).
+- Page titles use `Page: Solomon Smith`.
 
 ## Astro site: analytics (#32)
 
 - Provider: Cloudflare Web Analytics (Solomon, 2026-12-04, recorded on issue #32). Free, no cookies, no consent banner.
 - To turn it on: put the site token in `analyticsToken` in `src/site.ts` and build. The token is in the JS snippet under Web Analytics, Manage site, in the Cloudflare dashboard. It is public. While it is empty, no analytics script is built.
 - The slot is `src/components/Analytics.astro`, in the head of `Base.astro`. `astro dev` never loads it. `SITE_ANALYTICS_TOKEN=... npm run build` replaces the token for one build.
-- The old Plausible tag of the Jekyll layout was not carried over.
 
 <!-- ASTRYX:START -->
 Astryx v0.7.18 · 174 components

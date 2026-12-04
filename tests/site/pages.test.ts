@@ -101,34 +101,12 @@ describe('about page', () => {
     expect(text).not.toContain('AI/ML and backend engineering roles');
   });
 
-  it('keeps the rest of the Jekyll text word for word', () => {
-    const jekyll = readIfPresent('about.md');
-    if (!jekyll) return; // Removed with the Jekyll files (#33).
-    const [, front, body] = /^---\n([\s\S]*?)\n---\n([\s\S]*)$/.exec(jekyll)!;
-    const field = (name: string) => new RegExp(`^${name}: "(.*)"$`, 'm').exec(front)![1];
-    // The Liquid links become real ones in the build; only their labels are text.
-    const old = new JSDOM(
-      `<p>${field('eyebrow')}</p><p>${field('heading')}</p><p>${field('lede')}</p>` +
-        body.replace(/<img[^>]*>/, '').replace(/^## (.*)$/gm, '<h2>$1</h2>'),
-    ).window.document.body;
-    const expected = words(old)
-      .join(' ')
-      .replace(/\*\*/g, '')
-      .replace('AI/ML and backend engineering roles', 'Forward Deployed Engineer and AI/ML engineering roles');
-    expect(words(documentOf('/about/').querySelector('main')!).join(' ')).toBe(expected);
-  });
-
   it('shows the portrait with its alt text', () => {
     const img = documentOf('/about/').querySelector('main img')!;
     expect(img.getAttribute('alt')).toBe('Portrait of Solomon Smith');
     expect(existsSync(join(dist, img.getAttribute('src')!))).toBe(true);
   });
 });
-
-function readIfPresent(file: string): string | null {
-  const path = join(root, file);
-  return existsSync(path) ? readFileSync(path, 'utf8') : null;
-}
 
 describe('blog', () => {
   it('lists every post, with the two migrated ones newest first and dated', () => {

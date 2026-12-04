@@ -171,18 +171,4 @@ describe('content rules (CLAUDE.md)', () => {
     expect(hits).toEqual([]);
   });
 
-  // The Jekyll pages are the reviewed source for these facts until #33.
-  for (const slug of SLUGS) {
-    it(`${slug}: evidence rows and prose are the Jekyll page's, word for word`, () => {
-      const jekyll = readFileSync(join(root, `_projects/${slug}.md`), 'utf8');
-      const data = projectSchema.parse(entry(slug));
-      const rows = data.evidence.map((r) => `| ${r.result} | ${r.reproduce} |`).join('\n');
-      expect(jekyll).toContain(`| Number | ${data.evidenceSourceHeading} |\n|---|---|\n${rows}\n{: .evidence}\n`);
-      for (const block of [data.evidenceIntro, data.evidenceNotes]) {
-        if (block) expect(jekyll).toContain(block.trim());
-      }
-      const body = readFileSync(join(projectsDir, `${slug}.md`), 'utf8').split(/\n---\n/)[1].trim();
-      expect(jekyll).toContain(body);
-    });
-  }
 });

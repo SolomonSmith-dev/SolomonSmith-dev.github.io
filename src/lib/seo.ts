@@ -1,5 +1,5 @@
-// Head data shared by every page. The words come from _config.yml and the
-// JSON-LD in the Jekyll default layout; change them here from #33 on.
+// Head data shared by every page. The words came from the Jekyll site's
+// config and default layout; this file is their home now.
 
 import {site} from '../site';
 
