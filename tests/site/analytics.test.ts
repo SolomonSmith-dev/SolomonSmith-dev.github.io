@@ -60,7 +60,8 @@ describe('with no token', () => {
       expect(text, path).not.toContain('cloudflareinsights');
       expect(text, path).not.toContain('data-cf-beacon');
       // The disabled Plausible tag of the Jekyll layout did not come across.
-      expect(text, path).not.toContain('plausible');
+      // (The word "plausible" is in the page copy, so match the service.)
+      expect(text, path).not.toContain('plausible.io');
     }
   });
 });

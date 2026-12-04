@@ -8,6 +8,7 @@ import {fileURLToPath} from 'node:url';
 import {parse} from 'yaml';
 import {describe, expect, it} from 'vitest';
 import {projectSchema, statesValue} from '../../src/content/schema';
+import {STATIC_FILES} from '../../src/integrations/static-files.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const projectsDir = join(root, 'src/content/projects');
@@ -115,7 +116,8 @@ describe('astro build', () => {
   function buildWith(edit: (arda: string) => string) {
     const dir = mkdtempSync(join(tmpdir(), 'site-build-'));
     try {
-      for (const f of ['src', 'assets', 'astro.config.mjs', 'stylex.plugin.mjs', 'package.json', 'tsconfig.json']) {
+      // The build copies the fixed-address files from the repo root.
+      for (const f of ['src', 'assets', 'astro.config.mjs', 'stylex.plugin.mjs', 'package.json', 'tsconfig.json', ...STATIC_FILES]) {
         cpSync(join(root, f), join(dir, f), {recursive: true});
       }
       // Link each package, not node_modules itself: Astro and Vite keep their
