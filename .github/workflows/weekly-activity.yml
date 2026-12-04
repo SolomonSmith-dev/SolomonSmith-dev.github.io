@@ -40,7 +40,6 @@ jobs:
         run: python3 scripts/activity.py ${WEEK_START:+--week-start "$WEEK_START"}
 
       - name: Commit data
-        id: commit
         env:
           WEEK: ${{ steps.build.outputs.week_start }}
         run: |
@@ -53,10 +52,11 @@ jobs:
               -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
               commit -m "Weekly activity: week of $WEEK"
           git push origin "HEAD:$GITHUB_REF_NAME"
-          echo "committed=true" >> "$GITHUB_OUTPUT"
 
-      - name: Deploy the new data
-        if: steps.commit.outputs.committed == 'true' && github.ref_name == 'main'
+      # Also when nothing changed: a rerun then deploys data that an earlier run
+      # pushed but could not deploy. A failed dispatch fails this run.
+      - name: Deploy the data
+        if: github.ref_name == 'main'
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run deploy.yml --repo "$GITHUB_REPOSITORY" --ref main

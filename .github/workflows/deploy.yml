@@ -17,13 +17,17 @@ on:
 permissions:
   contents: read
 
-# One deploy at a time; a newer push waits instead of cancelling one in flight.
+# One deploy of main at a time; a newer push waits instead of cancelling one in
+# flight. The group names the branch, so a manual run from another branch can
+# never take the place of a waiting main deploy.
 concurrency:
-  group: pages
+  group: pages-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
   build:
+    # Only main is deployed. A manual run from another branch does nothing.
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
