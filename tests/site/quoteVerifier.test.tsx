@@ -129,6 +129,25 @@ describe('QuoteVerifier', () => {
     }
   });
 
+  // The old script set textContent on every check, so the same verdict was
+  // announced again. An unchanged DOM is silent to a screen reader.
+  it('rewrites the live region on every check, even with the same verdict', async () => {
+    const d = demo();
+    let changes = 0;
+    const observer = new MutationObserver((records) => {
+      changes += records.length;
+    });
+    observer.observe(d.status(), {childList: true, characterData: true, subtree: true});
+    for (const label of ['Verify quote', 'Verify quote', 'Unsupported deadline', 'Unsupported deadline']) {
+      const before = changes;
+      await act(async () => {
+        d.button(label).click();
+      });
+      expect(changes, label).toBeGreaterThan(before);
+    }
+    observer.disconnect();
+  });
+
   it.each(['dark', 'light', null] as const)('keeps the page theme (%s) when it mounts', (stored) => {
     setTheme(stored);
     demo();

@@ -126,17 +126,21 @@ function documentThemeMode() {
   return parseStoredMode(document.documentElement.getAttribute('data-theme')) ?? 'system';
 }
 
-type Shown = Verdict | {state: 'pending'; message: string};
+// `turn` counts what has been shown. It keys the message element, so the live
+// region changes on every check, and a screen reader hears a repeated verdict.
+type Shown = (Verdict | {state: 'pending'; message: string}) & {turn: number};
 
 export default function QuoteVerifier() {
   const mode = useSyncExternalStore(subscribeToDocumentTheme, documentThemeMode);
   const [sourceId, setSourceId] = useState(SOURCE_ID);
   const [quote, setQuote] = useState(SOURCE_TEXT);
-  const [shown, setShown] = useState<Shown>({state: 'pending', message: NOT_CHECKED});
+  const [shown, setShown] = useState<Shown>({state: 'pending', message: NOT_CHECKED, turn: 0});
+  const show = (next: Verdict | {state: 'pending'; message: string}) =>
+    setShown((last) => ({...next, turn: last.turn + 1}));
   const id = useId();
   const ids = {source: `${id}-source`, quote: `${id}-quote`, policy: `${id}-policy`};
 
-  const changed = () => setShown({state: 'pending', message: INPUT_CHANGED});
+  const changed = () => show({state: 'pending', message: INPUT_CHANGED});
 
   return (
     <Theme theme={a3stheticTheme} mode={mode}>
@@ -149,7 +153,7 @@ export default function QuoteVerifier() {
               onClick={() => {
                 setSourceId(SOURCE_ID);
                 setQuote(preset.quote);
-                setShown(verifyQuote(SOURCE_ID, preset.quote));
+                show(verifyQuote(SOURCE_ID, preset.quote));
               }}
               {...stylex.props(styles.button)}
             >
@@ -196,7 +200,7 @@ export default function QuoteVerifier() {
         <div {...stylex.props(styles.row)}>
           <button
             type="button"
-            onClick={() => setShown(verifyQuote(sourceId, quote))}
+            onClick={() => show(verifyQuote(sourceId, quote))}
             {...stylex.props(styles.button, styles.primary)}
           >
             Verify quote
@@ -213,7 +217,7 @@ export default function QuoteVerifier() {
             (shown.state === 'blocked' || shown.state === 'refused') && styles.stopped,
           )}
         >
-          {shown.message}
+          <span key={shown.turn}>{shown.message}</span>
         </div>
       </div>
     </Theme>
