@@ -18,8 +18,8 @@ image:
   height: 720
   caption: "The analyst UI. Observables are extracted by regex before any model call."
 result:
-  value: "76 of 100"
-  label: "harness cases passing in a live run"
+  value: "1.0"
+  label: "refusal precision: none of 84 labelled real alerts refused wrongly"
 evidence:
   - result: "109 pytest tests, 94 offline"
     reproduce: "`pytest tests/unit packages/contracts/tests` needs no key; the rest run in CI against Postgres 16"

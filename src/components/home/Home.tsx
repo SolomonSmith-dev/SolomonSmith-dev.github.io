@@ -1,0 +1,135 @@
+// The home page (#27, direction A: text-led, Solomon's pick). One column,
+// results first, after andreas.vision: the role line and proof points as
+// prose, then the four lead projects as a plain list (a linked title, one
+// sentence and its one measured result written into the line), then the
+// contact close. Every project fact comes from the content collection.
+//
+// No metric strip, no card grid, no centred hero, no gradient.
+
+import * as stylex from '@stylexjs/stylex';
+import {Button} from '@astryxdesign/core/Button';
+import {Heading} from '@astryxdesign/core/Heading';
+import {Link} from '@astryxdesign/core/Link';
+import {Markdown} from '@astryxdesign/core/Markdown';
+import {Text} from '@astryxdesign/core/Text';
+import {contactHref, site} from '../../site';
+import {BogolanRule} from '../BogolanRule';
+import {HomeHero} from './HomeHero';
+import {contact, type LeadProject} from './homeContent';
+
+const styles = stylex.create({
+  page: {
+    display: 'flex',
+    flexDirection: 'column',
+    gap: 'var(--spacing-12)',
+  },
+  section: {
+    display: 'flex',
+    flexDirection: 'column',
+    gap: 'var(--spacing-8)',
+  },
+  head: {
+    display: 'flex',
+    flexWrap: 'wrap',
+    alignItems: 'baseline',
+    justifyContent: 'space-between',
+    gap: 'var(--spacing-4)',
+    maxInlineSize: 'var(--a3-measure)',
+  },
+  list: {
+    display: 'flex',
+    flexDirection: 'column',
+    gap: 'var(--spacing-10)',
+    margin: 0,
+    padding: 0,
+    listStyle: 'none',
+    maxInlineSize: 'var(--a3-measure)',
+  },
+  item: {
+    display: 'flex',
+    flexDirection: 'column',
+    gap: 'var(--spacing-2)',
+  },
+  titleRow: {
+    display: 'flex',
+    flexWrap: 'wrap',
+    alignItems: 'baseline',
+    columnGap: 'var(--spacing-3)',
+    rowGap: 'var(--spacing-1)',
+  },
+  value: {
+    fontWeight: 600,
+    color: 'var(--color-text-primary)',
+    fontVariantNumeric: 'tabular-nums',
+  },
+  contact: {
+    display: 'flex',
+    flexDirection: 'column',
+    gap: 'var(--spacing-6)',
+    maxInlineSize: 'var(--a3-measure)',
+  },
+  contactActions: {
+    display: 'flex',
+    flexWrap: 'wrap',
+    alignItems: 'center',
+    columnGap: 'var(--spacing-6)',
+    rowGap: 'var(--spacing-3)',
+  },
+});
+
+export function Home({projects}: {projects: LeadProject[]}) {
+  return (
+    <div {...stylex.props(styles.page)}>
+      <HomeHero />
+      <BogolanRule />
+
+      <section {...stylex.props(styles.section)} aria-labelledby="work-title" id="work">
+        <div {...stylex.props(styles.head)}>
+          <Heading level={2} id="work-title">
+            Selected work
+          </Heading>
+          <Link href="/projects/">All projects</Link>
+        </div>
+        <ul {...stylex.props(styles.list)}>
+          {projects.map(({slug, data}) => (
+            <li key={slug} {...stylex.props(styles.item)}>
+              <div {...stylex.props(styles.titleRow)}>
+                <Heading level={3}>
+                  <Link href={`/projects/${slug}/`} type="inherit">
+                    {data.title}
+                  </Link>
+                </Heading>
+                <Text type="supporting" color="secondary">
+                  {data.status}
+                </Text>
+              </div>
+              <Text type="body" as="p" display="block">
+                {data.heading}
+              </Text>
+              <Text type="body" color="secondary" as="p" display="block">
+                <span {...stylex.props(styles.value)}>{data.result.value}</span>{' '}
+                <Markdown display="inline">{data.result.label}</Markdown>.
+              </Text>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <BogolanRule />
+
+      <section {...stylex.props(styles.contact)} aria-labelledby="contact-title" id="contact">
+        <Heading level={2} id="contact-title" textWrap="balance">
+          {contact.heading}
+        </Heading>
+        <Text type="body" color="secondary" as="p" display="block">
+          {contact.body}
+        </Text>
+        <div {...stylex.props(styles.contactActions)}>
+          <Button variant="primary" label="Email me" href={contactHref} />
+          <Link href={`mailto:${site.email}`}>{site.email}</Link>
+          <Link href={site.resumePdf}>Download resume (PDF)</Link>
+        </div>
+      </section>
+    </div>
+  );
+}

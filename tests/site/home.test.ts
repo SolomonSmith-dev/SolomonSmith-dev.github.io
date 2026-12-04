@@ -1,0 +1,107 @@
+// The home page (#27): its lead projects come from the collection, and the
+// built page shows what a recruiter needs without a search.
+// Build tests need `npm run build` first; CI runs the build before the tests.
+
+import {existsSync, readFileSync, readdirSync} from 'node:fs';
+import {join} from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {JSDOM} from 'jsdom';
+import {parse} from 'yaml';
+import {describe, expect, it} from 'vitest';
+import {projectSchema, type Project} from '../../src/content/schema';
+import {LEAD_ORDER, leadProjects} from '../../src/components/home/homeContent';
+
+const root = fileURLToPath(new URL('../../', import.meta.url));
+const dist = join(root, 'dist');
+const projectsDir = join(root, 'src/content/projects');
+
+const entries: {id: string; data: Project}[] = readdirSync(projectsDir)
+  .filter((f) => f.endsWith('.md'))
+  .map((f) => {
+    const [, front] = readFileSync(join(projectsDir, f), 'utf8').split(/^---$/m);
+    return {id: f.slice(0, -3), data: projectSchema.parse(parse(front))};
+  });
+
+const leads = leadProjects(entries);
+const plain = (s: string) => s.replaceAll('`', '').replace(/\s+/g, ' ').trim();
+const read = (el: Element | null) => (el?.textContent ?? '').replace(/\s+/g, ' ').trim();
+
+describe('lead projects', () => {
+  it('are CourtRules, ARDA, PhishGuard and SOC Triage AI, in that order', () => {
+    expect(LEAD_ORDER).toEqual(['courtrules', 'arda', 'phishguard', 'soc-triage-ai']);
+    expect(leads.map((p) => p.data.title)).toEqual([
+      'CourtRules judge assistant',
+      'ARDA',
+      'PhishGuard',
+      'SOC Triage AI',
+    ]);
+  });
+
+  it('fail the build when one is missing from the collection', () => {
+    expect(() => leadProjects(entries.filter((e) => e.id !== 'arda'))).toThrow(/"arda" is missing/);
+  });
+
+  it('are not typed a second time in the home page source', () => {
+    const files = [
+      ...readdirSync(join(root, 'src/components/home')).map((f) => join(root, 'src/components/home', f)),
+      join(root, 'src/pages/index.astro'),
+    ];
+    const source = files.map((f) => readFileSync(f, 'utf8')).join('\n');
+    for (const {data} of leads) {
+      expect(source, data.result.value).not.toContain(data.result.value);
+      expect(source, data.heading).not.toContain(data.heading);
+    }
+  });
+});
+
+describe('/', () => {
+  const file = join(dist, 'index.html');
+  const doc = () => {
+    if (!existsSync(file)) throw new Error(`${file} is missing. Run \`npm run build\` first.`);
+    return new JSDOM(readFileSync(file, 'utf8')).window.document;
+  };
+
+  it('opens on the name and the role line', () => {
+    expect(read(doc().querySelector('main h1'))).toBe('Solomon Smith Forward Deployed Engineer');
+  });
+
+  it('shows the proof points', () => {
+    const text = read(doc().querySelector('main section'));
+    expect(text).toContain('Founding Engineer building grounded, fail-closed legal AI at Recursa AI / CourtRules.');
+    expect(text).toContain('10+ years leading high-pressure kitchens, from dishwasher to Head Chef.');
+  });
+
+  it('lists the four lead projects with their sentence and one measured result from the collection', () => {
+    const items = [...doc().querySelectorAll('#work ul > li')];
+    expect(items).toHaveLength(4);
+    items.forEach((li, i) => {
+      const {slug, data} = leads[i];
+      const title = li.querySelector('h3 a');
+      expect(read(title)).toBe(data.title);
+      expect(title?.getAttribute('href')).toBe(`/projects/${slug}/`);
+      expect(read(li)).toContain(data.heading);
+      expect(read(li)).toContain(`${data.result.value} ${plain(data.result.label)}.`);
+    });
+  });
+
+  it('has a contact route and the resume link in the page body', () => {
+    const main = doc().querySelector('main')!;
+    const hrefs = [...main.querySelectorAll('a')].map((a) => a.getAttribute('href'));
+    expect(hrefs.some((h) => h?.startsWith('mailto:solomonsmithdev@gmail.com'))).toBe(true);
+    expect(hrefs).toContain('/assets/resume/SolomonSmithResume.pdf');
+  });
+
+  it('ships one island (the theme toggle) and no other page JavaScript', () => {
+    const html = readFileSync(file, 'utf8');
+    expect(html.match(/<astro-island\b/g) ?? []).toHaveLength(1);
+    expect(html.match(/<script[^>]+src=/g) ?? []).toHaveLength(0);
+  });
+
+  it('turns the opening motion off under reduced motion', () => {
+    const css = readdirSync(join(dist, '_astro'))
+      .filter((f) => f.endsWith('.css'))
+      .map((f) => readFileSync(join(dist, '_astro', f), 'utf8'))
+      .join('\n');
+    expect(css).toMatch(/@media \(prefers-reduced-motion: ?reduce\)\{[^}]*animation-name: ?none/);
+  });
+});
