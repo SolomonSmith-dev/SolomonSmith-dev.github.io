@@ -1,0 +1,23 @@
+---
+import {getCollection} from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import {BlogIndex} from '../../components/BlogPages';
+import {excerpt, formatDate, postPath} from '../../lib/posts';
+
+const entries = await getCollection('posts');
+const posts = entries
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
+  .map((entry) => ({
+    href: postPath(entry.id),
+    title: entry.data.title,
+    date: {iso: entry.data.date.toISOString(), label: formatDate(entry.data.date, 'short')},
+    excerpt: excerpt(entry.body ?? ''),
+  }));
+---
+
+<Base
+  title="Writing: Solomon Smith"
+  description="Writing by Solomon Smith. Project updates, build logs, and technical notes from the work in progress."
+>
+  <BlogIndex posts={posts} />
+</Base>

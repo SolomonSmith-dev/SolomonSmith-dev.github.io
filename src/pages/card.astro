@@ -1,0 +1,23 @@
+---
+// /card/ only sends the visitor to the card site (the business-card repo).
+// No site shell: the script runs at once and keeps the query and the hash,
+// which an Astro `redirects` entry cannot do. The meta refresh covers a
+// visitor without script.
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Solomon Smith | Business Card</title>
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href="https://card.solomonsmith.dev/" />
+    <meta http-equiv="refresh" content="0; url=https://card.solomonsmith.dev/" />
+    <script is:inline>
+      location.replace('https://card.solomonsmith.dev/' + location.search + location.hash);
+    </script>
+  </head>
+  <body>
+    <p>The card moved to <a href="https://card.solomonsmith.dev/">card.solomonsmith.dev</a>.</p>
+  </body>
+</html>

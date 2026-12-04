@@ -17,7 +17,7 @@ Email: solomonsmithdev@gmail.com | GitHub: SolomonSmith-dev | LinkedIn: solomons
 PATH="/opt/homebrew/opt/ruby@3.3/bin:$PATH" bundle install
 PATH="/opt/homebrew/opt/ruby@3.3/bin:$PATH" bundle exec jekyll serve --livereload
 PATH="/opt/homebrew/opt/ruby@3.3/bin:$PATH" bundle exec jekyll build
-scripts/sync-resume.sh   # copy the canonical resume .md and .pdf from ~/Projects/swe-job-hunt/MATERIALS, regenerate resume.md and _includes/skills.html
+scripts/sync-resume.sh   # copy the canonical resume .md and .pdf from ~/Projects/swe-job-hunt/MATERIALS and regenerate the resume content (see "Astro site" below)
 ```
 
 Pages CI triggers on every push to `main` (30-60s build). Local build requires Homebrew Ruby 3.3 -- system Ruby is 2.6 and incompatible with bundler 2.6.8.
@@ -144,6 +144,8 @@ npm test        # vitest: tests/site/ (build output tests need `npm run build` f
 - StyleX: `stylex.create` for site layout only; tokens as `'var(--token)'` strings. `stylex.plugin.mjs` lets the compiler touch files under `src/` only (Astryx ships prebuilt and must never be compiled); `astro.config.mjs` and `vitest.config.ts` both use it.
 - Layout exception: page structure may use raw elements and StyleX (`astryx doctor` purity warnings for these are expected). Use Astryx parts where one fits (TopNav, Heading, Text, Button, Link, Table, Markdown, MetadataList). The Astryx IconButton adds about 67 KB gzip of JavaScript per island, so the toggle uses a styled `<button>`.
 - Signature: `BogolanRule` (Bogolan mudcloth dotted rule) separates sections.
+- Plain pages: posts are `src/content/posts/<slug>.md` (schema `src/content/postSchema.ts`); about text is `src/content/about.md`; `/log/` reads `_data/` through `src/lib/activity.ts`; `/card/` is a redirect page with no shell.
+- Resume on this branch: `scripts/sync-resume.sh` writes only `src/content/resume/resume.json` (never hand-edit it) and the PDF. The Jekyll `resume.md` and `_includes/skills.html` are no longer written here; the Jekyll lines above that say so apply to `main` until the switch (#33).
 
 ## ICM / Graphify
 
