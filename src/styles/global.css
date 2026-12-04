@@ -12,12 +12,11 @@ html {
   color: var(--color-text-primary);
 }
 
-/* The header is sticky only above 40rem (SiteShell.tsx); keep anchors and
-   focused links clear of it there. */
-@media (min-width: 40.0625rem) {
-  html {
-    scroll-padding-top: 5rem;
-  }
+/* Keep anchors and focused links clear of the sticky header. The header is
+   sticky only from 64rem up (SiteShell.tsx), where it fits on one row; the
+   padding applies at every width so no breakpoint gap can uncover it. */
+html {
+  scroll-padding-top: 5rem;
 }
 
 /* Focus ring in the accent for any control Astryx does not style itself

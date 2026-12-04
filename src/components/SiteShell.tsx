@@ -17,6 +17,7 @@ import {contactHref, nav, site} from '../site';
 import {BogolanRule} from './BogolanRule';
 
 const PHONE = '@media (max-width: 40rem)';
+const WIDE = '@media (min-width: 64rem)';
 
 const styles = stylex.create({
   page: {
@@ -41,9 +42,10 @@ const styles = stylex.create({
     textDecoration: 'none',
   },
   header: {
-    // Sticky only on wide screens: on a phone or at high zoom the nav wraps
-    // and a sticky bar would cover anchor targets and focused links.
-    position: {default: 'sticky', [PHONE]: 'static'},
+    // Sticky only from 64rem up, where the bar fits on one row under the
+    // 5rem scroll padding (global.css). Below that the nav can wrap, and a
+    // taller sticky bar would cover anchor targets and focused links.
+    position: {default: 'static', [WIDE]: 'sticky'},
     insetBlockStart: 0,
     zIndex: 5,
     backgroundColor: 'var(--color-background-body)',

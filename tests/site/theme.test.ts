@@ -105,6 +105,26 @@ function astryxTokenRows(topic: string): Array<{name: string; light: string; dar
 const isLiteral = (v: string) => /#[0-9a-f]{3,8}\b|rgba?\(/i.test(v);
 const norm = (v: string) => v.replace(/\s+/g, '').toLowerCase();
 
+/** Rewrite every hex or rgb()/rgba() colour in a value as rgba(r,g,b,a), so equal colours compare equal. */
+function canon(v: string): string {
+  const rgba = (r: number, g: number, b: number, a: number) => `rgba(${r},${g},${b},${Math.round(a * 100) / 100})`;
+  return norm(v)
+    .replace(/#([0-9a-f]{3,8})\b/g, (_, h: string) => {
+      const x = h.length <= 4 ? [...h].map((c) => c + c).join('') : h;
+      const n = (i: number) => parseInt(x.slice(i, i + 2), 16);
+      return rgba(n(0), n(2), n(4), x.length === 8 ? n(6) / 255 : 1);
+    })
+    .replace(/rgba?\((\d+),(\d+),(\d+)(?:,([\d.]+))?\)/g, (_, r, g, b, a) =>
+      rgba(Number(r), Number(g), Number(b), a === undefined ? 1 : Number(a)),
+    );
+}
+
+it('canon treats the same colour in different notations as equal', () => {
+  expect(canon('rgb(1, 113, 227)')).toBe(canon('#0171E3'));
+  expect(canon('#0536590C')).toBe(canon('rgba(5, 54, 89, 0.05)'));
+  expect(canon('#F7F6F2')).not.toBe(canon('#0171E3'));
+});
+
 /** True when the colour leans blue (blue channel clearly above red), like Core's greys and accents. */
 function isCool(v: string): boolean {
   const hex = /#([0-9a-f]{6})/i.exec(v);
@@ -161,7 +181,7 @@ describe('no Core colour default is left', () => {
           continue;
         }
         const [light, dark] = typeof mine === 'string' ? [mine, mine] : mine;
-        if ((norm(light) === norm(r.light) && isCool(r.light)) || (norm(dark) === norm(r.dark) && isCool(r.dark))) {
+        if ((canon(light) === canon(r.light) && isCool(r.light)) || (canon(dark) === canon(r.dark) && isCool(r.dark))) {
           problems.push(`${r.name}: keeps a cool Core default`);
         }
         if (norm(built.get(r.name) ?? '') !== norm(cssValue(mine))) {

@@ -1,6 +1,7 @@
 // @ts-check
 import {fileURLToPath} from 'node:url';
 import {realpathSync} from 'node:fs';
+import {isAbsolute, relative, sep} from 'node:path';
 import stylex from '@stylexjs/unplugin';
 
 const SRC = realpathSync(fileURLToPath(new URL('./src/', import.meta.url)));
@@ -39,5 +40,6 @@ export function isSiteSource(id) {
   } catch {
     return false;
   }
-  return real.startsWith(SRC + '/') && !real.includes('/node_modules/');
+  const rel = relative(SRC, real);
+  return rel !== '' && !rel.startsWith('..') && !isAbsolute(rel) && !rel.split(sep).includes('node_modules');
 }
