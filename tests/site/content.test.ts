@@ -1,27 +1,40 @@
 // Content entries match the schema, and content follows the site rules.
 
-import {readFileSync, readdirSync} from 'node:fs';
+import {cpSync, mkdtempSync, readFileSync, readdirSync, rmSync, symlinkSync, writeFileSync} from 'node:fs';
+import {spawnSync} from 'node:child_process';
+import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {parse} from 'yaml';
 import {describe, expect, it} from 'vitest';
-import {projectSchema} from '../../src/content/schema';
+import {projectSchema, statesValue} from '../../src/content/schema';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const projectsDir = join(root, 'src/content/projects');
 
-function frontmatter(file: string): unknown {
+const SLUGS = [
+  'agentic-engineering-os',
+  'arda',
+  'courtrules',
+  'docmind',
+  'phishguard',
+  'sentinel',
+  'soc-triage-ai',
+];
+
+function frontmatter(file: string): Record<string, unknown> {
   const text = readFileSync(file, 'utf8');
   const m = /^---\n([\s\S]*?)\n---\n/.exec(text);
   if (!m) throw new Error(`No front matter in ${file}`);
-  return parse(m[1]);
+  return parse(m[1]) as Record<string, unknown>;
 }
 
+const entry = (slug: string) => frontmatter(join(projectsDir, `${slug}.md`));
 const files = readdirSync(projectsDir).filter((f) => f.endsWith('.md'));
 
 describe('project entries', () => {
-  it('include phishguard', () => {
-    expect(files).toContain('phishguard.md');
+  it('are the seven projects', () => {
+    expect(files.sort()).toEqual(SLUGS.map((s) => `${s}.md`));
   });
 
   for (const f of files) {
@@ -31,16 +44,85 @@ describe('project entries', () => {
     });
   }
 
-  it('the schema rejects an entry with no evidence', () => {
-    const data = frontmatter(join(projectsDir, 'phishguard.md')) as Record<string, unknown>;
-    const {evidence: _drop, ...rest} = data;
-    expect(projectSchema.safeParse(rest).success).toBe(false);
+  it('have a distinct order, 1 to 7', () => {
+    const orders = SLUGS.map((s) => projectSchema.parse(entry(s)).order).sort((a, b) => a - b);
+    expect(orders).toEqual([1, 2, 3, 4, 5, 6, 7]);
   });
 
-  it('the schema rejects an entry with no heading', () => {
-    const data = frontmatter(join(projectsDir, 'phishguard.md')) as Record<string, unknown>;
+  for (const field of ['title', 'heading', 'lede', 'description', 'order', 'status', 'stack', 'result', 'evidence']) {
+    it(`the schema rejects an entry with no ${field}`, () => {
+      const data = entry('phishguard');
+      delete data[field];
+      expect(projectSchema.safeParse(data).success).toBe(false);
+    });
+  }
+
+  for (const field of ['value', 'label', 'source']) {
+    it(`the schema rejects a result with no ${field}`, () => {
+      const data = entry('phishguard');
+      const result = {...(data.result as Record<string, string>)};
+      delete result[field];
+      expect(projectSchema.safeParse({...data, result}).success).toBe(false);
+    });
+  }
+
+  it('the schema rejects a blank heading', () => {
+    const data = entry('phishguard');
     expect(projectSchema.safeParse({...data, heading: ''}).success).toBe(false);
     expect(projectSchema.safeParse({...data, heading: '   '}).success).toBe(false);
+  });
+
+  it('the schema rejects a result number that no evidence row states', () => {
+    const data = entry('arda');
+    const result = data.result as Record<string, string>;
+    // 608 is the count in draft PR #22; 57 is only part of "577".
+    for (const value of ['608', '57']) {
+      expect(projectSchema.safeParse({...data, result: {...result, value}}).success, value).toBe(false);
+    }
+  });
+
+  it('matches whole numbers only', () => {
+    expect(statesValue('113 passed', '113')).toBe(true);
+    expect(statesValue('Test AUC 0.9943', '0.9943')).toBe(true);
+    expect(statesValue('1,653 judges', '1,653')).toBe(true);
+    expect(statesValue('76 of 100 passing, live', '76 of 100')).toBe(true);
+    expect(statesValue('1,653 judges', '653')).toBe(false);
+    expect(statesValue('Test AUC 0.9943', '9943')).toBe(false);
+    expect(statesValue('1130 passed', '113')).toBe(false);
+  });
+});
+
+// The build itself must fail on a bad entry, not only the schema in a test.
+describe('astro build', () => {
+  function buildWith(edit: (arda: string) => string) {
+    const dir = mkdtempSync(join(tmpdir(), 'site-build-'));
+    try {
+      for (const f of ['src', 'assets', 'astro.config.mjs', 'stylex.plugin.mjs', 'package.json', 'tsconfig.json']) {
+        cpSync(join(root, f), join(dir, f), {recursive: true});
+      }
+      symlinkSync(join(root, 'node_modules'), join(dir, 'node_modules'), 'dir');
+      const arda = join(dir, 'src/content/projects/arda.md');
+      writeFileSync(arda, edit(readFileSync(arda, 'utf8')));
+      const run = spawnSync(process.execPath, [join(root, 'node_modules/astro/bin/astro.mjs'), 'build'], {
+        cwd: dir,
+        encoding: 'utf8',
+        env: {...process.env, ASTRO_TELEMETRY_DISABLED: '1'},
+      });
+      return {status: run.status, output: `${run.stdout}\n${run.stderr}`};
+    } finally {
+      rmSync(dir, {recursive: true, force: true});
+    }
+  }
+
+  it('passes on the entries as they are', () => {
+    const run = buildWith((text) => text);
+    expect(run.status, run.output).toBe(0);
+  });
+
+  it('fails when a project lacks its result', () => {
+    const run = buildWith((text) => text.replace(/^result:\n(  .*\n)+/m, ''));
+    expect(run.status).not.toBe(0);
+    expect(run.output).toMatch(/arda[\s\S]*result/);
   });
 });
 
@@ -63,12 +145,18 @@ describe('content rules (CLAUDE.md)', () => {
     expect(hits).toEqual([]);
   });
 
-  it('every PhishGuard evidence row is a row of the Jekyll evidence table, word for word', () => {
-    // The Jekyll page is the reviewed source for these numbers until #33.
-    const jekyll = readFileSync(join(root, '_projects/phishguard.md'), 'utf8');
-    const data = projectSchema.parse(frontmatter(join(projectsDir, 'phishguard.md')));
-    for (const row of data.evidence) {
-      expect(jekyll).toContain(`\n| ${row.result} | ${row.reproduce} |\n`);
-    }
-  });
+  // The Jekyll pages are the reviewed source for these facts until #33.
+  for (const slug of SLUGS) {
+    it(`${slug}: evidence rows and prose are the Jekyll page's, word for word`, () => {
+      const jekyll = readFileSync(join(root, `_projects/${slug}.md`), 'utf8');
+      const data = projectSchema.parse(entry(slug));
+      const rows = data.evidence.map((r) => `| ${r.result} | ${r.reproduce} |`).join('\n');
+      expect(jekyll).toContain(`| Number | ${data.evidenceSourceHeading} |\n|---|---|\n${rows}\n{: .evidence}\n`);
+      for (const block of [data.evidenceIntro, data.evidenceNotes]) {
+        if (block) expect(jekyll).toContain(block.trim());
+      }
+      const body = readFileSync(join(projectsDir, `${slug}.md`), 'utf8').split(/\n---\n/)[1].trim();
+      expect(jekyll).toContain(body);
+    });
+  }
 });
