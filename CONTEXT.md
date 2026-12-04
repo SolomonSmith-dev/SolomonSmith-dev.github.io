@@ -1,17 +1,18 @@
 # SolomonSmith-dev.github.io
 
-Personal site source for solomonsmith.dev (Jekyll / GitHub Pages).
+Personal site source for solomonsmith.dev (Astro + React + Astryx, deployed to GitHub Pages by GitHub Actions).
 
 ## Task Routing
 
 | Task Type | Go To | Description |
 |-----------|-------|-------------|
-| Homepage / layout | index.md · _layouts/ · _includes/ | First viewport and chrome |
-| Projects page | `projects.md` | Portfolio listings |
-| Blog / posts | _posts/ · blog.md | Writing |
-| Resume / about | resume.md · about.md | Bio surfaces |
-| Styles | _sass/ · assets/ | Design tokens and CSS |
-| Build config | _config.yml · Gemfile | Jekyll config |
+| Home page | src/pages/index.astro · src/components/home/ | First viewport and lead projects |
+| Projects | src/content/projects/ · src/pages/projects/ | Project facts, list and pages |
+| Blog / posts | src/content/posts/ · src/pages/blog/ | Writing |
+| Resume / about | src/content/resume/ (generated) · src/content/about.md | Bio surfaces |
+| Site shell / head | src/layouts/Base.astro · src/components/SiteShell.tsx · src/lib/seo.ts | Header, footer, head data |
+| Styles | src/themes/a3sthetic/ | Design tokens |
+| Build / deploy | astro.config.mjs · .github/workflows/ | Build config and deploy |
 
 ## Shared Resources
 

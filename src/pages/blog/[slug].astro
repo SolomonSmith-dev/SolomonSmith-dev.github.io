@@ -1,0 +1,26 @@
+---
+import {getCollection} from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import {PostPage} from '../../components/BlogPages';
+import {formatDate} from '../../lib/posts';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('posts');
+  return posts.map((entry) => ({
+    params: {slug: entry.id},
+    props: {entry},
+  }));
+}
+
+const {entry} = Astro.props;
+const {title, description, date} = entry.data;
+---
+
+<Base title={`${title}: Solomon Smith`} description={description}>
+  <PostPage
+    title={title}
+    description={description}
+    date={{iso: date.toISOString(), label: formatDate(date, 'long')}}
+    body={entry.body ?? ''}
+  />
+</Base>

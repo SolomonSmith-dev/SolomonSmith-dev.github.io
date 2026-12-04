@@ -209,7 +209,7 @@ class JsonOutputTests(CheckFeaturedBase):
 
 class RealDataSchemaTests(unittest.TestCase):
     def test_real_data_file_is_valid(self):
-        data = json.loads((ROOT / "_data" / "featured.json").read_text())
+        data = json.loads((ROOT / "src" / "data" / "featured.json").read_text())
         rows = check_featured.validate(data)
         self.assertEqual([r["name"] for r in rows],
                          ["CourtRules", "ARDA", "PhishGuard", "Recursive harness"])

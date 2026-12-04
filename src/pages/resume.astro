@@ -1,0 +1,15 @@
+---
+import {getEntry} from 'astro:content';
+import Base from '../layouts/Base.astro';
+import {ResumePage} from '../components/ResumePage';
+
+const entry = await getEntry('resume', 'resume');
+if (!entry) throw new Error('src/content/resume/resume.json is missing. Run scripts/sync-resume.sh.');
+---
+
+<Base
+  title="Resume: Solomon Smith"
+  description="Resume of Solomon Smith, AI/Backend Engineer. LLM-backed features that refuse correctly, with the tests that prove it. B.S. Computer Science, CSU San Bernardino, December 2026."
+>
+  <ResumePage resume={entry.data} />
+</Base>
