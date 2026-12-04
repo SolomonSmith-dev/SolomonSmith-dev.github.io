@@ -10,7 +10,14 @@
 html {
   background-color: var(--color-background-body);
   color: var(--color-text-primary);
-  scroll-padding-top: 5rem;
+}
+
+/* The header is sticky only above 40rem (SiteShell.tsx); keep anchors and
+   focused links clear of it there. */
+@media (min-width: 40.0625rem) {
+  html {
+    scroll-padding-top: 5rem;
+  }
 }
 
 /* Focus ring in the accent for any control Astryx does not style itself

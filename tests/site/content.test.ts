@@ -40,6 +40,7 @@ describe('project entries', () => {
   it('the schema rejects an entry with no heading', () => {
     const data = frontmatter(join(projectsDir, 'phishguard.md')) as Record<string, unknown>;
     expect(projectSchema.safeParse({...data, heading: ''}).success).toBe(false);
+    expect(projectSchema.safeParse({...data, heading: '   '}).success).toBe(false);
   });
 });
 
@@ -62,14 +63,12 @@ describe('content rules (CLAUDE.md)', () => {
     expect(hits).toEqual([]);
   });
 
-  it('every evidence number on the PhishGuard page also appears on the Jekyll page', () => {
+  it('every PhishGuard evidence row is a row of the Jekyll evidence table, word for word', () => {
     // The Jekyll page is the reviewed source for these numbers until #33.
     const jekyll = readFileSync(join(root, '_projects/phishguard.md'), 'utf8');
     const data = projectSchema.parse(frontmatter(join(projectsDir, 'phishguard.md')));
     for (const row of data.evidence) {
-      for (const n of row.result.match(/\d[\d.,%e-]*\d%?|\d/g) ?? []) {
-        expect(jekyll, `number ${n}`).toContain(n);
-      }
+      expect(jekyll).toContain(`\n| ${row.result} | ${row.reproduce} |\n`);
     }
   });
 });

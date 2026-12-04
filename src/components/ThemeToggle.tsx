@@ -16,7 +16,7 @@ import {useEffect, useState} from 'react';
 import * as stylex from '@stylexjs/stylex';
 import {Theme} from '@astryxdesign/core/theme';
 import {a3stheticTheme} from '../themes/a3sthetic/a3sthetic';
-import {readStoredMode, storeMode, systemMode, type StoredMode} from '../lib/themeMode';
+import {applyThemeColor, readStoredMode, storeMode, systemMode, type StoredMode} from '../lib/themeMode';
 import {MoonIcon, SunIcon} from './icons';
 
 type Mode = StoredMode | 'system';
@@ -72,6 +72,7 @@ export default function ThemeToggle() {
         onClick={() => {
           storeMode(next);
           document.documentElement.setAttribute('data-theme', next);
+          applyThemeColor(next);
           setMode(next);
         }}
         {...stylex.props(styles.button)}

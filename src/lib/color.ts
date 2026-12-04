@@ -39,6 +39,14 @@ export function mix(a: string, b: string, t: number): string {
   );
 }
 
+/** An 8-digit hex colour laid over an opaque background, as 6-digit hex. */
+export function over(fg: string, bg: string): string {
+  const n = fg.replace('#', '');
+  if (n.length === 6) return `#${n.toUpperCase()}`;
+  const a = parseInt(n.slice(6, 8), 16) / 255;
+  return mix(bg, `#${n.slice(0, 6)}`, a);
+}
+
 /** Hex plus an alpha from 0 to 1, as #RRGGBBAA. */
 export function alpha(hex: string, a: number): string {
   const aa = Math.round(a * 255)

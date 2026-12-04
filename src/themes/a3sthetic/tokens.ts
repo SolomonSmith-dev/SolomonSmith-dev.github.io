@@ -76,7 +76,7 @@ export const status: Record<'success' | 'warning' | 'error' | 'info', {fill: Pai
 };
 
 // Categorical hues, remapped to pigments so nothing keeps Core's blues.
-const categorical: Record<string, Pair> = {
+export const categorical: Record<string, Pair> = {
   blue: pigments.ndebeleBlue,
   cyan: [mix(pigments.ndebeleBlue[0], pigments.houseGreen[0], 0.5), mix(pigments.ndebeleBlue[1], pigments.houseGreen[1], 0.5)],
   gray: ['#77756D', '#9C9B93'],
@@ -91,13 +91,18 @@ const categorical: Record<string, Pair> = {
 
 /** Text tone of a hue: pulled toward the ink so it reads on bg and surface. */
 export function hueText(p: Pair): Pair {
-  return [mix(p[0], L.text, 0.4), mix(p[1], D.text, 0.4)];
+  return [mix(p[0], L.text, 0.5), mix(p[1], D.text, 0.4)];
+}
+
+/** Pale fill of a hue; Astryx sets the hue's text on it (badges, tags). */
+export function hueFill(p: Pair): Pair {
+  return [alpha(p[0], 0.16), alpha(p[1], 0.2)];
 }
 
 function categoricalTokens(): Record<string, Pair> {
   const out: Record<string, Pair> = {};
   for (const [hue, p] of Object.entries(categorical)) {
-    out[`--color-background-${hue}`] = [alpha(p[0], 0.16), alpha(p[1], 0.2)];
+    out[`--color-background-${hue}`] = hueFill(p);
     out[`--color-border-${hue}`] = p;
     out[`--color-icon-${hue}`] = p;
     out[`--color-text-${hue}`] = hueText(p);

@@ -14,6 +14,6 @@ export async function getStaticPaths() {
 const {entry} = Astro.props;
 ---
 
-<Base title={`${entry.data.title}: Solomon Smith`} description={entry.data.description} current="work">
+<Base title={`${entry.data.title}: Solomon Smith`} description={entry.data.description}>
   <ProjectPage project={entry.data} body={entry.body ?? ''} />
 </Base>

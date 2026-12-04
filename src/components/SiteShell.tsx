@@ -13,7 +13,7 @@ import {Button} from '@astryxdesign/core/Button';
 import {Link} from '@astryxdesign/core/Link';
 import {Text} from '@astryxdesign/core/Text';
 import {a3stheticTheme} from '../themes/a3sthetic/a3sthetic';
-import {contactHref, nav, site, type Section} from '../site';
+import {contactHref, nav, site} from '../site';
 import {BogolanRule} from './BogolanRule';
 
 const PHONE = '@media (max-width: 40rem)';
@@ -41,7 +41,9 @@ const styles = stylex.create({
     textDecoration: 'none',
   },
   header: {
-    position: 'sticky',
+    // Sticky only on wide screens: on a phone or at high zoom the nav wraps
+    // and a sticky bar would cover anchor targets and focused links.
+    position: {default: 'sticky', [PHONE]: 'static'},
     insetBlockStart: 0,
     zIndex: 5,
     backgroundColor: 'var(--color-background-body)',
@@ -97,12 +99,13 @@ const styles = stylex.create({
 });
 
 type Props = {
-  current?: Section;
+  /** The page's path. A nav item is the current page only on an exact match. */
+  currentPath: string;
   toggle?: ReactNode;
   children: ReactNode;
 };
 
-export function SiteShell({current, toggle, children}: Props) {
+export function SiteShell({currentPath, toggle, children}: Props) {
   const year = new Date().getFullYear();
   return (
     <Theme theme={a3stheticTheme}>
@@ -119,10 +122,10 @@ export function SiteShell({current, toggle, children}: Props) {
                 <div {...stylex.props(styles.navLinks)}>
                   {nav.map((item) => (
                     <TopNavItem
-                      key={item.section}
+                      key={item.href}
                       label={item.label}
                       href={item.href}
-                      isSelected={item.section === current}
+                      isSelected={item.href === currentPath}
                     />
                   ))}
                 </div>

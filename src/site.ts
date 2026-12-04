@@ -12,13 +12,11 @@ export const site = {
   feed: '/feed.xml',
 } as const;
 
-export type Section = 'work' | 'about' | 'resume' | 'writing';
-
-export const nav: ReadonlyArray<{section: Section; label: string; href: string}> = [
-  {section: 'work', label: 'Work', href: '/projects/'},
-  {section: 'about', label: 'About', href: '/about/'},
-  {section: 'resume', label: 'Resume', href: '/resume/'},
-  {section: 'writing', label: 'Writing', href: '/blog/'},
+export const nav: ReadonlyArray<{label: string; href: string}> = [
+  {label: 'Work', href: '/projects/'},
+  {label: 'About', href: '/about/'},
+  {label: 'Resume', href: '/resume/'},
+  {label: 'Writing', href: '/blog/'},
 ];
 
 export const contactHref = `mailto:${site.email}?subject=Opportunity%20for%20Solomon%20Smith`;

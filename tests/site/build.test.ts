@@ -44,8 +44,8 @@ describe('PhishGuard page', () => {
     expect(html).toContain('family=Newsreader');
   });
 
-  it('marks the current section and has a skip link', () => {
-    expect(html).toMatch(/aria-current="page"[^>]*>|<a[^>]*aria-current="page"/);
+  it('claims no nav item as the current page (none links here) and has a skip link', () => {
+    expect(html).not.toContain('aria-current="page"');
     expect(html).toContain('href="#main"');
     expect(html).toContain('id="main"');
   });
