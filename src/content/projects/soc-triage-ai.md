@@ -20,7 +20,6 @@ image:
 result:
   value: "76 of 100"
   label: "harness cases passing in a live run"
-  source: "`tests/harness/harness_results.json`, run 2026-10-09 on `claude-sonnet-4-5`"
 evidence:
   - result: "109 pytest tests, 94 offline"
     reproduce: "`pytest tests/unit packages/contracts/tests` needs no key; the rest run in CI against Postgres 16"

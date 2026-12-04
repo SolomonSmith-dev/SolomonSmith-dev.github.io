@@ -13,7 +13,6 @@ links:
 result:
   value: "1,653"
   label: "judges covered by CourtRules, where a fail-closed citation verifier gates every answer on judge pages"
-  source: "The platform's judge coverage. The code is private, so no public command reproduces it"
 evidenceSourceHeading: "Where it comes from"
 evidenceIntro: |
   The code is private, so these come from the product and my resume, not a public command.

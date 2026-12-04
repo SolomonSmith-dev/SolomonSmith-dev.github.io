@@ -19,7 +19,6 @@ image:
 result:
   value: "197"
   label: "pytest tests pass in the shipper and retention suites"
-  source: "`cd sensor/shipper && pytest -q tests ../suricata/test_retention.py`"
 evidence:
   - result: "119 passed, 5 files"
     reproduce: "`cd api && npm ci && npm test`, vitest on the Workers runtime"

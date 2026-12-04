@@ -13,7 +13,6 @@ links:
 result:
   value: "113"
   label: "tests pass"
-  source: "`pytest -q` on Python 3.11, run 2026-11-03"
 evidence:
   - result: "113 passed"
     reproduce: "`pytest -q` on Python 3.11, run 2026-11-03; security 13, confidence 22, session 15, ask 14 among them"

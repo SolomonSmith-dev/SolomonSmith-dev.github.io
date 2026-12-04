@@ -12,7 +12,6 @@ links:
 result:
   value: "524"
   label: "tests, run in CI on Ubuntu and macOS under the real sandbox"
-  source: "`uv run pytest --collect-only -q`"
 evidence:
   - result: "524 tests"
     reproduce: "`uv run pytest --collect-only -q`; CI runs them on Ubuntu and macOS under the real sandbox (`AGENT_TEAM_REQUIRE_SRT=1`)"
