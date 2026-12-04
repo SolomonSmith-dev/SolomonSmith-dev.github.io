@@ -9,6 +9,7 @@
     "check": "astro check",
     "test": "vitest run",
     "preview": "astro preview",
+    "parity": "node scripts/parity.mjs",
     "doctor": "astryx doctor --built dist"
   },
   "dependencies": {

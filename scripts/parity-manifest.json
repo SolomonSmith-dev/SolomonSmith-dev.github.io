@@ -1,0 +1,63 @@
+{
+  "origin": "https://solomonsmith.dev",
+  "addresses": [
+    "/",
+    "/projects/",
+    "/projects/courtrules/",
+    "/projects/arda/",
+    "/projects/soc-triage-ai/",
+    "/projects/sentinel/",
+    "/projects/phishguard/",
+    "/projects/agentic-engineering-os/",
+    "/projects/docmind/",
+    "/blog/",
+    "/blog/building-soc-triage-copilot/",
+    "/blog/solomon-loop/",
+    "/about/",
+    "/resume/",
+    "/log/",
+    "/card/",
+    "/404.html"
+  ],
+  "files": [
+    "/CNAME",
+    "/robots.txt",
+    "/llms.txt",
+    "/site.webmanifest",
+    "/feed.xml",
+    "/sitemap.xml",
+    "/activity.json",
+    "/assets/resume/SolomonSmithResume.pdf",
+    "/assets/images/og-default.png",
+    "/assets/images/favicon.svg",
+    "/assets/images/favicon-32.png",
+    "/assets/images/apple-touch-icon.png",
+    "/assets/images/headshot.jpg",
+    "/assets/img/projects/arda-demo-page.png",
+    "/assets/img/projects/sentinel-dashboard-desktop.jpg",
+    "/assets/img/projects/soc-triage-streamlit-ui.png"
+  ],
+  "redirects": {
+    "/projects/ai/security/2026/04/30/building-soc-triage-copilot.html": "/blog/building-soc-triage-copilot/",
+    "/2026/04/30/building-soc-triage-copilot.html": "/blog/building-soc-triage-copilot/"
+  },
+  "notInSitemap": ["/404.html", "/card/"],
+  "pending": [
+    "/",
+    "/projects/",
+    "/projects/courtrules/",
+    "/projects/arda/",
+    "/projects/soc-triage-ai/",
+    "/projects/sentinel/",
+    "/projects/agentic-engineering-os/",
+    "/projects/docmind/",
+    "/blog/",
+    "/blog/building-soc-triage-copilot/",
+    "/blog/solomon-loop/",
+    "/about/",
+    "/resume/",
+    "/log/",
+    "/card/",
+    "/404.html"
+  ]
+}

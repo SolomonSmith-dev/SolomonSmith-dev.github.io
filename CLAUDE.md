@@ -150,6 +150,15 @@ npm test        # vitest: tests/site/ (build output tests need `npm run build` f
 When `graphify-out/graph.json` exists, answer codebase questions with `graphify query "<q>"` (also `path` / `explain`) before grep or explore agents. Rebuild with `graphify update` after large structural changes. No secrets in commits or docs. Ops spine: `~/Projects/personal-tech-ops`.
 <!-- END icm-graphify generated -->
 
+## Astro site: head data, fixed addresses and parity (#31)
+
+- Head data: `src/components/SeoHead.astro`, used by `Base.astro`. Pass `title` and `description`; optional `image`, `imageAlt`, `type="article"`, `publishedTime`, `noindex`. Site-wide words and the WebSite and Person JSON-LD are in `src/lib/seo.ts`.
+- Files at fixed addresses (`CNAME`, `robots.txt`, `llms.txt`, `site.webmanifest`, `assets/images`, `assets/img`, `assets/resume`) stay where they are; `src/integrations/static-files.mjs` copies them into the build.
+- `/sitemap.xml` is written by `src/integrations/sitemap.mjs` from the built pages (`noindex` pages are left out). `/feed.xml` is Atom (`src/lib/atom.ts`). `/activity.json` is `src/data/activity.json`. Old addresses redirect from `src/lib/redirects.ts`.
+- Data: `src/data/` (activity, activity log, featured numbers, log notes). Jekyll reads the same files through `data_dir` until #33.
+- Parity: `npm run parity` after a build checks `scripts/parity-manifest.json`: every live address and required file, the redirects, the sitemap, the feed, and no repo file. `pending` lists pages whose ticket has not landed; remove an entry when its page is built. `npm run parity -- --strict` ignores `pending` (ticket #33).
+- `/redirects.json` is not built: nothing was found that reads it.
+
 <!-- ASTRYX:START -->
 Astryx v0.7.18 · 174 components
 CLI: run every command as `npx astryx <cmd>` (shown below as `astryx ...`).

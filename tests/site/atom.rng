@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  RELAX NG schema for Atom 1.0, transcribed into XML syntax from RFC 4287
+  appendix B (https://www.rfc-editor.org/rfc/rfc4287#appendix-B).
+  Narrower than the RFC in two places: no XHTML or media-type inline content
+  (the feed does not use them), and dates must carry a time zone (section 3.3).
+  The co-constraints RELAX NG cannot express are in feed.test.ts.
+-->
+<grammar xmlns="http://relaxng.org/ns/structure/1.0"
+         datatypeLibrary="http://www.w3.org/2001/XMLSchema-datatypes"
+         ns="http://www.w3.org/2005/Atom">
+  <start>
+    <ref name="feed"/>
+  </start>
+
+  <define name="common">
+    <optional><attribute name="base" ns="http://www.w3.org/XML/1998/namespace"/></optional>
+    <optional>
+      <attribute name="lang" ns="http://www.w3.org/XML/1998/namespace">
+        <data type="string"><param name="pattern">[A-Za-z]{1,8}(-[A-Za-z0-9]{1,8})*</param></data>
+      </attribute>
+    </optional>
+  </define>
+
+  <define name="textConstruct">
+    <ref name="common"/>
+    <optional>
+      <attribute name="type" ns="">
+        <choice><value>text</value><value>html</value></choice>
+      </attribute>
+    </optional>
+    <text/>
+  </define>
+
+  <define name="date">
+    <ref name="common"/>
+    <data type="dateTime">
+      <param name="pattern">.+T.+(Z|[+\-]\d\d:\d\d)</param>
+    </data>
+  </define>
+
+  <define name="person">
+    <ref name="common"/>
+    <interleave>
+      <element name="name"><text/></element>
+      <optional><element name="uri"><data type="anyURI"/></element></optional>
+      <optional>
+        <element name="email">
+          <data type="string"><param name="pattern">.+@.+</param></data>
+        </element>
+      </optional>
+    </interleave>
+  </define>
+
+  <define name="author">
+    <element name="author"><ref name="person"/></element>
+  </define>
+  <define name="contributor">
+    <element name="contributor"><ref name="person"/></element>
+  </define>
+
+  <define name="category">
+    <element name="category">
+      <ref name="common"/>
+      <attribute name="term" ns=""/>
+      <optional><attribute name="scheme" ns=""/></optional>
+      <optional><attribute name="label" ns=""/></optional>
+    </element>
+  </define>
+
+  <define name="link">
+    <element name="link">
+      <ref name="common"/>
+      <attribute name="href" ns=""><data type="anyURI"/></attribute>
+      <optional><attribute name="rel" ns=""/></optional>
+      <optional>
+        <attribute name="type" ns="">
+          <data type="string"><param name="pattern">.+/.+</param></data>
+        </attribute>
+      </optional>
+      <optional><attribute name="hreflang" ns=""/></optional>
+      <optional><attribute name="title" ns=""/></optional>
+      <optional><attribute name="length" ns=""/></optional>
+    </element>
+  </define>
+
+  <define name="id">
+    <element name="id"><ref name="common"/><data type="anyURI"/></element>
+  </define>
+  <define name="title">
+    <element name="title"><ref name="textConstruct"/></element>
+  </define>
+  <define name="updated">
+    <element name="updated"><ref name="date"/></element>
+  </define>
+
+  <define name="generator">
+    <element name="generator">
+      <ref name="common"/>
+      <optional><attribute name="uri" ns=""/></optional>
+      <optional><attribute name="version" ns=""/></optional>
+      <text/>
+    </element>
+  </define>
+
+  <define name="content">
+    <element name="content">
+      <ref name="common"/>
+      <choice>
+        <group>
+          <optional>
+            <attribute name="type" ns="">
+              <choice><value>text</value><value>html</value></choice>
+            </attribute>
+          </optional>
+          <text/>
+        </group>
+        <group>
+          <optional><attribute name="type" ns=""/></optional>
+          <attribute name="src" ns=""><data type="anyURI"/></attribute>
+          <empty/>
+        </group>
+      </choice>
+    </element>
+  </define>
+
+  <!-- Elements from other namespaces are allowed anywhere metadata is. -->
+  <define name="extension">
+    <element>
+      <anyName><except><nsName/></except></anyName>
+      <ref name="anything"/>
+    </element>
+  </define>
+  <define name="anything">
+    <zeroOrMore>
+      <choice>
+        <attribute><anyName/></attribute>
+        <element><anyName/><ref name="anything"/></element>
+        <text/>
+      </choice>
+    </zeroOrMore>
+  </define>
+
+  <define name="feed">
+    <element name="feed">
+      <ref name="common"/>
+      <interleave>
+        <zeroOrMore><ref name="author"/></zeroOrMore>
+        <zeroOrMore><ref name="category"/></zeroOrMore>
+        <zeroOrMore><ref name="contributor"/></zeroOrMore>
+        <optional><ref name="generator"/></optional>
+        <optional><element name="icon"><data type="anyURI"/></element></optional>
+        <ref name="id"/>
+        <zeroOrMore><ref name="link"/></zeroOrMore>
+        <optional><element name="logo"><data type="anyURI"/></element></optional>
+        <optional><element name="rights"><ref name="textConstruct"/></element></optional>
+        <optional><element name="subtitle"><ref name="textConstruct"/></element></optional>
+        <ref name="title"/>
+        <ref name="updated"/>
+        <zeroOrMore><ref name="extension"/></zeroOrMore>
+        <zeroOrMore><ref name="entry"/></zeroOrMore>
+      </interleave>
+    </element>
+  </define>
+
+  <define name="entry">
+    <element name="entry">
+      <ref name="common"/>
+      <interleave>
+        <zeroOrMore><ref name="author"/></zeroOrMore>
+        <zeroOrMore><ref name="category"/></zeroOrMore>
+        <optional><ref name="content"/></optional>
+        <zeroOrMore><ref name="contributor"/></zeroOrMore>
+        <ref name="id"/>
+        <zeroOrMore><ref name="link"/></zeroOrMore>
+        <optional><element name="published"><ref name="date"/></element></optional>
+        <optional><element name="rights"><ref name="textConstruct"/></element></optional>
+        <optional><element name="summary"><ref name="textConstruct"/></element></optional>
+        <ref name="title"/>
+        <ref name="updated"/>
+        <zeroOrMore><ref name="extension"/></zeroOrMore>
+      </interleave>
+    </element>
+  </define>
+</grammar>
