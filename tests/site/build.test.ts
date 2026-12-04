@@ -48,6 +48,28 @@ describe('JavaScript per page', () => {
     expect(built.filter((f) => !loaded.has(f))).toEqual([]);
   });
 
+  // client:only components are left out of the server build, which writes the
+  // CSS (src/lib/islandStyles.ts puts them back).
+  it('has a CSS rule for every StyleX class an island uses', () => {
+    const files = readdirSync(join(dist, '_astro'));
+    const css = files
+      .filter((f) => f.endsWith('.css'))
+      .map((f) => readFileSync(join(dist, '_astro', f), 'utf8'))
+      .join('\n');
+    const islands = files.filter((f) => /^(ThemeToggle|QuoteVerifier)\..*\.js$/.test(f));
+    expect(islands).toHaveLength(2);
+    for (const f of islands) {
+      const js = readFileSync(join(dist, '_astro', f), 'utf8');
+      // String literals made only of StyleX atomic class names.
+      const classes = [...js.matchAll(/[`"']((?:x[0-9a-z]{4,})(?: x[0-9a-z]{4,})*)[`"']/g)].flatMap((m) =>
+        m[1].split(' '),
+      );
+      expect(classes.length, f).toBeGreaterThan(10);
+      const missing = [...new Set(classes)].filter((c) => !new RegExp(`\\.${c}(?![0-9a-z])`).test(css));
+      expect(missing, f).toEqual([]);
+    }
+  });
+
   it('loads the verifier only on the CourtRules page, within 115 KB gzip in all', () => {
     const demoPage = scriptsOf(read('projects/courtrules'));
     expect([...demoPage].some((f) => f.startsWith('QuoteVerifier.'))).toBe(true);
