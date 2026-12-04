@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import {LogPage} from '../components/LogPage';
+import {weeks} from '../lib/activity';
+---
+
+<Base
+  title="Log: Solomon Smith"
+  description="A weekly log of what Solomon Smith is building, generated from GitHub activity by scripts/activity.py."
+>
+  <LogPage weeks={weeks()} />
+</Base>
