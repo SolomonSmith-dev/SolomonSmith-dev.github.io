@@ -1,6 +1,7 @@
 // One project page. Results first: the claim, the facts, then the evidence,
 // then how it works. One column, left-aligned, reading measure 40rem.
 
+import type {ReactNode} from 'react';
 import * as stylex from '@stylexjs/stylex';
 import {Button} from '@astryxdesign/core/Button';
 import {Heading} from '@astryxdesign/core/Heading';
@@ -69,9 +70,11 @@ type Props = {
   body: string;
   /** Built URL of project.image.file. */
   imageSrc?: string;
+  /** The page's interactive demo, from the `demo` slot. */
+  demo?: ReactNode;
 };
 
-export function ProjectPage({project, body, imageSrc}: Props) {
+export function ProjectPage({project, body, imageSrc, demo}: Props) {
   const {image} = project;
   const [primary, ...rest] = project.links;
   return (
@@ -94,6 +97,11 @@ export function ProjectPage({project, body, imageSrc}: Props) {
           {primary ? (
             <MetadataListItem label={primary.label}>
               <Link href={primary.url}>{primary.url.replace(/^https:\/\//, '')}</Link>
+            </MetadataListItem>
+          ) : null}
+          {project.demo ? (
+            <MetadataListItem label="Demo">
+              <Link href={`#${project.demo}`}>Try the verifier</Link>
             </MetadataListItem>
           ) : null}
         </MetadataList>
@@ -131,6 +139,13 @@ export function ProjectPage({project, body, imageSrc}: Props) {
       <div {...stylex.props(styles.body)}>
         <Markdown contentWidth="100%">{body}</Markdown>
       </div>
+
+      {demo ? (
+        <>
+          <BogolanRule />
+          {demo}
+        </>
+      ) : null}
 
       <nav aria-label="Project links" {...stylex.props(styles.actions)}>
         {primary ? <Button variant="primary" label={primary.label} href={primary.url} rel="noopener" /> : null}

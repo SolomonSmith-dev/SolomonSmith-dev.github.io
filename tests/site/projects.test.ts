@@ -101,6 +101,25 @@ for (const {slug, data, body} of projects) {
       expect(body).not.toContain('{: .');
     });
 
+    it(data.demo ? 'has the demo at its anchor, the only extra JavaScript' : 'ships only the theme toggle', () => {
+      const d = doc();
+      const islands = [...d.querySelectorAll('astro-island')].map((i) => i.getAttribute('component-url') ?? '');
+      expect(d.querySelectorAll('script[src]')).toHaveLength(0);
+      expect(islands.filter((u) => /\/ThemeToggle\./.test(u))).toHaveLength(1);
+      expect(islands).toHaveLength(data.demo ? 2 : 1);
+      if (!data.demo) return;
+      const section = d.getElementById(data.demo);
+      expect(section?.tagName).toBe('SECTION');
+      // Readable without JavaScript: the source, and that nothing was checked.
+      expect(read(section)).toContain('count every day, including intermediate Saturdays, Sundays, and legal holidays;');
+      expect(read(section?.querySelector('noscript') ?? null)).toContain('No quote has been verified.');
+      const island = section?.querySelector('astro-island');
+      expect(island?.getAttribute('component-url')).toMatch(/\/QuoteVerifier\./);
+      expect(island?.getAttribute('client')).toBe('only');
+      expect(d.querySelector(`main a[href="#${data.demo}"]`)).not.toBeNull();
+      expect(page('projects').querySelector(`a[href="/projects/${slug}/#${data.demo}"]`)).not.toBeNull();
+    });
+
     if (data.image) {
       const image = data.image;
       it('shows its screenshot with alt text, served from the build', () => {

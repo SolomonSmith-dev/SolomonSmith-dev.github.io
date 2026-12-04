@@ -10,6 +10,7 @@ stack: [TypeScript, Next.js, Supabase, PostgreSQL, NDJSON streaming]
 links:
   - label: "Product"
     url: "https://courtrules.app"
+demo: frcp-demo
 result:
   value: "1,653"
   label: "judges covered by CourtRules, where a fail-closed citation verifier gates every answer on judge pages"

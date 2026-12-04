@@ -18,6 +18,46 @@ beforeAll(() => {
   html = readFileSync(pagePath, 'utf8');
 });
 
+/** Every script a page can load: its islands' files and all they import. */
+function scriptsOf(page: string): Set<string> {
+  const found = new Set<string>();
+  const queue = [...page.matchAll(/(?:component|renderer|before-hydration)-url="\/_astro\/([^"]+\.js)"/g)].map(
+    (m) => m[1],
+  );
+  while (queue.length) {
+    const file = queue.pop() as string;
+    if (found.has(file)) continue;
+    found.add(file);
+    const code = readFileSync(join(dist, '_astro', file), 'utf8');
+    // Static and dynamic imports of sibling chunks.
+    for (const m of code.matchAll(/(?:from|import)\s*\(?\s*["'`]\.\/([^"'`]+\.js)["'`]/g)) queue.push(m[1]);
+  }
+  return found;
+}
+
+const gzipSize = (files: Iterable<string>) =>
+  [...files].reduce((sum, f) => sum + gzipSync(readFileSync(join(dist, '_astro', f))).length, 0);
+
+describe('JavaScript per page', () => {
+  const read = (path: string) => readFileSync(join(dist, path, 'index.html'), 'utf8');
+
+  it('leaves no script in the build that no page can load', () => {
+    const pages = readdirSync(dist, {recursive: true, encoding: 'utf8'}).filter((f) => f.endsWith('.html'));
+    const loaded = new Set(pages.flatMap((f) => [...scriptsOf(readFileSync(join(dist, f), 'utf8'))]));
+    const built = readdirSync(join(dist, '_astro')).filter((f) => f.endsWith('.js'));
+    expect(built.filter((f) => !loaded.has(f))).toEqual([]);
+  });
+
+  it('loads the verifier only on the CourtRules page, within 115 KB gzip in all', () => {
+    const demoPage = scriptsOf(read('projects/courtrules'));
+    expect([...demoPage].some((f) => f.startsWith('QuoteVerifier.'))).toBe(true);
+    for (const path of ['projects', 'projects/phishguard', 'projects/arda']) {
+      expect([...scriptsOf(read(path))].some((f) => f.startsWith('QuoteVerifier.')), path).toBe(false);
+    }
+    expect(gzipSize(demoPage)).toBeLessThan(115 * 1024);
+  });
+});
+
 describe('PhishGuard page', () => {
   it('is a static file at the current URL', () => {
     expect(statSync(pagePath).isFile()).toBe(true);
@@ -59,9 +99,7 @@ describe('PhishGuard page', () => {
   });
 
   it('keeps the shell JavaScript under 110 KB gzip', () => {
-    const js = readdirSync(join(dist, '_astro')).filter((f) => f.endsWith('.js'));
-    const gz = js.reduce((sum, f) => sum + gzipSync(readFileSync(join(dist, '_astro', f))).length, 0);
-    expect(gz).toBeLessThan(110 * 1024);
+    expect(gzipSize(scriptsOf(html))).toBeLessThan(110 * 1024);
   });
 
   it('publishes no repo file as a page', () => {

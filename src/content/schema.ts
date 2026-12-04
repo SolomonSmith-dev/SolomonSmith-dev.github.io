@@ -54,6 +54,8 @@ export const projectSchema = z
     stack: z.array(text).min(1),
     links: z.array(link).default([]),
     image: image.optional(),
+    // An interactive demo on the project page. The value is its anchor id.
+    demo: z.literal('frcp-demo').optional(),
     result,
     // Markdown above the evidence table.
     evidenceIntro: z.string().optional(),

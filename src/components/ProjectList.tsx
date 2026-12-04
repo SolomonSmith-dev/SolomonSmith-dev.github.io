@@ -122,6 +122,13 @@ function Row({slug, data}: ListedProject) {
               Case study
             </Link>
           </span>
+          {data.demo ? (
+            <span {...stylex.props(styles.metaItem)}>
+              <Link href={`${href}#${data.demo}`} type="supporting" label={`Try the verifier: ${data.title}`}>
+                Try the verifier
+              </Link>
+            </span>
+          ) : null}
           {primary ? (
             <span {...stylex.props(styles.metaItem)}>
               <Link href={primary.url} type="supporting" label={`${primary.label}: ${data.title}`} rel="noopener">
