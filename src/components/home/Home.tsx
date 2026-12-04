@@ -78,9 +78,10 @@ const styles = stylex.create({
 });
 
 export function Home({projects}: {projects: LeadProject[]}) {
+  const courtrules = projects.find((p) => p.slug === 'courtrules');
   return (
     <div {...stylex.props(styles.page)}>
-      <HomeHero />
+      <HomeHero courtrulesUrl={courtrules?.data.links[0]?.url} />
       <BogolanRule />
 
       <section {...stylex.props(styles.section)} aria-labelledby="work-title" id="work">
@@ -90,7 +91,8 @@ export function Home({projects}: {projects: LeadProject[]}) {
           </Heading>
           <Link href="/projects/">All projects</Link>
         </div>
-        <ul {...stylex.props(styles.list)}>
+        {/* role="list": Safari drops list semantics when list-style is none. */}
+        <ul role="list" {...stylex.props(styles.list)}>
           {projects.map(({slug, data}) => (
             <li key={slug} {...stylex.props(styles.item)}>
               <div {...stylex.props(styles.titleRow)}>

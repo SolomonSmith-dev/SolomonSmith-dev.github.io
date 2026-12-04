@@ -91,7 +91,8 @@ const styles = stylex.create({
   },
 });
 
-export function HomeHero() {
+/** `courtrulesUrl` is the CourtRules product link from its collection entry. */
+export function HomeHero({courtrulesUrl}: {courtrulesUrl?: string}) {
   return (
     <section {...stylex.props(styles.hero)} aria-labelledby="home-title">
       <div {...stylex.props(styles.titleBlock)}>
@@ -99,7 +100,7 @@ export function HomeHero() {
           <span {...stylex.props(styles.name)}>{hero.name}</span>{' '}
           <span {...stylex.props(styles.role)}>{hero.role}</span>
         </Heading>
-        <ul {...stylex.props(styles.sub)} aria-label="At a glance">
+        <ul role="list" {...stylex.props(styles.sub)} aria-label="At a glance">
           {hero.sub.map((item, i) => (
             <li key={item} {...stylex.props(styles.subItem)}>
               {i > 0 ? (
@@ -118,9 +119,13 @@ export function HomeHero() {
       <div {...stylex.props(styles.lede)}>
         <Text type="large" weight="normal" as="p" display="block">
           Founding Engineer building grounded, fail-closed legal AI at Recursa AI /{' '}
-          <Link href="https://courtrules.app" rel="noopener" type="inherit">
-            CourtRules
-          </Link>
+          {courtrulesUrl ? (
+            <Link href={courtrulesUrl} rel="noopener" type="inherit">
+              CourtRules
+            </Link>
+          ) : (
+            'CourtRules'
+          )}
           . Before Computer Science, I spent 10+ years leading high-pressure kitchens, from dishwasher to Head Chef.
           Now I ship production AI systems directly with end users, under real-world constraints.
         </Text>

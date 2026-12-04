@@ -7,8 +7,11 @@ import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {JSDOM} from 'jsdom';
 import {parse} from 'yaml';
+import {createElement} from 'react';
+import {renderToStaticMarkup} from 'react-dom/server';
 import {describe, expect, it} from 'vitest';
 import {projectSchema, type Project} from '../../src/content/schema';
+import {Home} from '../../src/components/home/Home';
 import {LEAD_ORDER, leadProjects} from '../../src/components/home/homeContent';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
@@ -52,6 +55,14 @@ describe('lead projects', () => {
       expect(source, data.heading).not.toContain(data.heading);
     }
   });
+
+  it('render a result label as inline Markdown', () => {
+    const [first, ...rest] = leads;
+    const marked = {...first, data: {...first.data, result: {...first.data.result, label: 'from `report.txt`'}}};
+    const html = renderToStaticMarkup(createElement(Home, {projects: [marked, ...rest]}));
+    expect(html).toMatch(/<code[^>]*>report\.txt<\/code>/);
+    expect(html).not.toContain('`report.txt`');
+  });
 });
 
 describe('/', () => {
@@ -84,6 +95,18 @@ describe('/', () => {
     });
   });
 
+  it('links CourtRules in the proof points to the product URL in its collection entry', () => {
+    const courtrules = leads.find((p) => p.slug === 'courtrules')!;
+    const link = [...doc().querySelectorAll('main section p a')].find((a) => read(a) === 'CourtRules');
+    expect(link?.getAttribute('href')).toBe(courtrules.data.links[0].url);
+  });
+
+  it('keeps list semantics on both lists (Safari drops them when list-style is none)', () => {
+    const lists = [...doc().querySelectorAll('main ul')];
+    expect(lists.length).toBeGreaterThanOrEqual(2);
+    for (const ul of lists) expect(ul.getAttribute('role')).toBe('list');
+  });
+
   it('has a contact route and the resume link in the page body', () => {
     const main = doc().querySelector('main')!;
     const hrefs = [...main.querySelectorAll('a')].map((a) => a.getAttribute('href'));
@@ -94,6 +117,7 @@ describe('/', () => {
   it('ships one island (the theme toggle) and no other page JavaScript', () => {
     const html = readFileSync(file, 'utf8');
     expect(html.match(/<astro-island\b/g) ?? []).toHaveLength(1);
+    expect(html).toMatch(/component-url="\/_astro\/ThemeToggle\.[^"]+\.js"/);
     expect(html.match(/<script[^>]+src=/g) ?? []).toHaveLength(0);
   });
 
@@ -102,6 +126,15 @@ describe('/', () => {
       .filter((f) => f.endsWith('.css'))
       .map((f) => readFileSync(join(dist, '_astro', f), 'utf8'))
       .join('\n');
-    expect(css).toMatch(/@media \(prefers-reduced-motion: ?reduce\)\{[^}]*animation-name: ?none/);
+    // The opening section itself must carry both rules: an animation by
+    // default, and `animation-name: none` under reduced motion.
+    const classes = (doc().querySelector('section[aria-labelledby="home-title"]')?.className ?? '').split(/\s+/);
+    const animationName = (cls: string, reduced: boolean) => {
+      const media = reduced ? String.raw`@media \(prefers-reduced-motion: ?reduce\)\s*\{\s*` : String.raw`(?:^|[}\s])`;
+      const rule = new RegExp(String.raw`${media}\.${cls}[^{}]*\{\s*animation-name:\s*([^;}]+)`, 'm');
+      return rule.exec(css)?.[1].trim();
+    };
+    expect(classes.some((c) => animationName(c, true) === 'none')).toBe(true);
+    expect(classes.some((c) => (animationName(c, false) ?? 'none') !== 'none')).toBe(true);
   });
 });
