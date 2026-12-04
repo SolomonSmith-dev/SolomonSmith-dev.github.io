@@ -14,7 +14,7 @@ const ORIGIN = 'https://solomonsmith.dev';
 const manifest = {
   origin: ORIGIN,
   addresses: ['/', '/blog/a-post/', '/404.html'],
-  files: ['/CNAME', '/robots.txt', '/feed.xml', '/sitemap.xml'],
+  files: ['/CNAME', '/robots.txt', '/feed.xml', '/sitemap.xml', '/assets/images/og.png'],
   redirects: {'/2026/old.html': '/blog/a-post/'},
   notInSitemap: ['/404.html'],
   pending: [] as string[],
@@ -97,6 +97,12 @@ describe('parity check', () => {
     'Gemfile',
     '_astro/notes.md',
     'assets/main.scss',
+    // Under assets/ only the files named in the manifest are published.
+    'assets/images/docs/hire-hero-ctas.webp',
+    'assets/images/notes.png',
+    'assets/resume/draft.pdf',
+    '_astro/tests/capture.png',
+    '_sass/minima/base.css',
   ])('fails when the repo file %s is in the build', (path) => {
     const {code, text} = run({[path]: 'x'});
     expect(code).toBe(1);

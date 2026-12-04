@@ -3,7 +3,7 @@
 // copies them to the same address. Jekyll serves the same files until #33.
 
 import {cpSync, existsSync, readFileSync, statSync} from 'node:fs';
-import {extname, join, normalize} from 'node:path';
+import {basename, extname, join, normalize} from 'node:path';
 import {fileURLToPath} from 'node:url';
 
 export const STATIC_FILES = ['CNAME', 'robots.txt', 'llms.txt', 'site.webmanifest'];
@@ -18,7 +18,8 @@ const TYPES = {
   '.webmanifest': 'application/manifest+json',
 };
 
-const notHidden = (source) => !/[/\\]\./.test(source.slice(source.indexOf('assets')));
+// .DS_Store and friends stay on this machine.
+const notHidden = (source) => !basename(source).startsWith('.');
 
 export function staticFiles() {
   let root;

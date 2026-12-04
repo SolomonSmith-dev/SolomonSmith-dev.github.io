@@ -84,6 +84,8 @@ collections:
 exclude:
   - docs/
   - scripts/
+  # The Astro site. data_dir still reads src/data/; it is not published.
+  - src/
   - CLAUDE.md
   - .sass-cache/
   - .jekyll-cache/

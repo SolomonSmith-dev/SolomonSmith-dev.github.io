@@ -95,12 +95,9 @@ for (const [from, to] of Object.entries(redirects)) {
 }
 
 // 3. Nothing from the repository is published. This is an allow list: pages,
-// the build's own assets, public assets and the files named in the manifest.
-const IMAGES = ['png', 'jpg', 'jpeg', 'webp', 'avif', 'gif', 'svg', 'ico'];
-const ALLOWED_UNDER = {
-  _astro: [...IMAGES, 'js', 'css', 'woff', 'woff2'],
-  assets: [...IMAGES, 'pdf'],
-};
+// the build's own output under _astro/, and the files named in the manifest.
+// A new file at a fixed address (anything under assets/) needs a manifest line.
+const BUILD_OUTPUT = new Set('js css woff woff2 png jpg jpeg webp avif gif svg ico'.split(' '));
 // Folders of this repository that must never be a part of the site.
 const REPO_FOLDERS = new Set(
   'tests scripts src docs node_modules vendor _data _posts _projects _includes _layouts _sass'.split(' '),
@@ -115,10 +112,13 @@ function isAllowed(path) {
   const dot = name.lastIndexOf('.');
   const stem = dot > 0 ? name.slice(0, dot) : name;
   const extension = dot > 0 ? name.slice(dot + 1) : '';
-  if (REPO_FOLDERS.has(parts[0].toLowerCase()) || REPO_DOCS.has(stem)) return false;
-  if (/\.(test|spec)\.[cm]?[jt]sx?$/.test(name)) return false;
+  if (REPO_DOCS.has(stem) || /\.(test|spec)\.[cm]?[jt]sx?$/.test(name)) return false;
+  // A page may have any slug below the top folder; a file may not sit in a
+  // repository folder at any depth.
+  const folders = extension === 'html' ? parts.slice(0, 1) : parts.slice(0, -1);
+  if (folders.some((folder) => REPO_FOLDERS.has(folder.toLowerCase()))) return false;
   if (listed.has(path) || extension === 'html') return true;
-  return parts.length > 1 && (ALLOWED_UNDER[parts[0]]?.includes(extension) ?? false);
+  return parts.length > 1 && parts[0] === '_astro' && BUILD_OUTPUT.has(extension);
 }
 for (const path of built) {
   if (!isAllowed(path)) fail(`repo file in the build: ${path}`);
