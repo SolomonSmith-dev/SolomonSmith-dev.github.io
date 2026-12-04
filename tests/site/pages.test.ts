@@ -1,7 +1,7 @@
 // The plain pages in the built output, as a visitor's browser receives them.
 // Run `npm run build` first; CI runs the build before the tests.
 
-import {existsSync, readFileSync} from 'node:fs';
+import {existsSync, readFileSync, readdirSync} from 'node:fs';
 import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {runInNewContext} from 'node:vm';
@@ -131,14 +131,23 @@ function readIfPresent(file: string): string | null {
 }
 
 describe('blog', () => {
-  it('lists both posts, newest first, with dates', () => {
+  it('lists every post in the collection, newest first, with dates', () => {
+    const postsDir = join(root, 'src/content/posts');
+    const posts = readdirSync(postsDir)
+      .map((file) => ({
+        href: `/blog/${file.replace(/\.md$/, '')}/`,
+        time: Date.parse(/^date: (.+)$/m.exec(readFileSync(join(postsDir, file), 'utf8'))![1]),
+      }))
+      .sort((a, b) => b.time - a.time);
     const doc = documentOf('/blog/');
     const links = [...doc.querySelectorAll('main h2 a')].map((a) => a.getAttribute('href'));
-    expect(links).toEqual(['/blog/solomon-loop/', '/blog/building-soc-triage-copilot/']);
-    expect([...doc.querySelectorAll('main time')].map((t) => t.textContent)).toEqual([
-      'Nov 3, 2026',
-      'Apr 30, 2026',
+    expect(links).toEqual(posts.map((p) => p.href));
+    const dates = [...doc.querySelectorAll('main li')].map((li) => [
+      li.querySelector('h2 a')!.getAttribute('href'),
+      li.querySelector('time')!.textContent,
     ]);
+    expect(dates).toContainEqual(['/blog/solomon-loop/', 'Nov 3, 2026']);
+    expect(dates).toContainEqual(['/blog/building-soc-triage-copilot/', 'Apr 30, 2026']);
   });
 
   it('shows each post with its title, date, headings and a way back', () => {
@@ -171,17 +180,33 @@ describe('resume page', () => {
     expect(html).not.toContain('{{');
   });
 
-  it('says the same words as the Jekyll resume page, in the same order', () => {
-    const jekyll = readIfPresent('resume.md');
-    const skills = readIfPresent('_includes/skills.html');
-    if (!jekyll || !skills) return; // Removed with the Jekyll files (#33).
-    const [, front, body] = /^---\n([\s\S]*?)\n---\n([\s\S]*)$/.exec(jekyll)!;
+  // That the generator says what the old one said is tested in
+  // tests/test_resume_md.py. This follows the content, so a resume sync passes.
+  it('shows the Jekyll header, then every word of the generated content, in order', () => {
+    type Entry = {title: string; org?: string; meta?: string; notes: string[]; bullets: string[]};
+    type Section = {title: string; entries?: Entry[]; groups?: Array<{category: string; items: string[]}>};
+    const resume: {tagline: string[]; contact: Array<{text: string}>; sections: Section[]} = JSON.parse(
+      readFileSync(join(root, 'src/content/resume/resume.json'), 'utf8'),
+    );
+    const front = readFileSync(join(root, 'tests/fixtures/resume/before-page.md'), 'utf8').split('\n---\n')[0];
     const field = (name: string) => new RegExp(`^${name}: "(.*)"$`, 'm').exec(front)![1];
-    const old = new JSDOM(
-      `<p>${field('eyebrow')}</p><p>${field('heading')}</p><p>${field('lede')}</p>` +
-        body.replace('{% include skills.html %}', skills).replace(/^## (.*)$/gm, '<h2>$1</h2>'),
-    ).window.document.body;
-    expect(words(documentOf('/resume/').querySelector('main')!)).toEqual(words(old));
+    const buttons = ['Download PDF', 'Email me'];
+    const expected = [
+      field('eyebrow'),
+      field('heading'),
+      field('lede'),
+      ...buttons,
+      ...resume.tagline,
+      ...resume.contact.map((c) => c.text),
+      ...resume.sections.flatMap((s) => [
+        s.title,
+        ...(s.entries ?? []).flatMap((e) => [e.title, e.org ?? '', e.meta ?? '', ...e.notes, ...e.bullets]),
+        ...(s.groups ?? []).flatMap((g) => [g.category, ...g.items]),
+      ]),
+      ...buttons,
+    ];
+    const shown = words(documentOf('/resume/').querySelector('main')!);
+    expect(shown).toEqual(expected.join(' ').replace(/[·,]/g, ' ').split(/\s+/).filter(Boolean));
   });
 
   it('links the PDF and the same profiles', () => {

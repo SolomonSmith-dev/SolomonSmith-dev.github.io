@@ -20,8 +20,8 @@ function split(file: string): {data: Record<string, unknown>; body: string} {
 const files = readdirSync(postsDir).filter((f) => f.endsWith('.md'));
 
 describe('post entries', () => {
-  it('are the two posts, named by their address', () => {
-    expect(files.sort()).toEqual(['building-soc-triage-copilot.md', 'solomon-loop.md']);
+  it('include the two migrated posts, named by their address', () => {
+    expect(files).toEqual(expect.arrayContaining(['building-soc-triage-copilot.md', 'solomon-loop.md']));
   });
 
   for (const f of files) {

@@ -37,6 +37,11 @@ const styles = stylex.create({
     fontFamily: 'var(--font-family-code)',
     fontSize: 'var(--font-size-sm)',
   },
+  new: {
+    display: 'block',
+    fontFamily: 'var(--font-family-body)',
+    color: 'var(--color-text-secondary)',
+  },
   detail: {
     display: 'flex',
     flexDirection: 'column',
@@ -71,7 +76,7 @@ function Repo({repo}: {repo: Week['repos'][number]}) {
         ) : (
           repo.name
         )}
-        {repo.new ? ' (new)' : null}
+        {repo.new ? <span {...stylex.props(styles.new)}> New</span> : null}
       </span>
       <div {...stylex.props(styles.detail)}>
         <Text weight="semibold" hasTabularNumbers>

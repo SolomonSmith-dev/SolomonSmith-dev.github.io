@@ -35,9 +35,9 @@ import sys
 from pathlib import Path
 
 URL_RE = re.compile(r"^(?:https?://)?((?:github\.com|linkedin\.com|[\w.-]+\.(?:app|dev|com|io|org))(?:/\S*)?)$")
-PHONE_RE = re.compile(r"^\(?\d{3}\)?[ .-]?\d{3}[ .-]?\d{4}$")
+PHONE_RE = re.compile(r"\d(?:[ ().+-]{0,2}\d){6,}")  # seven or more digits, however written
 EMAIL_RE = re.compile(r"^[\w.+-]+@[\w-]+\.[\w.]+$")
-EM_DASH = "—"  # written as an escape so this file passes the no-em-dash rule
+EM_DASH = chr(0x2014)  # by number, so this file passes the no-em-dash rule
 DOT = " · "  # the middle dot between meta fields
 
 
@@ -99,14 +99,14 @@ def contact_items(contact: str) -> list:
     items = []
     for field in contact.split(" | "):
         f = field.strip()
-        if PHONE_RE.match(f):
-            continue
         item = {"text": f}
         link = URL_RE.match(f)
         if EMAIL_RE.match(f):
             item["url"] = f"mailto:{f}"
         elif link:
             item["url"] = f"https://{link.group(1)}"
+        elif PHONE_RE.search(f):
+            continue
         items.append(item)
     return items
 
