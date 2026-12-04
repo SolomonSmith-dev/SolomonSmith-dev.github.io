@@ -1,0 +1,19 @@
+---
+import {getCollection} from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import {ProjectList} from '../../components/ProjectList';
+
+// Title, description and lede follow projects.md on the Jekyll site.
+const description =
+  'Projects by Solomon Smith: applied AI systems, LLM evaluation, security tooling, and the self-hosted infrastructure under them.';
+const lede =
+  "Production LLM features and the services and infrastructure behind them. Every number here is reproduced by a command in that project's README, or comes from my resume where the code is private. Every entry links to its source or live product.";
+
+const projects = (await getCollection('projects'))
+  .sort((a, b) => a.data.order - b.data.order)
+  .map((entry) => ({slug: entry.id, data: entry.data}));
+---
+
+<Base title="Projects: Solomon Smith" description={description}>
+  <ProjectList lede={lede} projects={projects} />
+</Base>

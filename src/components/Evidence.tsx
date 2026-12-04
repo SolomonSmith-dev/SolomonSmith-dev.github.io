@@ -64,13 +64,26 @@ function Reproduce({text}: {text: string}) {
   );
 }
 
-export function Evidence({rows, notes}: {rows: Project['evidence']; notes?: string}) {
+type Props = {
+  rows: Project['evidence'];
+  /** Heading of the second column. */
+  sourceHeading: string;
+  intro?: string;
+  notes?: string;
+};
+
+export function Evidence({rows, sourceHeading, intro, notes}: Props) {
   const data: Row[] = rows.map((r, i) => ({...r, id: String(i)}));
   return (
     <section aria-labelledby="evidence" {...stylex.props(styles.section)}>
       <Heading level={2} id="evidence">
         Evidence
       </Heading>
+      {intro ? (
+        <div {...stylex.props(styles.notes)}>
+          <Markdown contentWidth="100%">{intro}</Markdown>
+        </div>
+      ) : null}
       <div {...stylex.props(styles.wide)}>
         <Table<Row>
           data={data}
@@ -78,7 +91,7 @@ export function Evidence({rows, notes}: {rows: Project['evidence']; notes?: stri
           verticalAlign="top"
           columns={[
             {key: 'result', header: 'Number', width: {type: 'proportional', value: 9}, renderCell: (r) => <Result text={r.result} />},
-            {key: 'reproduce', header: 'Reproduce with', width: {type: 'proportional', value: 11}, renderCell: (r) => <Reproduce text={r.reproduce} />},
+            {key: 'reproduce', header: sourceHeading, width: {type: 'proportional', value: 11}, renderCell: (r) => <Reproduce text={r.reproduce} />},
           ]}
         />
       </div>

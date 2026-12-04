@@ -40,6 +40,22 @@ const styles = stylex.create({
   body: {
     maxInlineSize: 'var(--a3-measure)',
   },
+  figure: {
+    display: 'flex',
+    flexDirection: 'column',
+    gap: 'var(--spacing-2)',
+    margin: 0,
+    maxInlineSize: 'var(--a3-measure)',
+  },
+  screenshot: {
+    display: 'block',
+    inlineSize: '100%',
+    blockSize: 'auto',
+    borderWidth: '1px',
+    borderStyle: 'solid',
+    borderColor: 'var(--color-border)',
+    borderRadius: 'var(--radius-container)',
+  },
   actions: {
     display: 'flex',
     flexWrap: 'wrap',
@@ -48,7 +64,15 @@ const styles = stylex.create({
   },
 });
 
-export function ProjectPage({project, body}: {project: Project; body: string}) {
+type Props = {
+  project: Project;
+  body: string;
+  /** Built URL of project.image.file. */
+  imageSrc?: string;
+};
+
+export function ProjectPage({project, body, imageSrc}: Props) {
+  const {image} = project;
   const [primary, ...rest] = project.links;
   return (
     <article {...stylex.props(styles.article)}>
@@ -76,9 +100,34 @@ export function ProjectPage({project, body}: {project: Project; body: string}) {
       </header>
 
       <BogolanRule />
-      <Evidence rows={project.evidence} notes={project.evidenceNotes} />
+      <Evidence
+        rows={project.evidence}
+        sourceHeading={project.evidenceSourceHeading}
+        intro={project.evidenceIntro}
+        notes={project.evidenceNotes}
+      />
 
       <BogolanRule />
+      {image && imageSrc ? (
+        <figure {...stylex.props(styles.figure)}>
+          <img
+            src={imageSrc}
+            alt={image.alt}
+            width={image.width}
+            height={image.height}
+            loading="lazy"
+            decoding="async"
+            {...stylex.props(styles.screenshot)}
+          />
+          {image.caption ? (
+            <figcaption>
+              <Text type="supporting" color="secondary">
+                {image.caption}
+              </Text>
+            </figcaption>
+          ) : null}
+        </figure>
+      ) : null}
       <div {...stylex.props(styles.body)}>
         <Markdown contentWidth="100%">{body}</Markdown>
       </div>
