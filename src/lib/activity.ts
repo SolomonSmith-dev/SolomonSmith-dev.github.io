@@ -1,13 +1,12 @@
 // The weekly GitHub activity that /log/ shows.
 //
-// The data is written by scripts/activity.py and the notes by hand. Both are
-// read from where they are today (_data/); change the two imports here if they
-// move. A change of shape fails the build instead of showing a wrong page.
+// The data is written by scripts/activity.py and the notes by hand, both in
+// src/data/. A change of shape fails the build instead of showing a wrong page.
 
 import {z} from 'astro/zod';
 import {parse} from 'yaml';
-import activityLog from '../../_data/activity_log.json';
-import notesYaml from '../../_data/log_notes.yml?raw';
+import activityLog from '../data/activity_log.json';
+import notesYaml from '../data/log_notes.yml?raw';
 
 const count = z.number().int().nonnegative();
 

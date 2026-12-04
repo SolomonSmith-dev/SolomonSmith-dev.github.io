@@ -228,7 +228,7 @@ describe('log page', () => {
     totals: {commits: number; repos: number};
     repos: Array<{name: string}>;
   };
-  const weeks: Week[] = JSON.parse(readFileSync(join(root, '_data/activity_log.json'), 'utf8'));
+  const weeks: Week[] = JSON.parse(readFileSync(join(root, 'src/data/activity_log.json'), 'utf8'));
 
   it('shows every week in the activity data, newest first, with its repos', () => {
     const doc = documentOf('/log/');

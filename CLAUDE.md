@@ -66,7 +66,7 @@ Replaced the Matrix terminal theme. No terminal motifs, no rain, no katakana, no
 - `blog.md`: post index (layout: page, Liquid for-loop renders posts).
 - `_posts/`: blog posts (Solomon writes these himself -- do not generate unless asked).
 - `404.html`: "Off the menu." 404.
-- `log.md` (`/log/`): weekly activity log, newest first, from `_data/activity_log.json` plus Solomon's notes in `_data/log_notes.yml` (keyed by the week's Monday).
+- `log.md` (`/log/`): weekly activity log, newest first, from `src/data/activity_log.json` plus Solomon's notes in `src/data/log_notes.yml` (keyed by the week's Monday).
 - `_includes/activity-week.html`: renders one week; used by `/log/`.
 - `activity.json` (`/activity.json`): the latest week, published for the profile README workflow.
 - `assets/resume/SolomonSmithResume.pdf`: current downloadable resume.
@@ -110,7 +110,7 @@ Sauron Stack no longer has its own card; it is ARDA's deployment.
 - **Update resume PDF**: `scripts/sync-resume.sh` copies it to `assets/resume/SolomonSmithResume.pdf` (same filename; linked from header-adjacent CTAs, footer, home, resume).
 
 ## Weekly Activity
-- `.github/workflows/weekly-activity.yml` runs Monday 15:00 UTC (and on workflow_dispatch with an optional `week_start`). It runs `scripts/activity.py` and commits only `_data/activity.json` and `_data/activity_log.json` straight to `main` (standing approval for those bot commits only), then requests a Pages build.
+- `.github/workflows/weekly-activity.yml` runs Monday 15:00 UTC (and on workflow_dispatch with an optional `week_start`). It runs `scripts/activity.py` and commits only `src/data/activity.json` and `src/data/activity_log.json` straight to `main` (standing approval for those bot commits only), then requests a Pages build.
 - Never hand-edit those two JSON files. Rerun the workflow for a week instead; it upserts by `week_start`.
 - Token: `ACTIVITY_TOKEN` secret (fine-grained PAT, read-only Metadata, Contents, Pull requests on all repos) adds private repos; without it the run is public only. Private repos are totals only unless listed in `.github/activity-config.json` `private_named`. The script refuses to write if an anonymized repo name appears as a listed repo or link.
 - Commits are counted on default branches, authored by SolomonSmith-dev. Forks are skipped.
@@ -144,13 +144,22 @@ npm test        # vitest: tests/site/ (build output tests need `npm run build` f
 - StyleX: `stylex.create` for site layout only; tokens as `'var(--token)'` strings. `stylex.plugin.mjs` lets the compiler touch files under `src/` only (Astryx ships prebuilt and must never be compiled); `astro.config.mjs` and `vitest.config.ts` both use it. Add every `client:only` component to `src/lib/islandStyles.ts`, or the StyleX rules only it uses are missing from the CSS.
 - Layout exception: page structure may use raw elements and StyleX (`astryx doctor` purity warnings for these are expected). Use Astryx parts where one fits (TopNav, Heading, Text, Button, Link, Table, Markdown, MetadataList). The Astryx IconButton adds about 67 KB gzip of JavaScript per island, so the toggle uses a styled `<button>`.
 - Signature: `BogolanRule` (Bogolan mudcloth dotted rule) separates sections.
-- Plain pages: posts are `src/content/posts/<slug>.md` (schema `src/content/postSchema.ts`); about text is `src/content/about.md`; `/log/` reads `_data/` through `src/lib/activity.ts`; `/card/` is a redirect page with no shell.
+- Plain pages: posts are `src/content/posts/<slug>.md` (schema `src/content/postSchema.ts`); about text is `src/content/about.md`; `/log/` reads `src/data/` through `src/lib/activity.ts`; `/card/` is a redirect page with no shell.
 - Resume on this branch: `scripts/sync-resume.sh` writes only `src/content/resume/resume.json` (never hand-edit it) and the PDF. The Jekyll `resume.md` and `_includes/skills.html` are no longer written here; the Jekyll lines above that say so apply to `main` until the switch (#33).
 
 ## ICM / Graphify
 
 When `graphify-out/graph.json` exists, answer codebase questions with `graphify query "<q>"` (also `path` / `explain`) before grep or explore agents. Rebuild with `graphify update` after large structural changes. No secrets in commits or docs. Ops spine: `~/Projects/personal-tech-ops`.
 <!-- END icm-graphify generated -->
+
+## Astro site: head data, fixed addresses and parity (#31)
+
+- Head data: `src/components/SeoHead.astro`, used by `Base.astro`. Pass `title` and `description`; optional `image`, `imageAlt`, `type="article"`, `publishedTime`, `noindex`. Site-wide words and the WebSite and Person JSON-LD are in `src/lib/seo.ts`.
+- Files at fixed addresses (`CNAME`, `robots.txt`, `llms.txt`, `site.webmanifest`, `assets/images`, `assets/img`, `assets/resume`) stay where they are; `src/integrations/static-files.mjs` copies them into the build.
+- `/sitemap.xml` is written by `src/integrations/sitemap.mjs` from the built pages (`noindex` pages are left out). `/feed.xml` is Atom (`src/lib/atom.ts`). `/activity.json` is `src/data/activity.json`. Old addresses redirect from `src/lib/redirects.ts`.
+- Data: `src/data/` (activity, activity log, featured numbers, log notes). Jekyll reads the same files through `data_dir` until #33.
+- Parity: `npm run parity` after a build checks `scripts/parity-manifest.json`: every live address and required file, the redirects, the sitemap, the feed, and no repo file (a new file under `assets/` needs a line in `files`). `pending` lists pages whose ticket has not landed; remove an entry when its page is built. `npm run parity -- --strict` ignores `pending` (ticket #33).
+- `/redirects.json` is not built: nothing was found that reads it.
 
 <!-- ASTRYX:START -->
 Astryx v0.7.18 · 174 components

@@ -1,21 +1,15 @@
 ---
 // The HTML document for every page: head, fonts, the pre-paint theme script,
-// and the site shell with the theme toggle island.
+// and the site shell with the theme toggle island. The head data (title,
+// description, social tags, structured data) is SeoHead.astro; pass its props.
 import '../styles/global.css';
 import '../lib/islandStyles';
+import SeoHead, {type Props as SeoProps} from '../components/SeoHead.astro';
 import {SiteShell} from '../components/SiteShell';
 import ThemeToggle from '../components/ThemeToggle';
 import {PRE_PAINT_SCRIPT} from '../lib/themeMode';
-import {site} from '../site';
-import favicon from '../../assets/images/favicon.svg?url';
 
-interface Props {
-  title: string;
-  description: string;
-}
-
-const {title, description} = Astro.props;
-const canonical = new URL(Astro.url.pathname, Astro.site ?? site.url);
+type Props = SeoProps;
 ---
 
 <!doctype html>
@@ -27,10 +21,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? site.url);
     <meta name="theme-color" content="#F7F6F2" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#111210" media="(prefers-color-scheme: dark)" />
     <script is:inline set:html={PRE_PAINT_SCRIPT} />
-    <title>{title}</title>
-    <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
-    <link rel="icon" type="image/svg+xml" href={favicon} />
+    <SeoHead {...Astro.props} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
