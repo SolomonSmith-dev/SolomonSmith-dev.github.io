@@ -124,6 +124,9 @@ class GeneratorTests(unittest.TestCase):
             "(555)555-0100",
             "+44 20 7946 0958",
             "Phone: 555-555-0100",
+            "555\N{NON-BREAKING HYPHEN}555\N{NON-BREAKING HYPHEN}0100",
+            "555\N{NO-BREAK SPACE}555\N{NO-BREAK SPACE}0100",
+            "(555) 555 - 0100",
         ):
             with self.subTest(phone=phone), tempfile.TemporaryDirectory() as tmp:
                 path = Path(tmp) / "source.txt"

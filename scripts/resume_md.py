@@ -35,7 +35,6 @@ import sys
 from pathlib import Path
 
 URL_RE = re.compile(r"^(?:https?://)?((?:github\.com|linkedin\.com|[\w.-]+\.(?:app|dev|com|io|org))(?:/\S*)?)$")
-PHONE_RE = re.compile(r"\d(?:[ ().+-]{0,2}\d){6,}")  # seven or more digits, however written
 EMAIL_RE = re.compile(r"^[\w.+-]+@[\w-]+\.[\w.]+$")
 EM_DASH = chr(0x2014)  # by number, so this file passes the no-em-dash rule
 DOT = " · "  # the middle dot between meta fields
@@ -95,7 +94,11 @@ def parse(text: str) -> dict:
 
 
 def contact_items(contact: str) -> list:
-    """Location, email and profile links. The phone number stays off the public page."""
+    """Location, email and profile links. The phone number stays off the public page.
+
+    No phone pattern to get wrong: a field that is not an email or a link and
+    holds any digit is left out.
+    """
     items = []
     for field in contact.split(" | "):
         f = field.strip()
@@ -105,7 +108,7 @@ def contact_items(contact: str) -> list:
             item["url"] = f"mailto:{f}"
         elif link:
             item["url"] = f"https://{link.group(1)}"
-        elif PHONE_RE.search(f):
+        elif any(c.isdigit() for c in f):
             continue
         items.append(item)
     return items

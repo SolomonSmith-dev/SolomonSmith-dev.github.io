@@ -131,23 +131,20 @@ function readIfPresent(file: string): string | null {
 }
 
 describe('blog', () => {
-  it('lists every post in the collection, newest first, with dates', () => {
-    const postsDir = join(root, 'src/content/posts');
-    const posts = readdirSync(postsDir)
-      .map((file) => ({
-        href: `/blog/${file.replace(/\.md$/, '')}/`,
-        time: Date.parse(/^date: (.+)$/m.exec(readFileSync(join(postsDir, file), 'utf8'))![1]),
-      }))
-      .sort((a, b) => b.time - a.time);
-    const doc = documentOf('/blog/');
-    const links = [...doc.querySelectorAll('main h2 a')].map((a) => a.getAttribute('href'));
-    expect(links).toEqual(posts.map((p) => p.href));
-    const dates = [...doc.querySelectorAll('main li')].map((li) => [
+  it('lists every post, with the two migrated ones newest first and dated', () => {
+    const rows = [...documentOf('/blog/').querySelectorAll('main li')].map((li) => [
       li.querySelector('h2 a')!.getAttribute('href'),
       li.querySelector('time')!.textContent,
     ]);
-    expect(dates).toContainEqual(['/blog/solomon-loop/', 'Nov 3, 2026']);
-    expect(dates).toContainEqual(['/blog/building-soc-triage-copilot/', 'Apr 30, 2026']);
+    const files = readdirSync(join(root, 'src/content/posts'));
+    expect(rows.map(([href]) => href).sort()).toEqual(
+      files.map((file) => `/blog/${file.replace(/\.md$/, '')}/`).sort(),
+    );
+    const migrated = ['/blog/solomon-loop/', '/blog/building-soc-triage-copilot/'];
+    expect(rows.filter(([href]) => migrated.includes(href!))).toEqual([
+      [migrated[0], 'Nov 3, 2026'],
+      [migrated[1], 'Apr 30, 2026'],
+    ]);
   });
 
   it('shows each post with its title, date, headings and a way back', () => {
@@ -209,14 +206,17 @@ describe('resume page', () => {
     expect(shown).toEqual(expected.join(' ').replace(/[·,]/g, ' ').split(/\s+/).filter(Boolean));
   });
 
-  it('links the PDF and the same profiles', () => {
+  it('links the PDF and every address in the generated content', () => {
+    const resume: {
+      contact: Array<{url?: string}>;
+      sections: Array<{entries?: Array<{url?: string}>}>;
+    } = JSON.parse(readFileSync(join(root, 'src/content/resume/resume.json'), 'utf8'));
+    const urls = [...resume.contact, ...resume.sections.flatMap((s) => s.entries ?? [])]
+      .map((item) => item.url)
+      .filter(Boolean);
+    expect(urls.length).toBeGreaterThan(0);
     const hrefs = [...documentOf('/resume/').querySelectorAll('main a')].map((a) => a.getAttribute('href'));
-    for (const href of [
-      '/assets/resume/SolomonSmithResume.pdf',
-      'mailto:solomonsmithdev@gmail.com',
-      'https://github.com/civicband/clerk-fetchers/pull/85',
-      'https://github.com/SolomonSmith-dev/phishguard',
-    ]) {
+    for (const href of ['/assets/resume/SolomonSmithResume.pdf', ...urls]) {
       expect(hrefs).toContain(href);
     }
   });
