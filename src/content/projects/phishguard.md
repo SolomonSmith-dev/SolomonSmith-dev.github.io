@@ -9,6 +9,10 @@ stack: [Python, LightGBM, scikit-learn, ONNX Runtime, FastAPI, Docker, PostgreSQ
 links:
   - label: "Source"
     url: "https://github.com/SolomonSmith-dev/phishguard"
+result:
+  value: "0.9943"
+  label: "test AUC on the URL classifier, with 1.54% false positives on Tranco top-5,000"
+  source: "`reports/url_baseline_v0_2.txt`"
 evidence:
   - result: "Test AUC 0.9943"
     reproduce: "`reports/url_baseline_v0_2.txt`; the `make eval` rerun in `reports/evaluation_v0_2.md` rounds to 0.9942"
