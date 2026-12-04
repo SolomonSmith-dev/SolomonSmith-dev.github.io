@@ -1,6 +1,6 @@
 // Content entries match the schema, and content follows the site rules.
 
-import {cpSync, mkdtempSync, readFileSync, readdirSync, rmSync, symlinkSync, writeFileSync} from 'node:fs';
+import {cpSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, symlinkSync, writeFileSync} from 'node:fs';
 import {spawnSync} from 'node:child_process';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
@@ -118,7 +118,13 @@ describe('astro build', () => {
       for (const f of ['src', 'assets', 'astro.config.mjs', 'stylex.plugin.mjs', 'package.json', 'tsconfig.json']) {
         cpSync(join(root, f), join(dir, f), {recursive: true});
       }
-      symlinkSync(join(root, 'node_modules'), join(dir, 'node_modules'), 'dir');
+      // Link each package, not node_modules itself: Astro and Vite keep their
+      // caches in node_modules/.astro and .vite, and a shared cache could skip
+      // the schema check or leave the broken entry behind.
+      mkdirSync(join(dir, 'node_modules'));
+      for (const name of readdirSync(join(root, 'node_modules')).filter((n) => !n.startsWith('.'))) {
+        symlinkSync(join(root, 'node_modules', name), join(dir, 'node_modules', name));
+      }
       const arda = join(dir, 'src/content/projects/arda.md');
       writeFileSync(arda, edit(readFileSync(arda, 'utf8')));
       const run = spawnSync(process.execPath, [join(root, 'node_modules/astro/bin/astro.mjs'), 'build'], {
