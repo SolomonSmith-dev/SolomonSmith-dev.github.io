@@ -126,7 +126,60 @@ Sauron Stack no longer has its own card; it is ARDA's deployment.
 - RideSplits title: standardize to "Full-Stack Developer Intern" on LinkedIn.
 
 <!-- BEGIN icm-graphify generated -->
+## Astro site (migration, branch `astro-migration`)
+Spec: issue #25. The Astro + React + Astryx 0.7.18 site lives at the repo root beside the Jekyll files. The Jekyll site on `main` stays live until the switch (#33).
+
+```bash
+npm ci
+npm run theme   # astryx theme build: rebuild src/themes/a3sthetic after editing tokens.ts
+npm run check   # astro check (types)
+npm run build   # static output in dist/
+npm test        # vitest: tests/site/ (build output tests need `npm run build` first)
+```
+
+- Theme: `src/themes/a3sthetic/tokens.ts` holds every value; `a3stheticTheme.ts` feeds it to `defineTheme`; the built `a3sthetic.css/.js/.d.ts` are committed and CI fails if they drift. House sizes with no Astryx field are local tokens: `var(--a3-container)`, `var(--a3-measure)`, `var(--a3-space-8)`, `var(--a3-text-3)`.
+- Content: typed collections in `src/content.config.ts`, schemas in `src/content/schema.ts`, entries in `src/content/<collection>/`. Project facts and evidence rows live in front matter, stored once.
+- Pages: `src/pages/`, wrapped in `src/layouts/Base.astro` (head, fonts, pre-paint theme script, `SiteShell`).
+- React components render on the server and ship no JavaScript unless an `.astro` file gives them a `client:` directive. Each island is its own React root: wrap it in its own `<Theme theme={a3stheticTheme}>`. A root Theme in mode `system` removes `data-theme` from `<html>` on mount, so an island that depends on the stored theme uses `client:only="react"` (see `ThemeToggle.tsx`).
+- StyleX: `stylex.create` for site layout only; tokens as `'var(--token)'` strings. `stylex.plugin.mjs` lets the compiler touch files under `src/` only (Astryx ships prebuilt and must never be compiled); `astro.config.mjs` and `vitest.config.ts` both use it.
+- Layout exception: page structure may use raw elements and StyleX (`astryx doctor` purity warnings for these are expected). Use Astryx parts where one fits (TopNav, Heading, Text, Button, Link, Table, Markdown, MetadataList). The Astryx IconButton adds about 67 KB gzip of JavaScript per island, so the toggle uses a styled `<button>`.
+- Signature: `BogolanRule` (Bogolan mudcloth dotted rule) separates sections.
+
 ## ICM / Graphify
 
 When `graphify-out/graph.json` exists, answer codebase questions with `graphify query "<q>"` (also `path` / `explain`) before grep or explore agents. Rebuild with `graphify update` after large structural changes. No secrets in commits or docs. Ops spine: `~/Projects/personal-tech-ops`.
 <!-- END icm-graphify generated -->
+
+<!-- ASTRYX:START -->
+Astryx v0.7.18 · 174 components
+CLI: run every command as `npx astryx <cmd>` (shown below as `astryx ...`).
+
+SETUP (once, in app entry e.g. main.tsx) — without these, components render unstyled:
+  import "@astryxdesign/core/reset.css";
+  import "@astryxdesign/core/astryx.css";
+
+WORKFLOW — start every page from a template, never from scratch:
+1. `astryx build "<idea>"` — names the template to scaffold from and the parts it lacks.
+2. `astryx template <name> <path>` — scaffold it; keep its frame, gap and padding; replace the content.
+3. `astryx component <Name>` to read props before using one; `astryx template <Block>` prints a block example to read for a part it lacks. Astryx names differ from other libraries: buttons, badges, tokens and tabs take their text in `label` (Text, Heading and Link take children), booleans start with `is` or `has` (`isOpen`, `isDisabled`), and every input takes `value` and `onChange`.
+Changing an existing page? Keep it: skip step 2 and add components inside its sections; read a block example when it helps.
+Before you deliver a build, run `astryx doctor --built <dir>`; don't deliver it if it fails.
+When asked to share a page as one file, run `astryx experimental export <page.tsx>`: the file opens anywhere and its controls work; `--reverse` gets the source back.
+
+RULES:
+- No <div> — components handle all layout and spacing.
+- Read `astryx docs layout` before changing a template's frame.
+- Dense data = rows (Table, List/Item), not Card-wrapped lists. Badge = counts only.
+- Style with component props first, then the xstyle prop / StyleX tokens. No raw hex/px.
+- Palettes and custom colors go through the theme, never :root overrides; so does a denser or roomier app, never gap and padding changes page by page. A change to one kind of part (the sidebar, its selected item, the gaps in a form) is a theme change too, not props on one page. Run `astryx theme add <slug>` to import; in code, extend an imported theme to customize it; `theme eject <slug>` only forks source. See `astryx docs theme`.
+- SELF-CHECK: re-read the file; replace any className=, style={{…}}, raw <div>/<span>, imported .css/@apply, or hardcoded #hex/px with the component or the xstyle prop + a token.
+
+`astryx help` lists every command. Key ones beyond the workflow:
+  search "<query>"   find any component / hook / doc / template
+  discover <words>   integrations you could add
+  docs <topic>       getting-started, principles, tokens, theme … (`astryx docs` lists all)
+  docs cli           commands and API reference
+  docs authoring     build an integration package, and every field it holds
+  upgrade --from <old version> --apply   run after a dependency bump
+To remove this block, run `astryx init --remove-agents`, which removes it from the agent files at the project root and in the folder you run it in; from any other file it leaves, delete everything from ASTRYX:START to ASTRYX:END.
+<!-- ASTRYX:END -->

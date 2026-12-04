@@ -1,0 +1,19 @@
+---
+import {getCollection} from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import {ProjectPage} from '../../components/ProjectPage';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects');
+  return projects.map((entry) => ({
+    params: {slug: entry.id},
+    props: {entry},
+  }));
+}
+
+const {entry} = Astro.props;
+---
+
+<Base title={`${entry.data.title}: Solomon Smith`} description={entry.data.description}>
+  <ProjectPage project={entry.data} body={entry.body ?? ''} />
+</Base>
