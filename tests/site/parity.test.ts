@@ -44,6 +44,7 @@ function run(
   files: Record<string, string | null>,
   overrides: Partial<typeof manifest> = {},
   args: string[] = [],
+  publicFiles: Record<string, string> = {},
 ) {
   const root = mkdtempSync(join(tmpdir(), 'parity-'));
   folders.push(root);
@@ -53,11 +54,15 @@ function run(
     mkdirSync(dirname(join(dist, path)), {recursive: true});
     writeFileSync(join(dist, path), body);
   }
+  for (const [path, body] of Object.entries(publicFiles)) {
+    mkdirSync(dirname(join(root, 'public', path)), {recursive: true});
+    writeFileSync(join(root, 'public', path), body);
+  }
   const manifestPath = join(root, 'manifest.json');
   writeFileSync(manifestPath, JSON.stringify({...manifest, ...overrides}));
   const out = spawnSync(
     process.execPath,
-    [script, '--dist', dist, '--manifest', manifestPath, ...args],
+    [script, '--dist', dist, '--manifest', manifestPath, '--public', join(root, 'public'), ...args],
     {encoding: 'utf8'},
   );
   return {code: out.status, text: out.stdout + out.stderr};
@@ -200,6 +205,19 @@ describe('parity check', () => {
     const {code, text} = run({}, {pending: ['/typo/']});
     expect(code).toBe(2);
     expect(text).toContain('/typo/');
+  });
+
+  // Astro copies public/ into the build as it is, so a repo file in
+  // public/_astro/ would pass as build output. No such folder may exist.
+  it('fails when a public/_astro folder exists', () => {
+    const {code, text} = run({'_astro/notes.css': 'x'}, {}, [], {'_astro/notes.css': 'x'});
+    expect(code).toBe(1);
+    expect(text).toContain('public/_astro');
+  });
+
+  it('passes with other files in public/', () => {
+    const {code} = run({}, {}, [], {'favicon.ico': 'x'});
+    expect(code).toBe(0);
   });
 
   it('exits 2 when there is no build', () => {

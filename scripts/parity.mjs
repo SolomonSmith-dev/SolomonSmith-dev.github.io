@@ -2,7 +2,7 @@
 // Is every address the live site serves still in the build, and nothing that
 // should not be? Run after `npm run build`.
 //
-//   node scripts/parity.mjs [--strict] [--dist dir] [--manifest file]
+//   node scripts/parity.mjs [--strict] [--dist dir] [--manifest file] [--public dir]
 //
 // The list is scripts/parity-manifest.json. An address under "pending" belongs
 // to a ticket that has not landed yet: missing is reported, not failed.
@@ -29,6 +29,8 @@ function setUp() {
         strict: {type: 'boolean', default: false},
         dist: {type: 'string', default: here('../dist')},
         manifest: {type: 'string', default: here('./parity-manifest.json')},
+        // Astro's public folder, copied into the build as it is.
+        public: {type: 'string', default: here('../public')},
       },
     });
     return {...values, list: JSON.parse(readFileSync(values.manifest, 'utf8'))};
@@ -125,6 +127,11 @@ function isAllowed(path) {
 }
 for (const path of built) {
   if (!isAllowed(path)) fail(`repo file in the build: ${path}`);
+}
+// The rule above trusts _astro/ as build output. Astro copies public/ into the
+// build unchanged, so a file in public/_astro/ would pass as build output.
+if (existsSync(join(values.public, '_astro'))) {
+  fail('public/_astro exists: only the build may write _astro/');
 }
 
 // 4. The sitemap lists every page and only things that are built.
