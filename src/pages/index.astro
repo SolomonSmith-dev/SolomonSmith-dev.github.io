@@ -1,0 +1,14 @@
+---
+// The home page. Lead projects and their results come from the projects
+// collection; homeContent.ts holds only the page copy and the lead order.
+import {getCollection} from 'astro:content';
+import Base from '../layouts/Base.astro';
+import {Home} from '../components/home/Home';
+import {homeMeta, leadProjects} from '../components/home/homeContent';
+
+const projects = leadProjects(await getCollection('projects'));
+---
+
+<Base title={homeMeta.title} description={homeMeta.description}>
+  <Home projects={projects} />
+</Base>

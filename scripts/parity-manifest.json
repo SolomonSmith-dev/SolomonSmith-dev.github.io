@@ -45,7 +45,5 @@
     "/404.html",
     "/card/"
   ],
-  "pending": [
-    "/"
-  ]
+  "pending": []
 }
