@@ -14,10 +14,10 @@ solomonsmith-dev.github.io with a unique Matrix style terminal aesthetic:
 phosphor green on near black, all monospace, with subtle ambient digital
 rain. The redesign must simultaneously fix every accessibility and
 responsiveness defect found in the 2026-05-15 frontend audit, because a
-new skin on broken a11y is not acceptable for a hiring portfolio.
+new skin on broken a11y is not acceptable on this site.
 
-Audience: technical recruiters and hiring managers for full time AI/ML
-engineering roles starting January 2027. The look must be distinctive but
+Audience: technical visitors who skim the site.
+The look must be distinctive but
 must not sacrifice content legibility.
 
 ## Constraints

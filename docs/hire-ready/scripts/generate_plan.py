@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate specialized 20×20 hire-ready portfolio plans + 10 completion gates."""
+"""Generate specialized 20×20 site readiness plans + 10 completion gates."""
 
 from __future__ import annotations
 
@@ -13,17 +13,17 @@ PLAN = ROOT / "plan"
 TASKS: list[tuple[str, str, str, str, list[str]]] = [
     (
         "T01",
-        "Positioning lock for Jan 2027 full-time AI/ML + backend",
+        "Positioning lock for the site",
         "DI-01",
-        "Freeze target role, geography, and one-line thesis.",
+        "Freeze title, geography, and one-line thesis.",
         [
             "Collect current title/thesis lines from index.md, about.md, _config.yml, llms.txt",
             "List competing title options (AI/Backend vs AI/ML vs Backend)",
-            "Draft audience ranking (HM vs founder vs recruiter)",
+            "Draft audience ranking (founder vs engineer vs general visitor)",
             "Run DI-01 positioning interview and record answers",
             "Lock geography/work-mode sentence",
             "Lock hero thesis sentence (no em dash)",
-            "Lock availability line for January 2027 full-time",
+            "Lock the availability line",
             "Write positioning.md as source of truth",
             "Diff positioning.md against live home hero",
             "Flag LinkedIn reconciliation items separately (non-blocking)",
@@ -55,7 +55,7 @@ TASKS: list[tuple[str, str, str, str, list[str]]] = [
             "Add status values: open/provisional/locked/blocked",
             "Wire status.json active_gate field",
             "Create failure examples for missing interviews",
-            "Add checklist to PR template notes for hire-ready PRs",
+            "Add checklist to PR template notes for readiness PRs",
             "Verify DI files exist for all 20 gates",
             "Smoke-test validator exit codes",
             "Record DI-02 answers",
@@ -71,7 +71,7 @@ TASKS: list[tuple[str, str, str, str, list[str]]] = [
         "T03",
         "Hero and first-viewport conversion pass",
         "DI-03",
-        "Make the home hero hire-first in under 5 seconds.",
+        "Make the home hero contact-first in under 5 seconds.",
         [
             "Screenshot current home hero desktop+mobile",
             "Time a cold skim: title, thesis, CTAs, availability",
@@ -99,11 +99,11 @@ TASKS: list[tuple[str, str, str, str, list[str]]] = [
         "T04",
         "Selected work ordering and proof density",
         "DI-04",
-        "Put the strongest employer-facing proof above the fold.",
+        "Put the strongest visitor-facing proof above the fold.",
         [
             "Inventory home Selected work includes",
             "Inventory all project cards facts rows",
-            "Score each project for hire signal (prod, evals, novelty)",
+            "Score each project for evidence strength (prod, evals, novelty)",
             "Run DI-04 for top-4 order",
             "Reorder index.md includes to match",
             "Ensure each selected card has Problem/Built/Result or equivalent",
@@ -118,7 +118,7 @@ TASKS: list[tuple[str, str, str, str, list[str]]] = [
             "Update status.json",
             "Commit card order changes",
             "Push",
-            "Hiring-manager skim of top 4 only",
+            "Visitor skim of top 4 only",
             "Adjust if skim fails",
             "Mark T04 complete after DI-04 lock",
         ],
@@ -181,12 +181,12 @@ TASKS: list[tuple[str, str, str, str, list[str]]] = [
     ),
     (
         "T07",
-        "About page narrative for hiring managers",
+        "About page narrative for visitors",
         "DI-07",
         "About sells judgment, not biography filler.",
         [
             "Read about.md end-to-end",
-            "Map each paragraph to hire signal",
+            "Map each paragraph to visitor value",
             "Run DI-07 narrative interview",
             "Apply positioning.md title/lede",
             "Tighten How I work bullets if needed",
@@ -201,7 +201,7 @@ TASKS: list[tuple[str, str, str, str, list[str]]] = [
             "Update status.json",
             "Commit about.md changes",
             "Push",
-            "Skim as hiring manager",
+            "Skim as a visitor",
             "Adjust once",
             "Confirm links",
             "Mark T07 complete after DI-07 lock",
@@ -267,7 +267,7 @@ TASKS: list[tuple[str, str, str, str, list[str]]] = [
         "T10",
         "SEO, OG, llms.txt, and social cards",
         "DI-10",
-        "Search and link previews sell the same hire thesis.",
+        "Search and link previews state the same site thesis.",
         [
             "Read _config.yml description/bio/og",
             "Read llms.txt and site.webmanifest",
@@ -275,7 +275,7 @@ TASKS: list[tuple[str, str, str, str, list[str]]] = [
             "Run DI-10",
             "Update description strings to locked thesis",
             "Update og alt text",
-            "Update llms.txt hire lines",
+            "Update llms.txt availability lines",
             "Update webmanifest name/description if needed",
             "Check titles on home/about/projects/resume",
             "Verify robots.txt allows indexing",
@@ -407,13 +407,13 @@ TASKS: list[tuple[str, str, str, str, list[str]]] = [
         "T15",
         "Writing index signal (no fake posts)",
         "DI-15",
-        "Blog/index either helps hiring or stays minimal honestly.",
+        "Blog/index either helps visitors or stays minimal honestly.",
         [
             "Read blog.md and _posts/",
             "Count posts and recency",
             "Run DI-15 (ignore vs one post vs index only)",
             "If ignore: leave posts untouched",
-            "If index only: tighten blog.md lede for hiring",
+            "If index only: tighten blog.md lede for visitors",
             "Never generate posts unless Solomon asks",
             "Ensure nav Writing link still honest",
             "Write audit/writing.md",
@@ -461,9 +461,9 @@ TASKS: list[tuple[str, str, str, str, list[str]]] = [
     ),
     (
         "T17",
-        "Employer skim path (90-second script)",
+        "Visitor skim path (90-second script)",
         "DI-17",
-        "Document and verify a 90s hiring-manager path.",
+        "Document and verify a 90s visitor path.",
         [
             "Draft 90s path: Home hero → metrics → top project → about → contact",
             "Run DI-17 to approve path",
@@ -506,7 +506,7 @@ TASKS: list[tuple[str, str, str, str, list[str]]] = [
             "Update status.json",
             "Commit outreach kit",
             "Push",
-            "Self-review as recruiter",
+            "Self-review as a first-time reader",
             "Tighten once",
             "Confirm email CTA matches mailto",
             "Optional: calendar availability line",
@@ -545,7 +545,7 @@ TASKS: list[tuple[str, str, str, str, list[str]]] = [
     ),
     (
         "T20",
-        "Weekly hire-ready maintenance loop",
+        "Weekly site maintenance loop",
         "DI-20",
         "Activity, resume sync, and proof stay current.",
         [
@@ -583,7 +583,7 @@ COMPLETION = [
     ("C07", "Contact path <2 clicks from home", "audit/contact-path.md"),
     ("C08", "Live perf/a11y bar met", "audit/perf.md and audit/a11y.md"),
     ("C09", "Outreach kit ready", "docs/hire-ready/outreach/ files exist"),
-    ("C10", "Live site hire-ready verified", "audit/launch.md green on solomonsmith.dev"),
+    ("C10", "Live site readiness verified", "audit/launch.md green on solomonsmith.dev"),
 ]
 
 
@@ -622,14 +622,14 @@ def main() -> None:
         (PLAN / f"{tid}.md").write_text("\n".join(lines))
 
     master = {
-        "project": "hire-ready-portfolio",
-        "objective": "Complete professional personal portfolio to get hired ASAP",
+        "project": "site-readiness",
+        "objective": "Complete the professional personal site",
         "rule": "Decision interviews always before moving forward past a major gate",
         "tasks": tasks_out,
         "completion_subtasks": [{"id": a, "title": b, "done_when": c} for a, b, c in COMPLETION],
     }
     (PLAN / "master-plan.json").write_text(json.dumps(master, indent=2) + "\n")
-    idx = ["# Hire-ready portfolio master plan", "", "Decision interviews always before moving forward.", "", "## 10 completion subtasks", ""]
+    idx = ["# Site readiness master plan", "", "Decision interviews always before moving forward.", "", "## 10 completion subtasks", ""]
     for a, b, c in COMPLETION:
         idx += [f"### {a}: {b}", "", f"- Done when: {c}", ""]
     idx += ["## 20 tasks", ""]

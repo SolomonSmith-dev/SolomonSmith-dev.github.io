@@ -1,7 +1,7 @@
-# 90-second hiring-manager skim path
+# 90-second visitor skim path
 
 **Status:** locked under DI-17  
-**Target:** cold visitor decides "worth an interview" in <=90s  
+**Target:** cold visitor decides "worth contacting" in <=90s  
 **Evidence:** `hire-hero-ctas.webp`, `hire-hero-mobile.webp`, `hire-mobile-contact.webp`
 
 ## Path

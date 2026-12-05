@@ -22,8 +22,8 @@
     "approve": "yes",
     "definition_of_done": "Hero Email-first; mobile Contact CTA visible"
   },
-  "note": "Provisional under DI-01 keep-current + hire conversion.",
+  "note": "Provisional under DI-01 keep-current + the call-to-action pass.",
   "locked_at": "2026-11-07T13:26:30Z",
   "locked_by": "agent_with_provisional_keep_current",
-  "lock_rationale": "Locked to keep-current answers that match already-shipped hire-ready branch work. Solomon may revise later via a new interview."
+  "lock_rationale": "Locked to keep-current answers that match already-shipped readiness branch work. Solomon may revise later via a new interview."
 }

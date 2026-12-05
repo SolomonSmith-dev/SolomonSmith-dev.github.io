@@ -7,7 +7,7 @@ Personal portfolio site for Solomon Smith. A static Astro + React + Astryx site,
 Live at: https://solomonsmith.dev (custom domain set in the repo's Pages settings; `CNAME` is copied into the build; falls back to https://solomonsmith-dev.github.io)
 
 ## Owner
-Solomon Smith. CS senior at CSUSB, targeting AI/ML engineering roles starting January 2027.
+Solomon Smith. CS senior at CSUSB.
 Email: solomonsmithdev@gmail.com | GitHub: SolomonSmith-dev | LinkedIn: solomonsmithdev
 
 ## Commands
@@ -33,7 +33,7 @@ scripts/sync-resume.sh         # copy the canonical resume .md and .pdf from ~/P
 ## Key Content Rules
 - **No em dashes anywhere** -- in frontmatter, body copy, descriptions, or commit messages. Use a colon, a period, or rewrite. Do not use `--` as a substitute.
 - No emojis on the rendered site unless explicitly requested.
-- Target language: "Graduating December 2026. Open to full-time Forward Deployed Engineer and AI/ML engineering roles starting January 2027." No internship language.
+- Availability line: the current wording lives in the files listed under Common Tasks, "Change the availability line". Keep them consistent. No internship language.
 - **No GPA and no Dean's List anywhere on the site.** Do not add either back without Solomon's explicit confirmation.
 - **Source of truth for experience and skills:** `~/Projects/swe-job-hunt/MATERIALS/Solomon-Smith_AI-Backend-Engineer_resume.md` and the PDF beside it. `src/content/resume/resume.json` is generated from it by `scripts/sync-resume.sh`; never hand-edit it. The phone number in the resume's contact line is deliberately left off the page. **Source of truth for project numbers:** each project's README (CourtRules: the resume). Every number on the site must appear in one of those files. Exception: `/log/` shows GitHub API counts that are exempt from this rule (Solomon, 2026-10-25).
 - **There was no Recursa internship (Dec 2025 to Mar 2026).** Never reintroduce it or its metrics: 200K documents, 99% extraction, 4s to 600ms, 12% hallucination regression, 70% fewer incidents.
@@ -43,7 +43,7 @@ scripts/sync-resume.sh         # copy the canonical resume .md and .pdf from ~/P
 - Solomon writes blog posts himself. Do not generate blog posts unless explicitly asked.
 - Projects: seven, in order CourtRules, ARDA, SOC Triage AI, Sentinel, PhishGuard, agentic-engineering-os, DocMind. claude-agents, adversarial-search-csp and the Sauron Stack card are gone; do not re-add. Project pages are 150 to 300 words. Screenshots live in `assets/img/projects/` and are copied only from images the project README already references.
 
-## Active Projects (for portfolio accuracy, aligned to GitHub pin slate)
+## Active Projects (aligned to the GitHub pin slate)
 
 1. **soc-triage-ai**: RAG-grounded SOC alert triage. Tagged `v1.0-codepath-final`. Streamlit UI, Loom walkthrough.
 2. **arda**: LangGraph orchestrator on native Anthropic tool_use, Redis executor, LlamaIndex RAG, MCP server. 577 of 582 tests pass offline. Deployed 24/7.
@@ -55,7 +55,7 @@ scripts/sync-resume.sh         # copy the canonical resume .md and .pdf from ~/P
 
 Sauron Stack no longer has its own card; it is ARDA's deployment.
 
-## Work Experience (for resume accuracy)
+## Work Experience
 1. Founding Engineer, Recursa AI / CourtRules (Jul 2026 to present). Second engineer, two-person team.
 2. Full-Stack Developer (contract), RideSplits (Jun 2025 to Sep 2025).
 3. IT Student Assistant, Cañada College (Jun 2023 to May 2025). Dates only, no bullets.
@@ -64,7 +64,7 @@ Sauron Stack no longer has its own card; it is ARDA's deployment.
 ## Common Tasks
 - **Add a project**: write `src/content/projects/<slug>.md` (schema `src/content/schema.ts`: facts, `result`, evidence rows in front matter). The list and the page read it. Add the slug to `addresses` in `scripts/parity-manifest.json`. A lead project on the home page is listed in `LEAD_ORDER` in `src/components/home/homeContent.ts`.
 - **Update resume**: edit the canonical resume in `~/Projects/swe-job-hunt/MATERIALS/`, run `scripts/sync-resume.sh`, then check the home page and the project facts against it.
-- **Change target language**: `src/components/home/homeContent.ts`, `src/content/about.md` "What I am looking for", `src/lib/seo.ts` and `src/site.ts`, `llms.txt`, `site.webmanifest`.
+- **Change the availability line**: `src/components/home/homeContent.ts`, `src/content/about.md` "What I am looking for", `src/lib/seo.ts` and `src/site.ts`, `llms.txt`, `site.webmanifest`.
 - **Add a skill**: add it to the canonical resume's SKILLS block and run `scripts/sync-resume.sh`.
 - **Recolor or retype**: edit `src/themes/a3sthetic/tokens.ts`, then `npm run theme`. Token-driven; one change cascades.
 - **Update resume PDF**: `scripts/sync-resume.sh` copies it to `assets/resume/SolomonSmithResume.pdf` (same filename and address).

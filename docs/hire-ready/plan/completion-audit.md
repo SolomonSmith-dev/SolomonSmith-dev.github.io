@@ -1,4 +1,4 @@
-# Completion audit (hire-ready)
+# Completion audit (site readiness)
 
 | Requirement | Status | Evidence |
 | --- | --- | --- |

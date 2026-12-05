@@ -1,4 +1,4 @@
-# Hire-ready portfolio master plan
+# Site readiness master plan
 
 Decision interviews always before moving forward.
 
@@ -40,19 +40,19 @@ Decision interviews always before moving forward.
 
 - Done when: docs/hire-ready/outreach/ files exist
 
-### C10: Live site hire-ready verified
+### C10: Live site readiness verified
 
 - Done when: audit/launch.md green on solomonsmith.dev
 
 ## 20 tasks
 
-1. [T01: Positioning lock for Jan 2027 full-time AI/ML + backend](T01.md) — `DI-01`
+1. [T01: Positioning lock for the site](T01.md) — `DI-01`
 1. [T02: Decision interview system for portfolio changes](T02.md) — `DI-02`
 1. [T03: Hero and first-viewport conversion pass](T03.md) — `DI-03`
 1. [T04: Selected work ordering and proof density](T04.md) — `DI-04`
 1. [T05: Project pages: evidence tables and reproducible numbers](T05.md) — `DI-05`
 1. [T06: Resume page + PDF sync fidelity](T06.md) — `DI-06`
-1. [T07: About page narrative for hiring managers](T07.md) — `DI-07`
+1. [T07: About page narrative for visitors](T07.md) — `DI-07`
 1. [T08: Contact path speed and friction kill](T08.md) — `DI-08`
 1. [T09: Skills truth and stack tags audit](T09.md) — `DI-09`
 1. [T10: SEO, OG, llms.txt, and social cards](T10.md) — `DI-10`
@@ -62,7 +62,7 @@ Decision interviews always before moving forward.
 1. [T14: GitHub pin slate ↔ site project slate alignment](T14.md) — `DI-14`
 1. [T15: Writing index signal (no fake posts)](T15.md) — `DI-15`
 1. [T16: Broken link / 404 / redirect QA](T16.md) — `DI-16`
-1. [T17: Employer skim path (90-second script)](T17.md) — `DI-17`
+1. [T17: Visitor skim path (90-second script)](T17.md) — `DI-17`
 1. [T18: Outreach kit: email + LinkedIn blurb from site facts](T18.md) — `DI-18`
 1. [T19: Launch checklist and Pages deploy verification](T19.md) — `DI-19`
-1. [T20: Weekly hire-ready maintenance loop](T20.md) — `DI-20`
+1. [T20: Weekly site maintenance loop](T20.md) — `DI-20`

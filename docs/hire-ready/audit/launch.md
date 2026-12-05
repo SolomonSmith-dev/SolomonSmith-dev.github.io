@@ -11,7 +11,7 @@
 - [x] `check_hire_ready.py` 0 errors
 - [x] Local Lighthouse mobile: home 90/100/100/100; projects & resume 100s
 - [x] CI green on `cursor/hire-ready-portfolio-58be`
-- [x] Hire-ready commits on `main` (PR #12 merged)
+- [x] Readiness commits on `main` (PR #12 merged)
 
 ## Post-merge live verify (https://solomonsmith.dev)
 
@@ -21,7 +21,7 @@
 - [x] CourtRules / ARDA / SOC / Sentinel selected work present
 - [x] Resume PDF downloads (HTTP 200)
 - [x] PhishGuard project page does not claim ONNX as production serving
-- [x] No em dashes / internship / GPA on hire surfaces (/, /about/, /resume/, /projects/)
+- [x] No em dashes / internship / GPA on key pages (/, /about/, /resume/, /projects/)
 
 ## C10 status
 

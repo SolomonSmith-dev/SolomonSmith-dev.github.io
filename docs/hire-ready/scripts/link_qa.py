@@ -32,7 +32,7 @@ URLS = [
 
 
 def check(url: str) -> dict:
-    req = urllib.request.Request(url, method="GET", headers={"User-Agent": "hire-ready-link-qa/0.1"})
+    req = urllib.request.Request(url, method="GET", headers={"User-Agent": "site-link-qa/0.1"})
     try:
         with urllib.request.urlopen(req, timeout=20) as resp:
             return {"url": url, "status": resp.status, "final": resp.geturl(), "ok": 200 <= resp.status < 400}

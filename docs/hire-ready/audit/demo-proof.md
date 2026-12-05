@@ -10,6 +10,6 @@
 | DocMind | none | GitHub |
 | agentic-engineering-os | none | GitHub |
 
-## Hire impact
+## Visitor impact
 
 Top selected work already has visual proof for ARDA + SOC; CourtRules relies on live product. Optional later (DI-13): add PhishGuard eval chart only if README already references an image.

@@ -10,7 +10,7 @@
 | DocMind | yes | yes | 113 tests; no accuracy claim (good) |
 | agentic-engineering-os | yes | yes | 524 tests |
 
-## Hire-signal gaps (non-blocking)
+## Evidence gaps (non-blocking)
 
 - Selected-work order already matches provisional DI-01
 - Demo images: SOC has streamlit screenshot; others vary

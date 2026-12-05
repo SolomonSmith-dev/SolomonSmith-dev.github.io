@@ -1,12 +1,12 @@
 {
-  "project": "hire-ready-portfolio",
-  "objective": "Complete professional personal portfolio to get hired ASAP",
+  "project": "site-readiness",
+  "objective": "Complete the professional personal site",
   "rule": "Decision interviews always before moving forward past a major gate",
   "tasks": [
     {
       "id": "T01",
-      "title": "Positioning lock for Jan 2027 full-time AI/ML + backend",
-      "goal": "Freeze target role, geography, and one-line thesis.",
+      "title": "Positioning lock for the site",
+      "goal": "Freeze title, geography, and one-line thesis.",
       "decision_interview": "DI-01",
       "status": "pending",
       "steps": [
@@ -22,7 +22,7 @@
         },
         {
           "step": 3,
-          "action": "Draft audience ranking (HM vs founder vs recruiter)",
+          "action": "Draft audience ranking (founder vs engineer vs general visitor)",
           "exit_criteria": "Evidence in repo or decision log for T01 step 3"
         },
         {
@@ -42,7 +42,7 @@
         },
         {
           "step": 7,
-          "action": "Lock availability line for January 2027 full-time",
+          "action": "Lock the availability line",
           "exit_criteria": "Evidence in repo or decision log for T01 step 7"
         },
         {
@@ -171,7 +171,7 @@
         },
         {
           "step": 11,
-          "action": "Add checklist to PR template notes for hire-ready PRs",
+          "action": "Add checklist to PR template notes for readiness PRs",
           "exit_criteria": "Evidence in repo or decision log for T02 step 11"
         },
         {
@@ -224,7 +224,7 @@
     {
       "id": "T03",
       "title": "Hero and first-viewport conversion pass",
-      "goal": "Make the home hero hire-first in under 5 seconds.",
+      "goal": "Make the home hero contact-first in under 5 seconds.",
       "decision_interview": "DI-03",
       "status": "pending",
       "steps": [
@@ -333,7 +333,7 @@
     {
       "id": "T04",
       "title": "Selected work ordering and proof density",
-      "goal": "Put the strongest employer-facing proof above the fold.",
+      "goal": "Put the strongest visitor-facing proof above the fold.",
       "decision_interview": "DI-04",
       "status": "pending",
       "steps": [
@@ -349,7 +349,7 @@
         },
         {
           "step": 3,
-          "action": "Score each project for hire signal (prod, evals, novelty)",
+          "action": "Score each project for evidence strength (prod, evals, novelty)",
           "exit_criteria": "Evidence in repo or decision log for T04 step 3"
         },
         {
@@ -424,7 +424,7 @@
         },
         {
           "step": 18,
-          "action": "Hiring-manager skim of top 4 only",
+          "action": "Visitor skim of top 4 only",
           "exit_criteria": "Evidence in repo or decision log for T04 step 18"
         },
         {
@@ -659,7 +659,7 @@
     },
     {
       "id": "T07",
-      "title": "About page narrative for hiring managers",
+      "title": "About page narrative for visitors",
       "goal": "About sells judgment, not biography filler.",
       "decision_interview": "DI-07",
       "status": "pending",
@@ -671,7 +671,7 @@
         },
         {
           "step": 2,
-          "action": "Map each paragraph to hire signal",
+          "action": "Map each paragraph to visitor value",
           "exit_criteria": "Evidence in repo or decision log for T07 step 2"
         },
         {
@@ -746,7 +746,7 @@
         },
         {
           "step": 17,
-          "action": "Skim as hiring manager",
+          "action": "Skim as a visitor",
           "exit_criteria": "Evidence in repo or decision log for T07 step 17"
         },
         {
@@ -987,7 +987,7 @@
     {
       "id": "T10",
       "title": "SEO, OG, llms.txt, and social cards",
-      "goal": "Search and link previews sell the same hire thesis.",
+      "goal": "Search and link previews state the same site thesis.",
       "decision_interview": "DI-10",
       "status": "pending",
       "steps": [
@@ -1023,7 +1023,7 @@
         },
         {
           "step": 7,
-          "action": "Update llms.txt hire lines",
+          "action": "Update llms.txt availability lines",
           "exit_criteria": "Evidence in repo or decision log for T10 step 7"
         },
         {
@@ -1532,7 +1532,7 @@
     {
       "id": "T15",
       "title": "Writing index signal (no fake posts)",
-      "goal": "Blog/index either helps hiring or stays minimal honestly.",
+      "goal": "Blog/index either helps visitors or stays minimal honestly.",
       "decision_interview": "DI-15",
       "status": "pending",
       "steps": [
@@ -1558,7 +1558,7 @@
         },
         {
           "step": 5,
-          "action": "If index only: tighten blog.md lede for hiring",
+          "action": "If index only: tighten blog.md lede for visitors",
           "exit_criteria": "Evidence in repo or decision log for T15 step 5"
         },
         {
@@ -1749,8 +1749,8 @@
     },
     {
       "id": "T17",
-      "title": "Employer skim path (90-second script)",
-      "goal": "Document and verify a 90s hiring-manager path.",
+      "title": "Visitor skim path (90-second script)",
+      "goal": "Document and verify a 90s visitor path.",
       "decision_interview": "DI-17",
       "status": "pending",
       "steps": [
@@ -1930,7 +1930,7 @@
         },
         {
           "step": 14,
-          "action": "Self-review as recruiter",
+          "action": "Self-review as a first-time reader",
           "exit_criteria": "Evidence in repo or decision log for T18 step 14"
         },
         {
@@ -2076,7 +2076,7 @@
     },
     {
       "id": "T20",
-      "title": "Weekly hire-ready maintenance loop",
+      "title": "Weekly site maintenance loop",
       "goal": "Activity, resume sync, and proof stay current.",
       "decision_interview": "DI-20",
       "status": "pending",
@@ -2232,7 +2232,7 @@
     },
     {
       "id": "C10",
-      "title": "Live site hire-ready verified",
+      "title": "Live site readiness verified",
       "done_when": "audit/launch.md green on solomonsmith.dev"
     }
   ]

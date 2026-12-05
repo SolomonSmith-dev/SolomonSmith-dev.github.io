@@ -1,6 +1,6 @@
-# Hire-ready portfolio program
+# Site readiness program
 
-Goal: make https://solomonsmith.dev convert hiring managers ASAP for full-time AI/ML and backend roles starting January 2027.
+Goal: make https://solomonsmith.dev state the work clearly and make contact easy.
 
 ## Rule
 
@@ -38,5 +38,5 @@ python3 docs/hire-ready/scripts/check_hire_ready.py
 
 - `audit/link-qa.md` -- live links currently clean
 - `audit/proof-density.md` -- all 7 cards have fact rows
-- `audit/skim-90s.md` -- employer path draft
+- `audit/skim-90s.md` -- visitor path draft
 - `outreach/` -- cold email + LinkedIn blurb drafts

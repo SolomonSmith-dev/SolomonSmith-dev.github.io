@@ -4,19 +4,19 @@ Date: 2026-10-03
 Branch: `redesign/editorial-2026`
 Content corrected 2026-10-03 against the master resume (`swe-job-hunt/OUTPUTS/resumes/2026-09-28_master_newgrad_resume.md`): the Recursa internship and its metrics were removed and replaced by Founding Engineer, Jul 2026 to present.
 
-Decisions (Solomon, 2026-10-03): full departure from the Matrix theme; light and dark modes; availability is full-time from January 2027 only; no case-study pages this round (they come with the resume, portfolio and LinkedIn cleanup).
+Decisions (Solomon, 2026-10-03): full departure from the Matrix theme; light and dark modes; one availability line only; no case-study pages this round (they come with the resume, site and profile cleanup).
 
 ## 1. Current portfolio audit
 
 | Area | What was wrong | Why it matters | Replacement |
 |---|---|---|---|
-| First impression | H1 was the name only. Title lived in a side rail ("Focus"). Lede opened with the chef story. | A recruiter could not tell the role in 5 seconds. | H1 = name + "AI/ML Engineer" + one specific value statement. Chef story moved to its own section. |
+| First impression | H1 was the name only. Title lived in a side rail ("Focus"). Lede opened with the chef story. | A visitor could not tell the role in 5 seconds. | H1 = name + "AI/ML Engineer" + one specific value statement. Chef story moved to its own section. |
 | Primary CTA | "View Resume" (PDF) was primary. Every page repeated a three-button CTA row. | CTA noise. Nothing set the order of the visit. | Primary: View selected work. Secondary: resume, email. One contact band per page. |
 | Hierarchy | Home order: proof, skills, work, currently, writing. | Skills before evidence is backwards. | Order: hero, metrics, work, experience, skills, background, contact. |
 | Project presentation | Paragraph blobs. Titles linked off-site. | Hard to scan. Problem, approach and result were mixed together. | Cards with a Problem / Built / Result list. Only rows backed by real facts. |
 | Redundancy | Full experience bullets duplicated on About and Resume. | Two copies drift apart. | About is the narrative. Resume holds the detail. Home gets one line per role. |
 | Readability | All-mono body text, green on black, rain canvas, blinking cursor. | Long mono prose reads slowly, and the motif reads as a hobby theme. | Serif display, sans body, mono only for data labels. |
-| Stale copy | "Fall 2026 internships" in October 2026. | Signals a site nobody maintains. | "Graduating Dec 2026. Full-time from January 2027." |
+| Stale copy | An out-of-date availability line in October 2026. | Signals a site nobody maintains. | "Graduating Dec 2026. Full-time from January 2027." |
 | Nav | `~/about`, `cd ../projects`, `[/]` terminal button. | A cute idiom that costs scannability. | Work, About, Resume, Writing, plus a Contact button. |
 | Accessibility | Good base (skip link, focus ring, reduced motion). | Keep it. | Kept. Added `aria-current`, a theme toggle with a label, and print styles. |
 
@@ -24,7 +24,7 @@ Decisions (Solomon, 2026-10-03): full departure from the Matrix theme; light and
 
 Software engineer building LLM-backed backend features that fail closed. Evidence: the CourtRules citation verifier (7 tests, caught a bypass before release), ARDA's 425 offline tests, SOC Triage AI's harness (43% to 100%), PhishGuard's leakage fixes (test AUC 0.9943). Differentiator: ten years running professional kitchens.
 
-Targets: full-time AI/ML and backend engineering from January 2027. RAG and retrieval backends, LLM evaluation, AI platform and backend work.
+Focus areas: RAG and retrieval backends, LLM evaluation, AI platform and backend work.
 
 ## 3. Visitor journey
 
@@ -62,7 +62,7 @@ Live in `index.md`, `projects.md`, `about.md`. All copy is rewritten from existi
 
 ## 11. Case-study template (deferred)
 
-Context, Problem, Role, Approach, Solution, Result, Reflection. Ship one page per project at `/projects/<slug>/` once the resume and LinkedIn cleanup locks the facts. Candidates: CourtRules judge assistant (needs employer clearance), ARDA, PhishGuard, SOC Triage AI.
+Context, Problem, Role, Approach, Solution, Result, Reflection. Ship one page per project at `/projects/<slug>/` once the resume and profile cleanup locks the facts. Candidates: CourtRules judge assistant (needs company clearance), ARDA, PhishGuard, SOC Triage AI.
 
 ## 12. Mobile
 

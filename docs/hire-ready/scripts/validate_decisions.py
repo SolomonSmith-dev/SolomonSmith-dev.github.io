@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate hire-ready decision interview gates."""
+"""Validate decision interview gates."""
 
 from __future__ import annotations
 

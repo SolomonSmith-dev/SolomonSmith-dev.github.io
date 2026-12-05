@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""One-shot hire-ready checks for this branch (not a substitute for DI locks)."""
+"""One-shot readiness checks for this branch (not a substitute for DI locks)."""
 
 from __future__ import annotations
 
@@ -53,7 +53,7 @@ def main() -> int:
         ok(f"{len(index['interviews'])} decision interviews indexed")
     di1 = json.loads((HR / "decisions" / "DI-01-positioning.json").read_text())
     if di1.get("status") not in {"provisional", "locked"}:
-        err("DI-01 must be provisional or locked before hire conversion ships")
+        err("DI-01 must be provisional or locked before call-to-action changes ship")
     else:
         ok(f"DI-01 status={di1.get('status')}")
     if di1.get("status") != "locked":
