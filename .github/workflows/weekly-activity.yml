@@ -1,9 +1,15 @@
 name: Weekly activity
 
-# Rebuilds src/data/activity.json and src/data/activity_log.json from the GitHub API
-# and commits them to the branch it runs on. Only those two files are touched.
-# On main it then starts deploy.yml: a commit made with the workflow token
-# starts no workflow, but a workflow_dispatch event does.
+# Rebuilds src/data/activity.json and src/data/activity_log.json from the GitHub API.
+# Commits only those two files on weekly-activity/<YYYY-MM-DD> and opens a pull
+# request into the branch this run started on. The Monday schedule starts on main.
+# It never pushes to that branch. Merging the pull request is a normal push, and
+# deploy.yml runs on push to main, so this workflow does not start the deploy.
+#
+# Settings > Actions > General > Workflow permissions must allow GitHub Actions
+# to create and approve pull requests. Without that, gh pr create fails.
+# A pull request opened with the workflow token leaves site-check waiting until
+# a person with write access approves the workflow run.
 on:
   schedule:
     - cron: "0 15 * * 1" # Monday 15:00 UTC: 08:00 PDT, 07:00 PST
@@ -24,6 +30,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      pull-requests: write
     steps:
       - uses: actions/checkout@v4
 
@@ -39,31 +46,53 @@ jobs:
           WEEK_START: ${{ inputs.week_start }}
         run: python3 scripts/activity.py ${WEEK_START:+--week-start "$WEEK_START"}
 
-      - name: Commit data
+      - name: Open a pull request
         env:
           WEEK: ${{ steps.build.outputs.week_start }}
+          GH_TOKEN: ${{ github.token }}
         run: |
+          set -euo pipefail
+          case "$WEEK" in
+            [0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]) ;;
+            *) echo "Bad week_start: ${WEEK:-empty}"; exit 1 ;;
+          esac
           git add src/data/activity.json src/data/activity_log.json
           if git diff --cached --quiet; then
             echo "No change for week of $WEEK"
             exit 0
           fi
+          BRANCH="weekly-activity/${WEEK}"
+          BASE="${GITHUB_REF_NAME}"
+          if [ -z "$BASE" ] || [ "$BRANCH" = "$BASE" ] || [ "$BRANCH" = "main" ]; then
+            echo "Refusing to push ${BRANCH} onto ${BASE:-empty}"
+            exit 1
+          fi
+          git switch -c "$BRANCH"
           git -c user.name="github-actions[bot]" \
               -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
               commit -m "Weekly activity: week of $WEEK"
-          git push origin "HEAD:$GITHUB_REF_NAME"
-
-  # Its own job, so "Re-run failed jobs" after a failed dispatch reruns only
-  # this one. It runs also when the data did not change. A failed dispatch
-  # fails the run.
-  deploy:
-    needs: update
-    if: github.ref_name == 'main'
-    runs-on: ubuntu-latest
-    permissions:
-      actions: write # start deploy.yml with workflow_dispatch
-    steps:
-      - name: Start the deploy
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh workflow run deploy.yml --repo "$GITHUB_REPOSITORY" --ref main
+          if git ls-remote --exit-code --heads origin "$BRANCH" >/dev/null 2>&1; then
+            git fetch origin "refs/heads/${BRANCH}:refs/remotes/origin/${BRANCH}"
+            git push --force-with-lease="refs/heads/${BRANCH}:refs/remotes/origin/${BRANCH}" \
+              origin "HEAD:refs/heads/${BRANCH}"
+          else
+            git push origin "HEAD:refs/heads/${BRANCH}"
+          fi
+          NUMBER="$(gh pr list --repo "$GITHUB_REPOSITORY" --head "$BRANCH" --base "$BASE" --state open --json number --jq '.[0].number // empty')"
+          if [ -n "$NUMBER" ]; then
+            echo "Updated open pull request #${NUMBER} for ${BRANCH}"
+            exit 0
+          fi
+          BODY="$(printf '%s\n' \
+            "Weekly activity data for the week of ${WEEK}." \
+            "" \
+            "Only src/data/activity.json and src/data/activity_log.json change." \
+            "Merge this pull request to publish the week. That merge pushes to ${BASE} and starts deploy.yml." \
+            "" \
+            "Site check stays waiting until someone with write access approves the workflow run. GitHub does that for a pull request opened by the workflow token.")"
+          gh pr create \
+            --repo "$GITHUB_REPOSITORY" \
+            --base "$BASE" \
+            --head "$BRANCH" \
+            --title "Weekly activity: week of ${WEEK}" \
+            --body "$BODY"
