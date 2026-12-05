@@ -19,5 +19,7 @@ Personal site source for solomonsmith.dev (Astro + React + Astryx, deployed to G
 | Resource | Location | Contains |
 |----------|----------|----------|
 | CLAUDE | `CLAUDE.md` | Site rules and voice |
+| Glossary | `GLOSSARY.md` | Domain language for the Site |
+| Decisions | `docs/adr/` | ADRs |
 | Graph | `graphify-out/` | Code/content graph |
 | Ops | `~/Projects/personal-tech-ops` | Ops spine |
