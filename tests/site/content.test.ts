@@ -76,8 +76,8 @@ describe('project entries', () => {
   it('the schema rejects a result number that no evidence row states', () => {
     const data = entry('arda');
     const result = data.result as Record<string, string>;
-    // 608 is the count in draft PR #22; 57 is only part of "577".
-    for (const value of ['608', '57']) {
+    // 609 is not the published count. 57 is only part of "608" and must not match.
+    for (const value of ['609', '57']) {
       expect(projectSchema.safeParse({...data, result: {...result, value}}).success, value).toBe(false);
     }
   });
