@@ -14,6 +14,7 @@ import {Markdown} from '@astryxdesign/core/Markdown';
 import {projectSchema, type Project} from '../../src/content/schema';
 import {Home} from '../../src/components/home/Home';
 import {LEAD_ORDER, leadProjects} from '../../src/components/home/homeContent';
+import {withoutSentry} from './sentryScript';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const dist = join(root, 'dist');
@@ -130,7 +131,7 @@ describe('/', () => {
     const html = readFileSync(file, 'utf8');
     expect(html.match(/<astro-island\b/g) ?? []).toHaveLength(1);
     expect(html).toMatch(/component-url="\/_astro\/ThemeToggle\.[^"]+\.js"/);
-    expect(html.match(/<script[^>]+src=/g) ?? []).toHaveLength(0);
+    expect(withoutSentry(html).match(/<script[^>]+src=/g) ?? []).toHaveLength(0);
   });
 
   it('turns the opening motion off under reduced motion', () => {

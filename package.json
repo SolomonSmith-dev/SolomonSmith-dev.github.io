@@ -15,6 +15,7 @@
   "dependencies": {
     "@astrojs/react": "7.1.9",
     "@astryxdesign/core": "0.7.18",
+    "@sentry/astro": "11.23.0",
     "@stylexjs/stylex": "0.19.2",
     "astro": "7.4.14",
     "react": "19.3.1",
