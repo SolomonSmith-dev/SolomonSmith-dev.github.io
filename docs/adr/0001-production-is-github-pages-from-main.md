@@ -4,13 +4,13 @@ status: proposed
 
 # Production is GitHub Pages from main, at solomonsmith.dev
 
-The Site is published by GitHub Pages from the Actions workflow. The Pages setting shows `build_type` workflow and the custom domain `solomonsmith.dev`. Deploy runs on a push to main, and it refuses every other ref, including a hand run from another branch. v1.0.0 keeps this as the only Production host. A Hiring manager opens the public URL without cloning. Rollback is a new commit on main, usually a revert, which starts Deploy again. There is no second host.
+The Site is published by GitHub Pages from the Actions workflow. The Pages setting shows `build_type` workflow and the custom domain `solomonsmith.dev`. Deploy runs on a push to main, and it refuses every other ref, including a hand run from another branch. v1.0.0 keeps this as the only Production host. A Visitor opens the public URL without cloning. Rollback is a new commit on main, usually a revert, which starts Deploy again. There is no second host.
 
 HTTPS enforcement is a Pages setting. The API value read for this decision was `https_enforced` false. Live response headers were not checked.
 
 ## Considered Options
 
-- **A second host**: rejected. The domain and the workflow already point at GitHub Pages. A second host would give a Hiring manager two URLs.
+- **A second host**: rejected. The domain and the workflow already point at GitHub Pages. A second host would give a Visitor two URLs.
 - **Deploy an old commit from another branch**: rejected. The workflow allows main only, so a branch deploy cannot become Production.
 
 ## Sources

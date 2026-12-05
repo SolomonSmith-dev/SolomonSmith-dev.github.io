@@ -1,6 +1,6 @@
 # Portfolio site
 
-The public site a hiring manager opens to judge Solomon's work. This glossary names the people, the pages, and what production means. It does not describe the build.
+The public site a Visitor opens to see Solomon's work. This glossary names the people, the pages, and what production means. It does not describe the build.
 
 ## Language
 
@@ -9,10 +9,6 @@ The public site a hiring manager opens to judge Solomon's work. This glossary na
 **Visitor**:
 A person who opens the Site in a browser.
 _Avoid_: User, customer
-
-**Hiring manager**:
-A Visitor deciding whether to interview Solomon for a full-time Forward Deployed Engineer or AI/ML engineering role.
-_Avoid_: Recruiter, client
 
 ### Pages
 
@@ -41,11 +37,11 @@ The resume Solomon keeps outside this repo. The Resume page is copied from it.
 _Avoid_: Resume page
 
 **Target line**:
-The statement that Solomon graduates in December 2026 and is open to full-time Forward Deployed Engineer and AI/ML engineering roles starting January 2027.
+The line on the Site that states what Solomon is open to, and from when.
 _Avoid_: Internship line, headline
 
 **Skim**:
-The short path a Hiring manager takes from the home page, through selected work, to a way to make contact.
+The short path a Visitor takes from the home page, through selected work, to a way to make contact.
 _Avoid_: Funnel
 
 **Contact path**:
@@ -59,7 +55,7 @@ _Avoid_: Streak, contribution graph
 ### Production
 
 **Production**:
-The Site a Hiring manager opens at the public URL. A local preview is not Production.
+The Site a Visitor opens at the public URL. A local preview is not Production.
 _Avoid_: Main branch, build output
 
 **Runbook**:
