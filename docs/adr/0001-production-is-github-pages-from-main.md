@@ -15,8 +15,8 @@ HTTPS enforcement is a Pages setting. The API value read for this decision was `
 
 ## Sources
 
-- `.github/workflows/deploy.yml` lines 12 to 16 and 31 to 38. Push to main, and the ref check.
-- `CLAUDE.md` lines 7 to 8 and 28 to 30. The public URL and the Actions deploy.
+- `.github/workflows/deploy.yml` lines 12 to 15 and 33 to 38. Push to main, and the ref check that refuses every other branch.
+- `CLAUDE.md` line 7 and lines 28 to 31. The public URL and the Actions deploy.
 - `README.md` lines 1 to 5. The same URL and host.
 - Pages API, already read this session: `build_type` workflow, `cname` solomonsmith.dev, `https_enforced` false. This was the settings read, not a live header check.
 - `~/Projects/personal-tech-ops/RUNNING.md` line 97. The Astro Site is live after the Pages source was set to GitHub Actions.

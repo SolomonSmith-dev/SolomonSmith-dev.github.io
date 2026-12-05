@@ -13,7 +13,7 @@ A Visitor has no account and no saved session. A restart cannot lose a Visitor's
 
 ## Sources
 
-- `CLAUDE.md` lines 36 to 38. The Canonical resume path and the rule not to hand-edit the generated resume.
-- `CLAUDE.md` lines 72 to 77. Activity weeks are committed data. Those lines still say the weekly job pushes to main. The workflow file disagrees. See the next source.
+- `CLAUDE.md` line 25, line 38, and line 66. The Canonical resume is outside the repo, the generated resume is not hand-edited, and the update path is the sync script.
+- `CLAUDE.md` lines 72 to 75. Activity weeks are committed data. Line 73 still says the weekly job pushes to main. The workflow file disagrees. See the next source.
 - `.github/workflows/weekly-activity.yml` lines 1 to 16. The job opens a pull request and does not push to main.
 - `src/content/schema.ts` lines 45 to 66. A project entry is page content and Evidence. It is not an account.
