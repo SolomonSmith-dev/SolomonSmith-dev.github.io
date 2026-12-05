@@ -1,0 +1,34 @@
+{
+  "week_start": "2026-11-23",
+  "week_end": "2026-11-29",
+  "repos": [
+    {
+      "name": "agentic-engineering-os",
+      "url": "https://github.com/SolomonSmith-dev/agentic-engineering-os",
+      "new": false,
+      "commits": 2,
+      "commit_messages": [],
+      "prs": [
+        {
+          "number": 62,
+          "title": "chore(security): gitleaks secret-scan CI + hygiene",
+          "url": "https://github.com/SolomonSmith-dev/agentic-engineering-os/pull/62"
+        },
+        {
+          "number": 63,
+          "title": "ci: anti-slop gate (ruff rule set, vulture) with a ratchet",
+          "url": "https://github.com/SolomonSmith-dev/agentic-engineering-os/pull/63"
+        }
+      ],
+      "releases": []
+    }
+  ],
+  "private": null,
+  "totals": {
+    "repos": 1,
+    "commits": 2,
+    "prs": 2,
+    "releases": 0,
+    "new_repos": 0
+  }
+}

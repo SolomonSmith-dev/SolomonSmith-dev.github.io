@@ -2,56 +2,62 @@
 
 Source for **[solomonsmith.dev](https://solomonsmith.dev)** (GitHub Pages fallback: [solomonsmith-dev.github.io](https://solomonsmith-dev.github.io)).
 
-A Jekyll static site with custom SCSS, hand-written layouts, and content written in Markdown. Deployed via GitHub Pages on every push to `main`.
+A static site built with Astro, React and the Astryx design system, themed with the A3sthetic house tokens. GitHub Actions builds it and deploys it to GitHub Pages on every push to `main`.
 
 ## Stack
 
-- **Jekyll** for static generation
-- **SCSS** for styling (standalone design system in `assets/main.scss`)
-- **Liquid** templates for layouts
-- **GitHub Pages** for hosting + automatic deploy
-- Custom domain via `CNAME`
+- **Astro 7** for static generation, **React 19** for components
+- **Astryx 0.7.18** (pinned) for the theme, type and parts; **StyleX** for layout
+- Typed content collections for projects, posts and the resume
+- **GitHub Pages** via GitHub Actions (`.github/workflows/deploy.yml`)
 
 ## Local development
 
-Requires Ruby 3.x and Bundler. System Ruby 2.6 is incompatible with bundler 2.6.x.
+Requires Node 22.
 
 ```bash
 git clone https://github.com/SolomonSmith-dev/SolomonSmith-dev.github.io
 cd SolomonSmith-dev.github.io
-bundle install
-bundle exec jekyll serve --livereload
+npm ci
+npm run dev
 ```
 
-Open `http://localhost:4000`.
+Checks:
+
+```bash
+npm run build && npm run parity -- --strict   # build, then check every live address
+npm test                                      # site tests (after a build)
+npm run check                                 # types
+python3 -m unittest discover -s tests         # activity, featured numbers, resume generator
+```
 
 ## Structure
 
 ```
 .
-├── _config.yml      # Jekyll config + SEO defaults
-├── _layouts/        # Page templates (home, page, post)
-├── _posts/          # Blog posts
-├── assets/          # CSS, JS, images, downloadable resume
-├── docs/            # Plans and specs (excluded from build)
-├── index.md         # Landing page
-├── about.md         # Bio
-├── projects.md      # Project listings
-├── resume.md        # Web-rendered resume
-├── blog.md          # Writing index
-├── llms.txt         # AI-assistant summary
-├── robots.txt       # Crawler rules + sitemap
-└── CNAME            # Custom domain
+├── src/
+│   ├── pages/        # One file per address
+│   ├── components/   # React and Astro parts
+│   ├── content/      # Projects, posts, about text, generated resume
+│   ├── data/         # Weekly activity, log notes, featured numbers
+│   ├── lib/          # Feed, head data, activity, quote verifier
+│   └── themes/       # The A3sthetic Astryx theme
+├── assets/           # Images, screenshots, resume PDF (copied to the same addresses)
+├── scripts/          # Activity job, featured check, resume sync, parity check
+├── tests/            # Python tests; tests/site/ holds the site tests
+├── docs/             # Plans and specs (not published)
+├── llms.txt          # AI-assistant summary
+├── robots.txt        # Crawler rules + sitemap
+└── CNAME             # Custom domain
 ```
 
 ## Featured numbers
 
-The "Numbers you can re-run" section on the home page is rendered from `_data/featured.json` by `_includes/featured.html` (one include line in `index.md`). Each row holds a value and, for `derived` rows, a read-only `rederive` command that prints it from a committed ref in a source repo under `~/Projects`. `manual` rows (private data) carry an `evidence` sentence instead.
+`src/data/featured.json` holds numbers that can be re-derived. Each row holds a value and, for `derived` rows, a read-only `rederive` command that prints it from a committed ref in a source repo under `~/Projects`. `manual` rows (private data) carry an `evidence` sentence instead.
 
 ```bash
 python3 scripts/check_featured.py          # exit 0 verified/manual, 1 drift/error, 2 bad data file
 python3 scripts/check_featured.py --json   # same result as JSON
-python3 -m unittest discover -s tests -v   # includes tests/test_check_featured.py
 ```
 
 A number changes only by changing its row and rerunning the check until it reports `verified`. The data file is trusted input: its commands run in a shell.
@@ -63,4 +69,4 @@ Personal site. Issues are welcome (typo fixes, accessibility regressions, broken
 ## License
 
 Content (`*.md` files, blog posts): all rights reserved.
-Code (`_layouts`, `assets`, `_includes`): MIT.
+Code (`src/components`, `src/lib`, `src/pages`, `scripts`): MIT.

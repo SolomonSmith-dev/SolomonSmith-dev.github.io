@@ -2,8 +2,9 @@
 # Sync the canonical resume into the site.
 #
 # Copies the resume PDF from swe-job-hunt/MATERIALS over assets/resume/SolomonSmithResume.pdf
-# (same filename, so every existing link keeps working) and regenerates resume.md and
-# _includes/skills.html from the resume .md through scripts/resume_md.py.
+# (same filename, so every existing link keeps working) and regenerates
+# src/content/resume/resume.json, the content of the /resume/ page, from the
+# resume .md through scripts/resume_md.py.
 #
 #   scripts/sync-resume.sh                 # default source: ~/Projects/swe-job-hunt/MATERIALS
 #   RESUME_SRC_DIR=/path scripts/sync-resume.sh
@@ -24,9 +25,7 @@ done
 /bin/cp -f "$SRC_PDF" "$DEST_PDF"
 python3 "$ROOT/scripts/resume_md.py" \
   --source "$SRC_MD" \
-  --page "$ROOT/resume.md" \
-  --skills "$ROOT/_includes/skills.html" \
-  --pdf "$PDF_SITE_PATH"
+  --out "$ROOT/src/content/resume/resume.json"
 
 if [[ "$SRC_PDF" -ot "$SRC_MD" ]]; then
   echo "sync-resume: note: $SRC_PDF is older than $SRC_MD; regenerate the PDF if the text changed" >&2

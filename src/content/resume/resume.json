@@ -1,0 +1,177 @@
+{
+  "tagline": [
+    "AI/Backend Engineer",
+    "B.S. Computer Science, Dec 2026",
+    "Available January 2027"
+  ],
+  "contact": [
+    {
+      "text": "Montclair, CA"
+    },
+    {
+      "text": "solomonsmithdev@gmail.com",
+      "url": "mailto:solomonsmithdev@gmail.com"
+    },
+    {
+      "text": "linkedin.com/in/solomonsmithdev",
+      "url": "https://linkedin.com/in/solomonsmithdev"
+    },
+    {
+      "text": "github.com/SolomonSmith-dev",
+      "url": "https://github.com/SolomonSmith-dev"
+    },
+    {
+      "text": "solomonsmith.dev",
+      "url": "https://solomonsmith.dev"
+    }
+  ],
+  "sections": [
+    {
+      "title": "Education",
+      "kind": "entries",
+      "entries": [
+        {
+          "title": "B.S. Computer Science",
+          "org": "California State University, San Bernardino",
+          "meta": "Dec 2026",
+          "notes": [
+            "Relevant coursework: Machine Learning, Algorithms and Data Structures, Database Systems, Operating Systems"
+          ],
+          "bullets": []
+        }
+      ]
+    },
+    {
+      "title": "Experience",
+      "kind": "entries",
+      "entries": [
+        {
+          "title": "Founding Engineer (2nd engineer)",
+          "org": "Recursa AI / CourtRules (courtrules.app)",
+          "meta": "Jul 2026 to present · Remote",
+          "notes": [
+            "legal-data platform covering filing rules for 1,653 judges"
+          ],
+          "bullets": [
+            "Shipped retrieval-grounded Q&A on judge pages, which carry 57% of site pageviews: fetches filed court orders from object storage, extracts per-page text, grounds the model in it, and streams answers as NDJSON (Next.js, Supabase).",
+            "Designed a fail-closed citation verifier: a claim renders only if its quote appears verbatim in the source. Its tests caught a bypass where an invented quote passed on a plausible source index, fixed before release.",
+            "Built query analytics that classify questions into a 14-type rule taxonomy, plus a Postgres view ranking unanswered questions to separate data gaps from retrieval failures (service-write-only RLS).",
+            "Added iCal and CSV court-calendar exports (RFC 5545, RFC 4180) with a formula-injection guard (CWE-1236)."
+          ]
+        },
+        {
+          "title": "Full-Stack Developer (Contract)",
+          "org": "RideSplits",
+          "meta": "Jun 2025 to Sep 2025 · San Bernardino, CA",
+          "notes": [],
+          "bullets": [
+            "Migrated auth from custom JWT to Firebase Auth for rider and driver roles with role-based Firestore rules.",
+            "Built the Team B user-system backend in Node.js, Express and MySQL: bcrypt auth with university-email validation, profile, verification and payment-account endpoints, a shell test script, and API integration docs for the other teams.",
+            "Built a multi-step ID-verification upload flow with client-side file-type and size validation."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Open source",
+      "kind": "entries",
+      "entries": [
+        {
+          "title": "CivicBand clerk-fetchers",
+          "url": "https://github.com/civicband/clerk-fetchers/pull/85",
+          "org": "PR #85, merged Jul 2026",
+          "notes": [],
+          "bullets": [
+            "Built a generic Swagit fetcher (Python): any Swagit-hosted city is added with two registry entries and no new code.",
+            "Normalized meeting dates to ISO-8601 and added offline pytest coverage against recorded HTML fixtures."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Projects",
+      "kind": "entries",
+      "entries": [
+        {
+          "title": "ARDA, multi-agent service",
+          "url": "https://github.com/SolomonSmith-dev/arda",
+          "org": "LangGraph, LlamaIndex, Redis, MCP",
+          "notes": [],
+          "bullets": [
+            "Built a LangGraph orchestrator on native Anthropic tool_use with a Redis-backed executor, LlamaIndex RAG, and an MCP server behind 17 documented FastAPI routes.",
+            "Designed a mock LLM and embedder layer so the 577-test suite runs offline in about 30 seconds; runs 24/7 on a self-hosted Debian server."
+          ]
+        },
+        {
+          "title": "SOC Triage AI, RAG alert triage",
+          "url": "https://github.com/SolomonSmith-dev/soc-triage-ai",
+          "org": "Claude, Streamlit",
+          "notes": [],
+          "bullets": [
+            "Built a six-stage pipeline: regex observable extraction, retrieval over MITRE ATT&CK, a guardrail that refuses out-of-scope alerts, context-constrained generation, and JSON schema validation.",
+            "Raised reliability-harness pass rate from 3 of 7 to 7 of 7 cases by reworking corpus chunking; shipped a Streamlit analyst UI."
+          ]
+        },
+        {
+          "title": "PhishGuard",
+          "url": "https://github.com/SolomonSmith-dev/phishguard",
+          "org": "LightGBM, ONNX Runtime, FastAPI",
+          "notes": [],
+          "bullets": [
+            "Found and fixed label-polarity and distribution leakage in the PhiUSIIL dataset (every legitimate URL began with https://www). Documented the methodology in LIMITATIONS.md and added leakage tests to pre-commit.",
+            "Trained a LightGBM URL classifier to 0.9943 test AUC at a 1.54% false-positive rate on Tranco top-5,000 domains; served via FastAPI with ONNX Runtime."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Skills",
+      "kind": "skills",
+      "groups": [
+        {
+          "category": "Backend/Infra",
+          "items": [
+            "FastAPI",
+            "Next.js",
+            "Node.js",
+            "PostgreSQL/Supabase",
+            "MySQL",
+            "Redis",
+            "Firebase",
+            "Docker",
+            "GitHub Actions",
+            "Linux"
+          ]
+        },
+        {
+          "category": "Languages",
+          "items": [
+            "Python",
+            "TypeScript",
+            "SQL",
+            "C++",
+            "Bash"
+          ]
+        },
+        {
+          "category": "AI/ML",
+          "items": [
+            "LightGBM",
+            "scikit-learn",
+            "ONNX Runtime",
+            "LangGraph",
+            "LlamaIndex",
+            "Anthropic SDK",
+            "sentence-transformers"
+          ]
+        },
+        {
+          "category": "Prior career",
+          "items": [
+            "Professional kitchens, 10+ years: Dishwasher promoted to Head Chef"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+name: Deploy
+
+# Builds the Astro site and deploys dist/ to GitHub Pages.
+# Needs Settings > Pages > Source set to "GitHub Actions". The custom domain
+# (solomonsmith.dev) is the one set in Settings > Pages; a custom workflow
+# ignores the CNAME file.
+#
+# Runs on every push to main. The weekly activity job starts it with
+# workflow_dispatch after it commits data, because a commit made with the
+# workflow token starts no workflow.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One whole run at a time, build and deploy together, so runs deploy in the
+# order they started; a newer run waits instead of cancelling one in flight.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      # Only main is deployed. Expressions compare without case, so a branch
+      # named "Main" would pass an `if:`; the shell test does not.
+      - name: Only main
+        run: |
+          if [ "$GITHUB_REF" != refs/heads/main ]; then
+            echo "Deploys run from main only, not $GITHUB_REF"
+            exit 1
+          fi
+
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+
+      # Fails if any live address or required file is missing, or a repo file
+      # is in the build. Nothing is deployed then.
+      - name: Parity with the live site
+        run: npm run parity -- --strict
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

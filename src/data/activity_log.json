@@ -1,0 +1,1212 @@
+[
+  {
+    "week_start": "2026-11-23",
+    "week_end": "2026-11-29",
+    "repos": [
+      {
+        "name": "agentic-engineering-os",
+        "url": "https://github.com/SolomonSmith-dev/agentic-engineering-os",
+        "new": false,
+        "commits": 2,
+        "commit_messages": [],
+        "prs": [
+          {
+            "number": 62,
+            "title": "chore(security): gitleaks secret-scan CI + hygiene",
+            "url": "https://github.com/SolomonSmith-dev/agentic-engineering-os/pull/62"
+          },
+          {
+            "number": 63,
+            "title": "ci: anti-slop gate (ruff rule set, vulture) with a ratchet",
+            "url": "https://github.com/SolomonSmith-dev/agentic-engineering-os/pull/63"
+          }
+        ],
+        "releases": []
+      }
+    ],
+    "private": null,
+    "totals": {
+      "repos": 1,
+      "commits": 2,
+      "prs": 2,
+      "releases": 0,
+      "new_repos": 0
+    }
+  },
+  {
+    "week_start": "2026-11-16",
+    "week_end": "2026-11-22",
+    "repos": [
+      {
+        "name": "phishguard",
+        "url": "https://github.com/SolomonSmith-dev/phishguard",
+        "new": false,
+        "commits": 9,
+        "commit_messages": [
+          "README: live URL, deploy commands, corrected counts",
+          "deploy: pin numpy 2.3.5 for the home server CPU",
+          "deploy: home server behind the Cloudflare tunnel (HF Docker Spaces need PRO)",
+          "prediction log: persist a host only if it is a plain hostname or IP",
+          "prediction log: public mode stores scheme://host only"
+        ],
+        "prs": [
+          {
+            "number": 27,
+            "title": "Public deploy: home server + Cloudflare tunnel, demo page, live smoke test",
+            "url": "https://github.com/SolomonSmith-dev/phishguard/pull/27"
+          },
+          {
+            "number": 30,
+            "title": "ci: pin GITHUB_TOKEN to contents: read",
+            "url": "https://github.com/SolomonSmith-dev/phishguard/pull/30"
+          }
+        ],
+        "releases": []
+      },
+      {
+        "name": "soc-triage-ai",
+        "url": "https://github.com/SolomonSmith-dev/soc-triage-ai",
+        "new": false,
+        "commits": 8,
+        "commit_messages": [],
+        "prs": [
+          {
+            "number": 22,
+            "title": "Require API key on /triage and /cases routes",
+            "url": "https://github.com/SolomonSmith-dev/soc-triage-ai/pull/22"
+          },
+          {
+            "number": 23,
+            "title": "Public demo: cached mode replays harness recordings (no key, no spend)",
+            "url": "https://github.com/SolomonSmith-dev/soc-triage-ai/pull/23"
+          },
+          {
+            "number": 25,
+            "title": "Demo: review fixes before the Space deploy",
+            "url": "https://github.com/SolomonSmith-dev/soc-triage-ai/pull/25"
+          },
+          {
+            "number": 26,
+            "title": "Space: Gradio page on ZeroGPU, the free hosting tier",
+            "url": "https://github.com/SolomonSmith-dev/soc-triage-ai/pull/26"
+          },
+          {
+            "number": 27,
+            "title": "Space: send ZeroGPU's startup report under spaces 0.51.3",
+            "url": "https://github.com/SolomonSmith-dev/soc-triage-ai/pull/27"
+          },
+          {
+            "number": 28,
+            "title": "Space: close queue exhaustion, quiet the logs, refuse files; link the live demo",
+            "url": "https://github.com/SolomonSmith-dev/soc-triage-ai/pull/28"
+          },
+          {
+            "number": 31,
+            "title": "ci: pin GITHUB_TOKEN to contents: read",
+            "url": "https://github.com/SolomonSmith-dev/soc-triage-ai/pull/31"
+          },
+          {
+            "number": 32,
+            "title": "ci: fail if retrieval_results.json is missing and add ci-gate",
+            "url": "https://github.com/SolomonSmith-dev/soc-triage-ai/pull/32"
+          }
+        ],
+        "releases": []
+      },
+      {
+        "name": "arda",
+        "url": "https://github.com/SolomonSmith-dev/arda",
+        "new": false,
+        "commits": 4,
+        "commit_messages": [],
+        "prs": [
+          {
+            "number": 134,
+            "title": "Public demo scripts, plus keyless CI access to the Claude API",
+            "url": "https://github.com/SolomonSmith-dev/arda/pull/134"
+          },
+          {
+            "number": 135,
+            "title": "ci: pause the paid AI code review (Anthropic API spend off)",
+            "url": "https://github.com/SolomonSmith-dev/arda/pull/135"
+          },
+          {
+            "number": 138,
+            "title": "ci: pin GITHUB_TOKEN to contents: read",
+            "url": "https://github.com/SolomonSmith-dev/arda/pull/138"
+          },
+          {
+            "number": 139,
+            "title": "ci: SHA-pin checkout and setup-uv",
+            "url": "https://github.com/SolomonSmith-dev/arda/pull/139"
+          }
+        ],
+        "releases": []
+      },
+      {
+        "name": "codenav",
+        "url": "https://github.com/SolomonSmith-dev/codenav",
+        "new": true,
+        "commits": 4,
+        "commit_messages": [
+          "fix: bind local container to loopback only",
+          "chore: add agent rules, readme, license and docker setup",
+          "chore: add ruff and pre-commit config",
+          "chore: ignore local data and secrets"
+        ],
+        "prs": [],
+        "releases": []
+      },
+      {
+        "name": "SolomonSmith-dev.github.io",
+        "url": "https://github.com/SolomonSmith-dev/SolomonSmith-dev.github.io",
+        "new": false,
+        "commits": 4,
+        "commit_messages": [],
+        "prs": [
+          {
+            "number": 15,
+            "title": "CLAUDE.md: Graphify paragraph becomes a generated block",
+            "url": "https://github.com/SolomonSmith-dev/SolomonSmith-dev.github.io/pull/15"
+          },
+          {
+            "number": 17,
+            "title": "Featured numbers section with a drift check",
+            "url": "https://github.com/SolomonSmith-dev/SolomonSmith-dev.github.io/pull/17"
+          },
+          {
+            "number": 18,
+            "title": "Resume page: ARDA suite time matches the README record",
+            "url": "https://github.com/SolomonSmith-dev/SolomonSmith-dev.github.io/pull/18"
+          },
+          {
+            "number": 20,
+            "title": "fix(resume_md): 3.9-safe f-strings (incident 112)",
+            "url": "https://github.com/SolomonSmith-dev/SolomonSmith-dev.github.io/pull/20"
+          }
+        ],
+        "releases": []
+      },
+      {
+        "name": "agentic-engineering-os",
+        "url": "https://github.com/SolomonSmith-dev/agentic-engineering-os",
+        "new": false,
+        "commits": 2,
+        "commit_messages": [],
+        "prs": [
+          {
+            "number": 59,
+            "title": "ci: drop macOS from the test matrix",
+            "url": "https://github.com/SolomonSmith-dev/agentic-engineering-os/pull/59"
+          },
+          {
+            "number": 60,
+            "title": "ci: pin Linux runner to ubuntu-24.04 (incident 117)",
+            "url": "https://github.com/SolomonSmith-dev/agentic-engineering-os/pull/60"
+          }
+        ],
+        "releases": []
+      },
+      {
+        "name": "sentinel",
+        "url": "https://github.com/SolomonSmith-dev/sentinel",
+        "new": false,
+        "commits": 2,
+        "commit_messages": [],
+        "prs": [
+          {
+            "number": 25,
+            "title": "ci: pin GITHUB_TOKEN to contents: read",
+            "url": "https://github.com/SolomonSmith-dev/sentinel/pull/25"
+          },
+          {
+            "number": 26,
+            "title": "ci: fail on missing manifests and add ci-gate",
+            "url": "https://github.com/SolomonSmith-dev/sentinel/pull/26"
+          }
+        ],
+        "releases": []
+      },
+      {
+        "name": "DocMind",
+        "url": "https://github.com/SolomonSmith-dev/DocMind",
+        "new": false,
+        "commits": 1,
+        "commit_messages": [],
+        "prs": [
+          {
+            "number": 39,
+            "title": "Require auth and owner scope on GET /api/documents; refuse boot with default secrets",
+            "url": "https://github.com/SolomonSmith-dev/DocMind/pull/39"
+          }
+        ],
+        "releases": []
+      },
+      {
+        "name": "solomon-loop",
+        "url": "https://github.com/SolomonSmith-dev/solomon-loop",
+        "new": false,
+        "commits": 1,
+        "commit_messages": [],
+        "prs": [
+          {
+            "number": 7,
+            "title": "ci: SHA-pin actions and pin claude-code",
+            "url": "https://github.com/SolomonSmith-dev/solomon-loop/pull/7"
+          }
+        ],
+        "releases": []
+      },
+      {
+        "name": "SolomonSmith-dev",
+        "url": "https://github.com/SolomonSmith-dev/SolomonSmith-dev",
+        "new": false,
+        "commits": 1,
+        "commit_messages": [],
+        "prs": [
+          {
+            "number": 5,
+            "title": "README: state Forward Deployed Engineer and AI engineer goal",
+            "url": "https://github.com/SolomonSmith-dev/SolomonSmith-dev/pull/5"
+          }
+        ],
+        "releases": []
+      }
+    ],
+    "private": null,
+    "totals": {
+      "repos": 10,
+      "commits": 36,
+      "prs": 25,
+      "releases": 0,
+      "new_repos": 1
+    }
+  },
+  {
+    "week_start": "2026-11-09",
+    "week_end": "2026-11-15",
+    "repos": [
+      {
+        "name": "SolomonSmith-dev.github.io",
+        "url": "https://github.com/SolomonSmith-dev/SolomonSmith-dev.github.io",
+        "new": false,
+        "commits": 6,
+        "commit_messages": [
+          "feat(portfolio): add FRCP 6(a) fail-closed quote verifier demo and polish recruiter surface",
+          "feat(courtrules): add interactive FRCP 6(a) fail-closed quote verifier demo",
+          "PhishGuard: ONNX Runtime is the production serving path",
+          "Reposition site as Forward Deployed Engineer"
+        ],
+        "prs": [],
+        "releases": []
+      },
+      {
+        "name": "solomon-loop",
+        "url": "https://github.com/SolomonSmith-dev/solomon-loop",
+        "new": false,
+        "commits": 3,
+        "commit_messages": [
+          "fix(validate): rename CLAUDE.md to AGENTS.md so strict validate passes"
+        ],
+        "prs": [
+          {
+            "number": 4,
+            "title": "fix(validate): rename CLAUDE.md to AGENTS.md so strict validate passes",
+            "url": "https://github.com/SolomonSmith-dev/solomon-loop/pull/4"
+          },
+          {
+            "number": 5,
+            "title": "Solomon Loop 1.0.4: one cross-run lessons file, trimmed skill, no private names",
+            "url": "https://github.com/SolomonSmith-dev/solomon-loop/pull/5"
+          }
+        ],
+        "releases": []
+      },
+      {
+        "name": "phishguard",
+        "url": "https://github.com/SolomonSmith-dev/phishguard",
+        "new": false,
+        "commits": 2,
+        "commit_messages": [
+          "readme: CI row now reflects passing runs on main, not 'first run pending push'"
+        ],
+        "prs": [
+          {
+            "number": 21,
+            "title": "readme: CI row reflects passing main",
+            "url": "https://github.com/SolomonSmith-dev/phishguard/pull/21"
+          }
+        ],
+        "releases": []
+      }
+    ],
+    "private": null,
+    "totals": {
+      "repos": 3,
+      "commits": 11,
+      "prs": 3,
+      "releases": 0,
+      "new_repos": 0
+    }
+  },
+  {
+    "week_start": "2026-11-02",
+    "week_end": "2026-11-08",
+    "repos": [
+      {
+        "name": "solomon-loop",
+        "url": "https://github.com/SolomonSmith-dev/solomon-loop",
+        "new": true,
+        "commits": 16,
+        "commit_messages": [
+          "Add ICM-style CLAUDE.md and CONTEXT.md for agent routing.",
+          "fix: ledger task base commit; instruction files are never light tier",
+          "fix: allowlist light tier, bind review to HEAD, wire SDD adapter",
+          "fix: full-tier file list in diff recheck, compliance checks on every tier",
+          "fix: address Codex review on tiers, lessons reads and reviewer writes"
+        ],
+        "prs": [
+          {
+            "number": 1,
+            "title": "Loop 1.0.3: two-attempt policy, review tiers, controller token cuts",
+            "url": "https://github.com/SolomonSmith-dev/solomon-loop/pull/1"
+          },
+          {
+            "number": 3,
+            "title": "ICM project MD: CLAUDE.md + CONTEXT.md",
+            "url": "https://github.com/SolomonSmith-dev/solomon-loop/pull/3"
+          }
+        ],
+        "releases": [
+          {
+            "tag": "v1.0.3",
+            "name": "v1.0.3",
+            "url": "https://github.com/SolomonSmith-dev/solomon-loop/releases/tag/v1.0.3"
+          }
+        ]
+      },
+      {
+        "name": "SolomonSmith-dev.github.io",
+        "url": "https://github.com/SolomonSmith-dev/SolomonSmith-dev.github.io",
+        "new": false,
+        "commits": 15,
+        "commit_messages": [
+          "Add ICM-style CLAUDE.md and CONTEXT.md for agent routing.",
+          "Redirect /card/ to card.solomonsmith.dev",
+          "Add post: SolomonLoop, risk before code, challenge before merge",
+          "resume sync: ARDA 577 tests, offline in under 15 seconds",
+          "PhishGuard page: ONNX serving, pre-commit leakage hook and CI are now real"
+        ],
+        "prs": [
+          {
+            "number": 6,
+            "title": "Add Sentinel project",
+            "url": "https://github.com/SolomonSmith-dev/SolomonSmith-dev.github.io/pull/6"
+          },
+          {
+            "number": 8,
+            "title": "Harden weekly-activity script: User-Agent and explicit public-only fallback",
+            "url": "https://github.com/SolomonSmith-dev/SolomonSmith-dev.github.io/pull/8"
+          },
+          {
+            "number": 9,
+            "title": "Redirect /card/ to card.solomonsmith.dev",
+            "url": "https://github.com/SolomonSmith-dev/SolomonSmith-dev.github.io/pull/9"
+          },
+          {
+            "number": 10,
+            "title": "ICM project MD: CLAUDE.md + CONTEXT.md",
+            "url": "https://github.com/SolomonSmith-dev/SolomonSmith-dev.github.io/pull/10"
+          },
+          {
+            "number": 12,
+            "title": "Hire-ready portfolio: 20\u00d720 plan, locked decisions, conversion ship",
+            "url": "https://github.com/SolomonSmith-dev/SolomonSmith-dev.github.io/pull/12"
+          }
+        ],
+        "releases": []
+      },
+      {
+        "name": "arda",
+        "url": "https://github.com/SolomonSmith-dev/arda",
+        "new": false,
+        "commits": 12,
+        "commit_messages": [
+          "fix(factory): restore status shell syntax",
+          "Update factory/status.sh",
+          "fix(factory): parse status start time on macOS",
+          "Add ICM-style CLAUDE.md and CONTEXT.md for agent routing."
+        ],
+        "prs": [
+          {
+            "number": 111,
+            "title": "test(rumil): audit snapshot survives a Finrod restart (F-8)",
+            "url": "https://github.com/SolomonSmith-dev/arda/pull/111"
+          },
+          {
+            "number": 112,
+            "title": "feat(earendil): ls <path> limited to EARENDIL_LS_ROOTS (F-3)",
+            "url": "https://github.com/SolomonSmith-dev/arda/pull/112"
+          },
+          {
+            "number": 113,
+            "title": "README: recruiter-facing hero, evidence block, verified claims",
+            "url": "https://github.com/SolomonSmith-dev/arda/pull/113"
+          },
+          {
+            "number": 118,
+            "title": "ICM project MD: CLAUDE.md + CONTEXT.md",
+            "url": "https://github.com/SolomonSmith-dev/arda/pull/118"
+          },
+          {
+            "number": 119,
+            "title": "test(scripts): require cron:job:rumil_github_audit",
+            "url": "https://github.com/SolomonSmith-dev/arda/pull/119"
+          },
+          {
+            "number": 120,
+            "title": "docs(cutover): point real embeddings at the embeddings extra",
+            "url": "https://github.com/SolomonSmith-dev/arda/pull/120"
+          },
+          {
+            "number": 121,
+            "title": "feat(factory): flag a task with no commit for 30 minutes",
+            "url": "https://github.com/SolomonSmith-dev/arda/pull/121"
+          },
+          {
+            "number": 126,
+            "title": "fix(factory): clock status STALE from started or HEAD",
+            "url": "https://github.com/SolomonSmith-dev/arda/pull/126"
+          }
+        ],
+        "releases": []
+      },
+      {
+        "name": "phishguard",
+        "url": "https://github.com/SolomonSmith-dev/phishguard",
+        "new": false,
+        "commits": 9,
+        "commit_messages": [
+          "Add ICM-style CLAUDE.md and CONTEXT.md for agent routing.",
+          "Docs: pre-commit leakage hook, ONNX serving, CI, measured metrics",
+          "Add GitHub Actions CI",
+          "Serve the URL model through ONNX Runtime",
+          "Run the leakage tests as a pre-commit hook"
+        ],
+        "prs": [
+          {
+            "number": 4,
+            "title": "Add CI badge to README",
+            "url": "https://github.com/SolomonSmith-dev/phishguard/pull/4"
+          },
+          {
+            "number": 8,
+            "title": "Add Dependabot config: weekly grouped updates",
+            "url": "https://github.com/SolomonSmith-dev/phishguard/pull/8"
+          },
+          {
+            "number": 16,
+            "title": "ICM project MD: CLAUDE.md + CONTEXT.md",
+            "url": "https://github.com/SolomonSmith-dev/phishguard/pull/16"
+          }
+        ],
+        "releases": []
+      },
+      {
+        "name": "sentinel",
+        "url": "https://github.com/SolomonSmith-dev/sentinel",
+        "new": false,
+        "commits": 8,
+        "commit_messages": [
+          "Add ICM-style CLAUDE.md and CONTEXT.md for agent routing.",
+          "README: recruiter-facing evidence block, verified test counts",
+          "Schedule Sentinel EVE and model recovery capture",
+          "Capture Sentinel model and checkpointed EVE logs",
+          "Schedule verified coordinated Sentinel capture"
+        ],
+        "prs": [
+          {
+            "number": 9,
+            "title": "Add Dependabot config: weekly grouped updates",
+            "url": "https://github.com/SolomonSmith-dev/sentinel/pull/9"
+          },
+          {
+            "number": 19,
+            "title": "ICM project MD: CLAUDE.md + CONTEXT.md",
+            "url": "https://github.com/SolomonSmith-dev/sentinel/pull/19"
+          }
+        ],
+        "releases": []
+      },
+      {
+        "name": "DocMind",
+        "url": "https://github.com/SolomonSmith-dev/DocMind",
+        "new": false,
+        "commits": 4,
+        "commit_messages": [],
+        "prs": [
+          {
+            "number": 14,
+            "title": "README: recruiter-facing hero, evidence block, verified claims",
+            "url": "https://github.com/SolomonSmith-dev/DocMind/pull/14"
+          },
+          {
+            "number": 15,
+            "title": "ci: make pip-audit green (setuptools bump, chromadb ignores)",
+            "url": "https://github.com/SolomonSmith-dev/DocMind/pull/15"
+          },
+          {
+            "number": 18,
+            "title": "Add Dependabot config: weekly grouped updates",
+            "url": "https://github.com/SolomonSmith-dev/DocMind/pull/18"
+          },
+          {
+            "number": 28,
+            "title": "ICM project MD: CLAUDE.md + CONTEXT.md",
+            "url": "https://github.com/SolomonSmith-dev/DocMind/pull/28"
+          }
+        ],
+        "releases": []
+      },
+      {
+        "name": "SolomonSmith-dev",
+        "url": "https://github.com/SolomonSmith-dev/SolomonSmith-dev",
+        "new": false,
+        "commits": 3,
+        "commit_messages": [
+          "Add ICM-style CLAUDE.md and CONTEXT.md for agent routing.",
+          "Profile README: AI/Backend Engineer title, six pinned projects with verified evidence, drop weekly activity block and its workflow"
+        ],
+        "prs": [
+          {
+            "number": 4,
+            "title": "ICM project MD: CLAUDE.md + CONTEXT.md",
+            "url": "https://github.com/SolomonSmith-dev/SolomonSmith-dev/pull/4"
+          }
+        ],
+        "releases": []
+      },
+      {
+        "name": "agentic-engineering-os",
+        "url": "https://github.com/SolomonSmith-dev/agentic-engineering-os",
+        "new": false,
+        "commits": 2,
+        "commit_messages": [],
+        "prs": [
+          {
+            "number": 49,
+            "title": "README: recruiter-facing hero, evidence block, verified claims",
+            "url": "https://github.com/SolomonSmith-dev/agentic-engineering-os/pull/49"
+          },
+          {
+            "number": 56,
+            "title": "ICM project MD: CLAUDE.md + CONTEXT.md",
+            "url": "https://github.com/SolomonSmith-dev/agentic-engineering-os/pull/56"
+          }
+        ],
+        "releases": []
+      },
+      {
+        "name": "neetcode-submissions",
+        "url": "https://github.com/SolomonSmith-dev/neetcode-submissions",
+        "new": false,
+        "commits": 2,
+        "commit_messages": [
+          "Add ICM-style CLAUDE.md and CONTEXT.md for agent routing."
+        ],
+        "prs": [
+          {
+            "number": 1,
+            "title": "ICM project MD: CLAUDE.md + CONTEXT.md",
+            "url": "https://github.com/SolomonSmith-dev/neetcode-submissions/pull/1"
+          }
+        ],
+        "releases": []
+      },
+      {
+        "name": "soc-triage-ai",
+        "url": "https://github.com/SolomonSmith-dev/soc-triage-ai",
+        "new": false,
+        "commits": 2,
+        "commit_messages": [
+          "README: recruiter-facing hero, evidence block, verified claims"
+        ],
+        "prs": [
+          {
+            "number": 18,
+            "title": "ICM project MD: CLAUDE.md + CONTEXT.md",
+            "url": "https://github.com/SolomonSmith-dev/soc-triage-ai/pull/18"
+          }
+        ],
+        "releases": []
+      }
+    ],
+    "private": null,
+    "totals": {
+      "repos": 10,
+      "commits": 73,
+      "prs": 29,
+      "releases": 1,
+      "new_repos": 1
+    }
+  },
+  {
+    "week_start": "2026-10-26",
+    "week_end": "2026-11-01",
+    "repos": [
+      {
+        "name": "neetcode-submissions",
+        "url": "https://github.com/SolomonSmith-dev/neetcode-submissions",
+        "new": false,
+        "commits": 34,
+        "commit_messages": [
+          "Add: python-for-loops-reverse - submission-0",
+          "Add: python-for-loops-step - submission-0",
+          "Add: python-for-loops-start - submission-0",
+          "Add: python-for-loops - submission-0",
+          "Add: python-while-loops-multiples - submission-0"
+        ],
+        "prs": [],
+        "releases": []
+      },
+      {
+        "name": "sentinel",
+        "url": "https://github.com/SolomonSmith-dev/sentinel",
+        "new": false,
+        "commits": 22,
+        "commit_messages": [
+          "Exclude verified Access resource IDs from secret findings",
+          "Refresh dashboard screenshots using synthetic preview data",
+          "Record verified private deployment and security remediation",
+          "Enforce telemetry authentication for every request method",
+          "Preserve queued uploads across authentication proxy failures"
+        ],
+        "prs": [
+          {
+            "number": 1,
+            "title": "fix(security): privatize telemetry and harden sensor deployment",
+            "url": "https://github.com/SolomonSmith-dev/sentinel/pull/1"
+          },
+          {
+            "number": 2,
+            "title": "Hourly rollups for the 24 h panels",
+            "url": "https://github.com/SolomonSmith-dev/sentinel/pull/2"
+          },
+          {
+            "number": 3,
+            "title": "Refresh row counts hourly, not every 5 minutes",
+            "url": "https://github.com/SolomonSmith-dev/sentinel/pull/3"
+          }
+        ],
+        "releases": []
+      },
+      {
+        "name": "agentic-engineering-os",
+        "url": "https://github.com/SolomonSmith-dev/agentic-engineering-os",
+        "new": false,
+        "commits": 13,
+        "commit_messages": [],
+        "prs": [
+          {
+            "number": 26,
+            "title": "Build-order step 13: eval harness, ten Harbor-shaped tasks, baselines, report",
+            "url": "https://github.com/SolomonSmith-dev/agentic-engineering-os/pull/26"
+          },
+          {
+            "number": 28,
+            "title": "Build-order step 14: BOOTSTRAP, SECURITY, THREAT_MODEL and schema-generated spec docs",
+            "url": "https://github.com/SolomonSmith-dev/agentic-engineering-os/pull/28"
+          },
+          {
+            "number": 33,
+            "title": "Claude runs: srt denies the protected paths inside the target repository",
+            "url": "https://github.com/SolomonSmith-dev/agentic-engineering-os/pull/33"
+          },
+          {
+            "number": 35,
+            "title": "Add focus hook, trace --focus, and approved role lessons",
+            "url": "https://github.com/SolomonSmith-dev/agentic-engineering-os/pull/35"
+          },
+          {
+            "number": 36,
+            "title": "Architecture: time box as it happened, eval first pass, stand-in dogfood plan",
+            "url": "https://github.com/SolomonSmith-dev/agentic-engineering-os/pull/36"
+          },
+          {
+            "number": 37,
+            "title": "Orchestrator and inspect commands write no bytecode (fixes the calc-add eval flake)",
+            "url": "https://github.com/SolomonSmith-dev/agentic-engineering-os/pull/37"
+          },
+          {
+            "number": 38,
+            "title": "Orchestrator checks keep tool caches inside the sandbox (uv run failed under srt)",
+            "url": "https://github.com/SolomonSmith-dev/agentic-engineering-os/pull/38"
+          },
+          {
+            "number": 39,
+            "title": "Issue 19 scope item: _pr uses ensure_run_branch (agent-written, run 20261029-193546-a9ff1e)",
+            "url": "https://github.com/SolomonSmith-dev/agentic-engineering-os/pull/39"
+          },
+          {
+            "number": 40,
+            "title": "DISCOVERY gate: an errored reproduction command blocks instead of counting as reproduced",
+            "url": "https://github.com/SolomonSmith-dev/agentic-engineering-os/pull/40"
+          },
+          {
+            "number": 41,
+            "title": "Installed tool finds its own canonical files and registry",
+            "url": "https://github.com/SolomonSmith-dev/agentic-engineering-os/pull/41"
+          },
+          {
+            "number": 42,
+            "title": "Sandbox: tracked .env templates stay readable so test runners can collect",
+            "url": "https://github.com/SolomonSmith-dev/agentic-engineering-os/pull/42"
+          },
+          {
+            "number": 43,
+            "title": "Deny ~/.codex to every sandboxed run, whatever the runtime",
+            "url": "https://github.com/SolomonSmith-dev/agentic-engineering-os/pull/43"
+          },
+          {
+            "number": 44,
+            "title": "Design and plan: agent-team as Numenor's engine",
+            "url": "https://github.com/SolomonSmith-dev/agentic-engineering-os/pull/44"
+          }
+        ],
+        "releases": []
+      },
+      {
+        "name": "SolomonSmith-dev.github.io",
+        "url": "https://github.com/SolomonSmith-dev/SolomonSmith-dev.github.io",
+        "new": false,
+        "commits": 2,
+        "commit_messages": [
+          "Fix weekly activity boundaries across DST transitions"
+        ],
+        "prs": [
+          {
+            "number": 7,
+            "title": "Weekly GitHub activity on the homepage and a /log/ page",
+            "url": "https://github.com/SolomonSmith-dev/SolomonSmith-dev.github.io/pull/7"
+          }
+        ],
+        "releases": []
+      },
+      {
+        "name": "arda",
+        "url": "https://github.com/SolomonSmith-dev/arda",
+        "new": false,
+        "commits": 1,
+        "commit_messages": [
+          "gitignore: agent-team runtime state"
+        ],
+        "prs": [],
+        "releases": []
+      },
+      {
+        "name": "SolomonSmith-dev",
+        "url": "https://github.com/SolomonSmith-dev/SolomonSmith-dev",
+        "new": false,
+        "commits": 1,
+        "commit_messages": [],
+        "prs": [
+          {
+            "number": 3,
+            "title": "Weekly activity block in the profile README",
+            "url": "https://github.com/SolomonSmith-dev/SolomonSmith-dev/pull/3"
+          }
+        ],
+        "releases": []
+      }
+    ],
+    "private": null,
+    "totals": {
+      "repos": 6,
+      "commits": 73,
+      "prs": 18,
+      "releases": 0,
+      "new_repos": 0
+    }
+  },
+  {
+    "week_start": "2026-10-12",
+    "week_end": "2026-10-18",
+    "repos": [
+      {
+        "name": "neetcode-submissions",
+        "url": "https://github.com/SolomonSmith-dev/neetcode-submissions",
+        "new": false,
+        "commits": 1,
+        "commit_messages": [
+          "Add: python-variable-naming - submission-0"
+        ],
+        "prs": [],
+        "releases": []
+      }
+    ],
+    "private": {
+      "repos": 2,
+      "commits": 24,
+      "prs": 3,
+      "releases": 0,
+      "new_repos": 0
+    },
+    "totals": {
+      "repos": 3,
+      "commits": 25,
+      "prs": 3,
+      "releases": 0,
+      "new_repos": 0
+    }
+  },
+  {
+    "week_start": "2026-10-05",
+    "week_end": "2026-10-11",
+    "repos": [
+      {
+        "name": "arda",
+        "url": "https://github.com/SolomonSmith-dev/arda",
+        "new": false,
+        "commits": 15,
+        "commit_messages": [],
+        "prs": [
+          {
+            "number": 93,
+            "title": "feat(finrod): persist the index so restarts stop wiping memory",
+            "url": "https://github.com/SolomonSmith-dev/arda/pull/93"
+          },
+          {
+            "number": 94,
+            "title": "feat(rumil): daily GitHub activity audit to Telegram (#66)",
+            "url": "https://github.com/SolomonSmith-dev/arda/pull/94"
+          },
+          {
+            "number": 95,
+            "title": "chore: triage branches and issues, move ARDA_SCOPE",
+            "url": "https://github.com/SolomonSmith-dev/arda/pull/95"
+          },
+          {
+            "number": 96,
+            "title": "feat(evals): routing and retrieval eval harness",
+            "url": "https://github.com/SolomonSmith-dev/arda/pull/96"
+          },
+          {
+            "number": 97,
+            "title": "feat(demo): safe public demo mode, web page, deploy runbook",
+            "url": "https://github.com/SolomonSmith-dev/arda/pull/97"
+          },
+          {
+            "number": 98,
+            "title": "docs: recruiter README with eval-backed results",
+            "url": "https://github.com/SolomonSmith-dev/arda/pull/98"
+          },
+          {
+            "number": 99,
+            "title": "feat(earendil): allowlisted commands, no shell",
+            "url": "https://github.com/SolomonSmith-dev/arda/pull/99"
+          },
+          {
+            "number": 100,
+            "title": "feat(demo): read-only Tom Bombadil persona",
+            "url": "https://github.com/SolomonSmith-dev/arda/pull/100"
+          },
+          {
+            "number": 101,
+            "title": "docs: live eval checklist",
+            "url": "https://github.com/SolomonSmith-dev/arda/pull/101"
+          },
+          {
+            "number": 102,
+            "title": "feat(factory): v1 agent development pipeline",
+            "url": "https://github.com/SolomonSmith-dev/arda/pull/102"
+          },
+          {
+            "number": 103,
+            "title": "factory: F-3 spec and acceptance tests",
+            "url": "https://github.com/SolomonSmith-dev/arda/pull/103"
+          },
+          {
+            "number": 105,
+            "title": "task/backlog crew port",
+            "url": "https://github.com/SolomonSmith-dev/arda/pull/105"
+          },
+          {
+            "number": 106,
+            "title": "docs(factory): backlog rows for open R\u00famil gaps (#68, #70)",
+            "url": "https://github.com/SolomonSmith-dev/arda/pull/106"
+          },
+          {
+            "number": 107,
+            "title": "feat(judge): judge layer, lessons capture, eval cases (F-10)",
+            "url": "https://github.com/SolomonSmith-dev/arda/pull/107"
+          },
+          {
+            "number": 108,
+            "title": "ci: add Open Code Review action (Haiku, Anthropic direct)",
+            "url": "https://github.com/SolomonSmith-dev/arda/pull/108"
+          },
+          {
+            "number": 109,
+            "title": "ci: pin open-code-review to SHA, add timeout and concurrency",
+            "url": "https://github.com/SolomonSmith-dev/arda/pull/109"
+          }
+        ],
+        "releases": []
+      },
+      {
+        "name": "soc-triage-ai",
+        "url": "https://github.com/SolomonSmith-dev/soc-triage-ai",
+        "new": false,
+        "commits": 8,
+        "commit_messages": [
+          "wip: evaluation additions and client injection test"
+        ],
+        "prs": [
+          {
+            "number": 1,
+            "title": "v2 Platform Migration: SOC Triage Copilot",
+            "url": "https://github.com/SolomonSmith-dev/soc-triage-ai/pull/1"
+          },
+          {
+            "number": 3,
+            "title": "chore: scope v2 (ship core, defer the rest)",
+            "url": "https://github.com/SolomonSmith-dev/soc-triage-ai/pull/3"
+          },
+          {
+            "number": 4,
+            "title": "feat: 100-case harness with record/replay and measured retrieval",
+            "url": "https://github.com/SolomonSmith-dev/soc-triage-ai/pull/4"
+          },
+          {
+            "number": 5,
+            "title": "feat: public demo mode and Hugging Face Space deploy kit",
+            "url": "https://github.com/SolomonSmith-dev/soc-triage-ai/pull/5"
+          },
+          {
+            "number": 6,
+            "title": "docs: portfolio README with generated results",
+            "url": "https://github.com/SolomonSmith-dev/soc-triage-ai/pull/6"
+          },
+          {
+            "number": 7,
+            "title": "fix(harness): preflight the API key, never write results from a partial run",
+            "url": "https://github.com/SolomonSmith-dev/soc-triage-ai/pull/7"
+          },
+          {
+            "number": 8,
+            "title": "Record live 100-case run, baseline, and model card results",
+            "url": "https://github.com/SolomonSmith-dev/soc-triage-ai/pull/8"
+          },
+          {
+            "number": 9,
+            "title": "Stage 5: fail toward review on model failure, ground technique IDs (safety change)",
+            "url": "https://github.com/SolomonSmith-dev/soc-triage-ai/pull/9"
+          },
+          {
+            "number": 10,
+            "title": "Stage 5: fail toward review on model failure, ground technique IDs (to main)",
+            "url": "https://github.com/SolomonSmith-dev/soc-triage-ai/pull/10"
+          }
+        ],
+        "releases": []
+      },
+      {
+        "name": "chef-rag",
+        "url": "https://github.com/SolomonSmith-dev/chef-rag",
+        "new": false,
+        "commits": 5,
+        "commit_messages": [],
+        "prs": [
+          {
+            "number": 3,
+            "title": "feat: corpus fetch + ingest pipeline (phase 1)",
+            "url": "https://github.com/SolomonSmith-dev/chef-rag/pull/3"
+          },
+          {
+            "number": 4,
+            "title": "feat: hybrid retrieval, rerank, CLI (phase 2)",
+            "url": "https://github.com/SolomonSmith-dev/chef-rag/pull/4"
+          },
+          {
+            "number": 5,
+            "title": "feat: generation, tracing, eval harness (phase 3)",
+            "url": "https://github.com/SolomonSmith-dev/chef-rag/pull/5"
+          },
+          {
+            "number": 6,
+            "title": "feat: demo service, HF Space kit, README (phase 4)",
+            "url": "https://github.com/SolomonSmith-dev/chef-rag/pull/6"
+          },
+          {
+            "number": 7,
+            "title": "feat: eval --limit, test trace isolation, Mac checklist",
+            "url": "https://github.com/SolomonSmith-dev/chef-rag/pull/7"
+          }
+        ],
+        "releases": []
+      },
+      {
+        "name": "SolomonSmith-dev",
+        "url": "https://github.com/SolomonSmith-dev/SolomonSmith-dev",
+        "new": false,
+        "commits": 2,
+        "commit_messages": [
+          "Profile README: add merged clerk-fetchers PR",
+          "Profile README: current role and verified project claims"
+        ],
+        "prs": [],
+        "releases": []
+      },
+      {
+        "name": "SolomonSmith-dev.github.io",
+        "url": "https://github.com/SolomonSmith-dev/SolomonSmith-dev.github.io",
+        "new": false,
+        "commits": 2,
+        "commit_messages": [
+          "Resume PDF: Oct 6 AI/Backend version"
+        ],
+        "prs": [
+          {
+            "number": 5,
+            "title": "Redesign portfolio: editorial system with light and dark themes",
+            "url": "https://github.com/SolomonSmith-dev/SolomonSmith-dev.github.io/pull/5"
+          }
+        ],
+        "releases": []
+      },
+      {
+        "name": "neetcode-submissions",
+        "url": "https://github.com/SolomonSmith-dev/neetcode-submissions",
+        "new": false,
+        "commits": 1,
+        "commit_messages": [
+          "Add: duplicate-integer - submission-1"
+        ],
+        "prs": [],
+        "releases": []
+      }
+    ],
+    "private": {
+      "repos": 12,
+      "commits": 224,
+      "prs": 34,
+      "releases": 0,
+      "new_repos": 8
+    },
+    "totals": {
+      "repos": 18,
+      "commits": 257,
+      "prs": 65,
+      "releases": 0,
+      "new_repos": 8
+    }
+  },
+  {
+    "week_start": "2026-09-28",
+    "week_end": "2026-10-04",
+    "repos": [
+      {
+        "name": "SolomonSmith-dev.github.io",
+        "url": "https://github.com/SolomonSmith-dev/SolomonSmith-dev.github.io",
+        "new": false,
+        "commits": 3,
+        "commit_messages": [
+          "Remove claude-agents and adversarial-search-csp from projects",
+          "Correct portfolio content against the master resume",
+          "Redesign portfolio: editorial system with light and dark themes"
+        ],
+        "prs": [],
+        "releases": []
+      },
+      {
+        "name": "adversarial-search-csp",
+        "url": "https://github.com/SolomonSmith-dev/adversarial-search-csp",
+        "new": false,
+        "commits": 1,
+        "commit_messages": [],
+        "prs": [
+          {
+            "number": 4,
+            "title": "Add headless CLI for Tic-Tac-Toe and refactor game drivers",
+            "url": "https://github.com/SolomonSmith-dev/adversarial-search-csp/pull/4"
+          }
+        ],
+        "releases": []
+      }
+    ],
+    "private": {
+      "repos": 5,
+      "commits": 48,
+      "prs": 11,
+      "releases": 0,
+      "new_repos": 2
+    },
+    "totals": {
+      "repos": 7,
+      "commits": 52,
+      "prs": 12,
+      "releases": 0,
+      "new_repos": 2
+    }
+  },
+  {
+    "week_start": "2026-09-21",
+    "week_end": "2026-09-27",
+    "repos": [
+      {
+        "name": "neetcode-submissions",
+        "url": "https://github.com/SolomonSmith-dev/neetcode-submissions",
+        "new": false,
+        "commits": 8,
+        "commit_messages": [
+          "Add: python-variable-declaration - submission-0",
+          "Add: python-comments - submission-0",
+          "Add: python-code-errors - submission-1",
+          "Add: python-code-errors - submission-0",
+          "Add: python-printing-text - submission-0"
+        ],
+        "prs": [],
+        "releases": []
+      },
+      {
+        "name": "arda",
+        "url": "https://github.com/SolomonSmith-dev/arda",
+        "new": false,
+        "commits": 6,
+        "commit_messages": [
+          "docs: gotchas line",
+          "chore: remove ai-memory marker, tool retired 2026-09-27",
+          "feat(rumil): daily GitHub activity audit, delivered to Telegram (closes #66, #67, #68, #69, #70)",
+          "feat(finrod): persist the index to disk so a restart no longer wipes it"
+        ],
+        "prs": [
+          {
+            "number": 91,
+            "title": "fix: five open bugs (#77 #78 #79 #80 #90)",
+            "url": "https://github.com/SolomonSmith-dev/arda/pull/91"
+          },
+          {
+            "number": 92,
+            "title": "fix(demo): make the demo script survive a fresh clone on a Mac",
+            "url": "https://github.com/SolomonSmith-dev/arda/pull/92"
+          }
+        ],
+        "releases": []
+      }
+    ],
+    "private": {
+      "repos": 5,
+      "commits": 50,
+      "prs": 1,
+      "releases": 0,
+      "new_repos": 1
+    },
+    "totals": {
+      "repos": 7,
+      "commits": 64,
+      "prs": 3,
+      "releases": 0,
+      "new_repos": 1
+    }
+  }
+]

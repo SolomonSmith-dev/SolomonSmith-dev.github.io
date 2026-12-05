@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
-"""Convert the canonical plain-text resume into the site's resume.md body.
+"""Convert the canonical plain-text resume into the site's resume content.
 
 Reads the resume at --source (the .md in swe-job-hunt/MATERIALS, which is a
-plain-text layout, not Markdown), keeps the YAML front matter already in
---page, and rewrites everything below it. Also rewrites --skills (the shared
-_includes/skills.html) from the SKILLS block so index.md and resume.md show
-the same skills as the resume.
+plain-text layout, not Markdown) and writes --out, the JSON that the /resume/
+page renders (schema: src/content/resumeSchema.ts). The page text (heading,
+lede, buttons) lives in the page; everything from the resume lives in the JSON.
 
 Stdlib only. Deterministic: the same input always produces the same output.
 
@@ -30,19 +29,15 @@ Run through scripts/sync-resume.sh rather than by hand.
 from __future__ import annotations
 
 import argparse
-import html
+import json
 import re
 import sys
 from pathlib import Path
 
 URL_RE = re.compile(r"^(?:https?://)?((?:github\.com|linkedin\.com|[\w.-]+\.(?:app|dev|com|io|org))(?:/\S*)?)$")
-PHONE_RE = re.compile(r"^\(?\d{3}\)?[ .-]?\d{3}[ .-]?\d{4}$")
 EMAIL_RE = re.compile(r"^[\w.+-]+@[\w-]+\.[\w.]+$")
-EM_DASH = "\u2014"  # written as an escape so this file passes the no-em-dash rule
-
-
-def esc(text: str) -> str:
-    return html.escape(text, quote=False)
+EM_DASH = chr(0x2014)  # by number, so this file passes the no-em-dash rule
+DOT = " · "  # the middle dot between meta fields
 
 
 def is_heading(line: str) -> bool:
@@ -53,14 +48,6 @@ def title_case_heading(h: str) -> str:
     """EDUCATION -> Education, OPEN SOURCE -> Open source."""
     words = h.lower().split()
     return " ".join([words[0].capitalize()] + words[1:])
-
-
-def link_or_text(field: str) -> str:
-    """Bare domain paths become links; everything else is escaped text."""
-    m = URL_RE.match(field.strip())
-    if m:
-        return f'<a href="https://{esc(m.group(1))}">{esc(field.strip())}</a>'
-    return esc(field.strip())
 
 
 def parse(text: str) -> dict:
@@ -106,111 +93,79 @@ def parse(text: str) -> dict:
     return {"name": name, "contact": contact, "tagline": tagline, "sections": sections}
 
 
-def render_contact(contact: str) -> str:
-    """Location, email and profile links. The phone number stays off the public page."""
-    parts = []
+def contact_items(contact: str) -> list:
+    """Location, email and profile links. The phone number stays off the public page.
+
+    No phone pattern to get wrong: a field that is not an email or a link and
+    holds any digit is left out.
+    """
+    items = []
     for field in contact.split(" | "):
         f = field.strip()
-        if PHONE_RE.match(f):
-            continue
+        item = {"text": f}
+        link = URL_RE.match(f)
         if EMAIL_RE.match(f):
-            parts.append(f'<a href="mailto:{esc(f)}">{esc(f)}</a>')
-        else:
-            parts.append(link_or_text(f))
-    return " &middot; ".join(parts)
+            item["url"] = f"mailto:{f}"
+        elif link:
+            item["url"] = f"https://{link.group(1)}"
+        elif any(c.isdigit() for c in f):
+            continue
+        items.append(item)
+    return items
 
 
-def render_entry(e: dict, kind: str) -> str:
+def entry_content(e: dict, kind: str) -> dict:
+    """One entry as title, optional org, meta and url, plus its notes and bullets."""
     head = e["head"]
-    out = ['<div class="entry">', '  <div class="entry__head">']
+    url = None
     if kind == "EXPERIENCE":
-        title = esc(head[0])
-        org = esc(head[1]) if len(head) > 1 else ""
-        meta = " &middot; ".join(esc(h) for h in head[2:])
-        org_span = f' <span class="entry__org">&middot; {org}</span>' if org else ""
-        out.append(f'    <p class="entry__title">{title}{org_span}</p>')
-        if meta:
-            out.append(f'    <p class="entry__meta">{meta}</p>')
+        title = head[0]
+        org = head[1] if len(head) > 1 else ""
+        meta = DOT.join(head[2:])
     elif kind == "EDUCATION":
-        org = esc(head[0])
-        degree = esc(head[1]) if len(head) > 1 else ""
-        meta = " &middot; ".join(esc(h) for h in head[2:])
-        org_span = f' <span class="entry__org">&middot; {org}</span>' if degree else ""
-        out.append(f'    <p class="entry__title">{degree or org}{org_span}</p>')
-        if meta:
-            out.append(f'    <p class="entry__meta">{meta}</p>')
+        degree = head[1] if len(head) > 1 else ""
+        title = degree or head[0]
+        org = head[0] if degree else ""
+        meta = DOT.join(head[2:])
     else:  # PROJECTS, OPEN SOURCE and anything else: title [| detail] [| link]
         link = next((h for h in head[1:] if URL_RE.match(h)), None)
         details = [h for h in head[1:] if h != link]
-        title = esc(head[0])
+        title = head[0]
         if link:
-            title = f'<a href="https://{esc(URL_RE.match(link).group(1))}">{title}</a>'
-        sub = f' <span class="entry__org">&middot; {esc(details[0])}</span>' if details else ""
-        out.append(f'    <p class="entry__title">{title}{sub}</p>')
-        if len(details) > 1:
-            out.append(f'    <p class="entry__meta">{" &middot; ".join(esc(d) for d in details[1:])}</p>')
-    out.append("  </div>")
-    for d in e["desc"]:
-        out.append(f'  <p class="entry__meta">{esc(d)}</p>')
-    if e["bullets"]:
-        out.append("  <ul>")
-        out.extend(f"    <li>{esc(b)}</li>" for b in e["bullets"])
-        out.append("  </ul>")
-    out.append("</div>")
-    return "\n".join(out)
+            url = f"https://{URL_RE.match(link).group(1)}"
+        org = details[0] if details else ""
+        meta = DOT.join(details[1:])
+    out = {"title": title}
+    for key, value in (("url", url), ("org", org), ("meta", meta)):
+        if value:
+            out[key] = value
+    out["notes"] = e["desc"]
+    out["bullets"] = e["bullets"]
+    return out
 
 
-def render_skills(items: list) -> str:
-    out = ['<div class="skills">']
-    for s in items:
-        out.append("  <div>")
-        out.append(f'    <h3 class="skills__title">{esc(s["category"])}</h3>')
-        out.append("    <ul>" + "".join(f"<li>{esc(i)}</li>" for i in s["items"]) + "</ul>")
-        out.append("  </div>")
-    out.append("</div>")
-    return "\n".join(out) + "\n"
-
-
-def render_body(r: dict, pdf: str, email: str) -> str:
-    buttons = (
-        '<div class="btn-row">\n'
-        f"  <a class=\"btn btn--primary\" href=\"{{{{ '{pdf}' | relative_url }}}}\">Download PDF</a>\n"
-        f'  <a class="btn" href="mailto:{{{{ site.email }}}}?subject=Opportunity%20for%20Solomon%20Smith">Email me</a>\n'
-        "</div>"
-    )
-    parts = [
-        buttons,
-        "",
-        f'<p class="resume-tagline">{" &middot; ".join(esc(t.strip()) for t in r["tagline"].split(" | "))}</p>',
-        f'<p class="resume-contact">{render_contact(r["contact"])}</p>',
-    ]
+def content(r: dict) -> dict:
+    sections = []
     for heading, items in r["sections"]:
-        parts.append("")
-        parts.append(f"## {title_case_heading(heading)}")
-        parts.append("")
+        section = {"title": title_case_heading(heading)}
         if heading == "SKILLS":
-            parts.append("{% include skills.html %}")
+            section["kind"] = "skills"
+            section["groups"] = items
         else:
-            parts.append("\n\n".join(render_entry(e, heading) for e in items))
-    parts += ["", buttons.replace('<div class="btn-row">', '<div class="btn-row" style="margin-top: 2rem">'), ""]
-    return "\n".join(parts)
-
-
-def split_front_matter(page: str) -> str:
-    if not page.startswith("---\n"):
-        sys.exit("resume_md: resume.md has no front matter to preserve")
-    end = page.find("\n---\n", 4)
-    if end < 0:
-        sys.exit("resume_md: unterminated front matter in resume.md")
-    return page[: end + 5]
+            section["kind"] = "entries"
+            section["entries"] = [entry_content(e, heading) for e in items]
+        sections.append(section)
+    return {
+        "tagline": [t.strip() for t in r["tagline"].split(" | ")],
+        "contact": contact_items(r["contact"]),
+        "sections": sections,
+    }
 
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--source", required=True, type=Path, help="canonical resume .md (plain-text layout)")
-    ap.add_argument("--page", required=True, type=Path, help="site resume.md; front matter is kept")
-    ap.add_argument("--skills", required=True, type=Path, help="_includes/skills.html to regenerate")
-    ap.add_argument("--pdf", required=True, help="site path of the synced PDF, e.g. /assets/resume/SolomonSmithResume.pdf")
+    ap.add_argument("--out", required=True, type=Path, help="resume content JSON to write")
     args = ap.parse_args()
 
     text = args.source.read_text(encoding="utf-8")
@@ -224,11 +179,9 @@ def main() -> int:
         if required not in {h for h, _ in resume["sections"]}:
             sys.exit(f"resume_md: no {required} section in source")
 
-    front = split_front_matter(args.page.read_text(encoding="utf-8"))
-    body = render_body(resume, args.pdf, "")
-    args.page.write_text(front + "\n" + body, encoding="utf-8")
-    args.skills.write_text(render_skills(skills), encoding="utf-8")
-    print(f"wrote {args.page} ({len(resume['sections'])} sections) and {args.skills} ({len(skills)} skill groups)")
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    args.out.write_text(json.dumps(content(resume), indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(f"wrote {args.out} ({len(resume['sections'])} sections, {len(skills)} skill groups)")
     return 0
 
 
