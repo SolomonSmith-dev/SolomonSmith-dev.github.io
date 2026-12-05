@@ -6,6 +6,7 @@ import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {gzipSync} from 'node:zlib';
 import {beforeAll, describe, expect, it} from 'vitest';
+import {SENTRY_SCRIPT, withoutSentry} from './sentryScript';
 
 const dist = fileURLToPath(new URL('../../dist/', import.meta.url));
 const pagePath = join(dist, 'projects/phishguard/index.html');
@@ -44,6 +45,9 @@ describe('JavaScript per page', () => {
   it('leaves no script in the build that no page can load', () => {
     const pages = readdirSync(dist, {recursive: true, encoding: 'utf8'}).filter((f) => f.endsWith('.html'));
     const loaded = new Set(pages.flatMap((f) => [...scriptsOf(readFileSync(join(dist, f), 'utf8'))]));
+    const sentry = SENTRY_SCRIPT.exec(html)?.[1];
+    expect(sentry).toBeDefined();
+    loaded.add(sentry as string);
     const built = readdirSync(join(dist, '_astro')).filter((f) => f.endsWith('.js'));
     expect(built.filter((f) => !loaded.has(f))).toEqual([]);
   });
@@ -117,7 +121,7 @@ describe('PhishGuard page', () => {
     expect(islands).toHaveLength(1);
     expect(html).toMatch(/component-url="\/_astro\/ThemeToggle\.[^"]+\.js"/);
     // The analytics script is there once a token is set (analytics.test.ts).
-    const externalScripts = (html.match(/<script[^>]+src=[^>]*>/g) ?? []).filter(
+    const externalScripts = (withoutSentry(html).match(/<script[^>]+src=[^>]*>/g) ?? []).filter(
       (tag) => !tag.includes('static.cloudflareinsights.com'),
     );
     expect(externalScripts).toHaveLength(0);
@@ -125,6 +129,10 @@ describe('PhishGuard page', () => {
 
   it('keeps the shell JavaScript under 110 KB gzip', () => {
     expect(gzipSize(scriptsOf(html))).toBeLessThan(110 * 1024);
+  });
+
+  it('keeps the Sentry script under 60 KB gzip', () => {
+    expect(gzipSize([SENTRY_SCRIPT.exec(html)![1]!])).toBeLessThan(60 * 1024);
   });
 
   it('publishes no repo file as a page', () => {

@@ -7,6 +7,7 @@ import {fileURLToPath} from 'node:url';
 import {runInNewContext} from 'node:vm';
 import {JSDOM} from 'jsdom';
 import {describe, expect, it} from 'vitest';
+import {withoutSentry} from './sentryScript';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const dist = join(root, 'dist');
@@ -75,7 +76,7 @@ describe('every plain page', () => {
       const islands = html.match(/<astro-island\b/g) ?? [];
       expect(islands).toHaveLength(1);
       expect(html).toMatch(/component-url="\/_astro\/ThemeToggle\.[^"]+\.js"/);
-      expect(html.match(/<script[^>]+src=/g) ?? []).toHaveLength(0);
+      expect(withoutSentry(html).match(/<script[^>]+src=/g) ?? []).toHaveLength(0);
       // Inline scripts: only the ones the shell itself carries.
       const scripts = (h: string) =>
         [...new JSDOM(h).window.document.querySelectorAll('script:not([type="application/ld+json"])')]
@@ -245,7 +246,7 @@ describe('card address', () => {
   const html = () => read('card/index.html');
 
   function redirectFor(search: string, hash: string): string {
-    const doc = new JSDOM(html()).window.document;
+    const doc = new JSDOM(withoutSentry(html())).window.document;
     const scripts = [...doc.querySelectorAll('script')];
     expect(scripts).toHaveLength(1);
     let target = '';

@@ -5,6 +5,9 @@ export const site = {
   url: 'https://solomonsmith.dev',
   role: 'Forward Deployed Engineer',
   location: 'Montclair, CA',
+  // Sentry browser DSN. Public: it ships in the bundle. Empty means off, and
+  // PUBLIC_SENTRY_DSN replaces it for one build (src/lib/sentry.ts).
+  sentryDsn: 'https://4ff9e3eca247c5c25bff723013b4cefd@o4511346725355520.ingest.us.sentry.io/4512547394748416' as string, // gitleaks:allow
   email: 'solomonsmithdev@gmail.com',
   github: 'https://github.com/SolomonSmith-dev',
   linkedin: 'https://linkedin.com/in/solomonsmithdev',
