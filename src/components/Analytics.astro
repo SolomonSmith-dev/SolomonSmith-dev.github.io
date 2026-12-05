@@ -1,10 +1,12 @@
 ---
-// The one analytics slot: Cloudflare Web Analytics, which sets no cookie and
-// needs no consent banner. Off until a site token is set in src/site.ts.
+// The one analytics slot, for production builds only; `astro dev` never sends
+// anything. PostHog counts pageviews and pageleaves (src/lib/posthog.ts).
+// Cloudflare Web Analytics is off until a site token is set in src/site.ts.
+import {posthogScript} from '../lib/posthog';
 import {site} from '../site';
 
-// SITE_ANALYTICS_TOKEN replaces the configured token for one build (the tests
-// use it). `astro dev` never sends anything.
+// SITE_ANALYTICS_TOKEN replaces the configured Cloudflare token for one build
+// (the tests use it).
 const token = (process.env.SITE_ANALYTICS_TOKEN ?? site.analyticsToken).trim();
 ---
 
@@ -16,5 +18,11 @@ const token = (process.env.SITE_ANALYTICS_TOKEN ?? site.analyticsToken).trim();
       src="https://static.cloudflareinsights.com/beacon.min.js"
       data-cf-beacon={JSON.stringify({token})}
     />
+  )
+}
+
+{
+  site.posthogKey && import.meta.env.PROD && (
+    <script is:inline set:html={posthogScript(site.posthogKey, site.posthogHost)} />
   )
 }
