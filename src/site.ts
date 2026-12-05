@@ -13,6 +13,11 @@ export const site = {
   // Cloudflare Web Analytics site token. Empty means off: no analytics script
   // is built. It is public (every page shows it), so it belongs here.
   analyticsToken: '' as string,
+  // PostHog web analytics (src/lib/posthog.ts). The key is a public client
+  // key: every page shows it. Empty means off. The secret scan reads it as an
+  // API key, so that one line is allowed.
+  posthogKey: 'phc_o2qqACMjHX3C32GRBo39vcEgPytXtKyER9zPZVfiGWHG' as string, // gitleaks:allow
+  posthogHost: 'https://us.i.posthog.com',
 } as const;
 
 export const nav: ReadonlyArray<{label: string; href: string}> = [
