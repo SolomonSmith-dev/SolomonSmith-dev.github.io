@@ -4,6 +4,7 @@
 import * as stylex from '@stylexjs/stylex';
 import {Button} from '@astryxdesign/core/Button';
 import {Heading} from '@astryxdesign/core/Heading';
+import {Text} from '@astryxdesign/core/Text';
 import {contactHref, site} from '../site';
 import {BogolanRule} from './BogolanRule';
 import {Entry} from './Entry';
@@ -60,6 +61,10 @@ export function AboutPage({body, portrait}: {body: string; portrait: string}) {
         <Button label="Read the resume" href="/resume/" />
         <Button label="LinkedIn" href={site.linkedin} rel="noopener" />
       </Actions>
+      <Text type="supporting" color="secondary" as="p" display="block">
+        Privacy: this site uses PostHog to count page visits, with an ID stored in your browser. It records no
+        sessions or form input, and it respects Do Not Track.
+      </Text>
     </Page>
   );
 }

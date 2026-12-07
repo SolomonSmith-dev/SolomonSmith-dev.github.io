@@ -119,6 +119,7 @@ When `graphify-out/graph.json` exists, answer codebase questions with `graphify 
 
 ## Astro site: analytics (#32)
 
+- PostHog (Solomon, 2026-12-04): pageviews and pageleaves only, production builds only, on every page in the shell. Project "Default project" (id 789703), US cloud. The public key and host are `posthogKey` and `posthogHost` in `src/site.ts` (empty key means off); the options are in `src/lib/posthog.ts`. It stores an ID in a cookie and localStorage and skips Do Not Track browsers. The about page says so. The site sends no Content-Security-Policy; if one is added, allow `us.i.posthog.com` and `us-assets.i.posthog.com`.
 - Provider: Cloudflare Web Analytics (Solomon, 2026-12-04, recorded on issue #32). Free, no cookies, no consent banner.
 - To turn it on: put the site token in `analyticsToken` in `src/site.ts` and build. The token is in the JS snippet under Web Analytics, Manage site, in the Cloudflare dashboard. It is public. While it is empty, no analytics script is built.
 - The slot is `src/components/Analytics.astro`, in the head of `Base.astro`. `astro dev` never loads it. `SITE_ANALYTICS_TOKEN=... npm run build` replaces the token for one build.
