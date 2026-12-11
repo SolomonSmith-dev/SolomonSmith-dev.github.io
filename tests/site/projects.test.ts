@@ -8,6 +8,7 @@ import {JSDOM} from 'jsdom';
 import {parse} from 'yaml';
 import {describe, expect, it} from 'vitest';
 import {projectSchema, type Project} from '../../src/content/schema';
+import {withoutSentry} from './sentryScript';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const dist = join(root, 'dist');
@@ -26,7 +27,7 @@ function page(path: string): Document {
   if (!existsSync(file)) {
     throw new Error(`${file} is missing. Run \`npm run build\` first.`);
   }
-  return new JSDOM(readFileSync(file, 'utf8')).window.document;
+  return new JSDOM(withoutSentry(readFileSync(file, 'utf8'))).window.document;
 }
 
 /** Inline Markdown as the visitor reads it: no code ticks, single spaces. */
