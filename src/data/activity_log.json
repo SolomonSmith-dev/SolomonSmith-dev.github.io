@@ -1,5 +1,49 @@
 [
   {
+    "week_start": "2026-12-14",
+    "week_end": "2026-12-20",
+    "repos": [
+      {
+        "name": "DocMind",
+        "url": "https://github.com/SolomonSmith-dev/DocMind",
+        "new": false,
+        "commits": 1,
+        "commit_messages": [],
+        "prs": [
+          {
+            "number": 58,
+            "title": "ci: ignore 4 unfixable orjson advisories in pip-audit",
+            "url": "https://github.com/SolomonSmith-dev/DocMind/pull/58"
+          }
+        ],
+        "releases": []
+      },
+      {
+        "name": "soc-triage-ai",
+        "url": "https://github.com/SolomonSmith-dev/soc-triage-ai",
+        "new": false,
+        "commits": 1,
+        "commit_messages": [],
+        "prs": [
+          {
+            "number": 35,
+            "title": "feat(harness): move triage to claude-opus-5-5, 85 of 100 on the harness",
+            "url": "https://github.com/SolomonSmith-dev/soc-triage-ai/pull/35"
+          }
+        ],
+        "releases": []
+      }
+    ],
+    "private": null,
+    "totals": {
+      "repos": 2,
+      "commits": 2,
+      "prs": 2,
+      "releases": 0,
+      "new_repos": 0
+    }
+  },
+  {
     "week_start": "2026-11-30",
     "week_end": "2026-12-06",
     "repos": [
