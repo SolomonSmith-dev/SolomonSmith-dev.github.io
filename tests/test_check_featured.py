@@ -265,9 +265,9 @@ class RealDataSchemaTests(unittest.TestCase):
         data = json.loads((ROOT / "src" / "data" / "featured.json").read_text())
         rows = check_featured.validate(data)
         self.assertEqual([r["name"] for r in rows],
-                         ["CourtRules", "ARDA", "ARDA", "PhishGuard", "PhishGuard",
-                          "SOC Triage AI", "SOC Triage AI", "SOC Triage AI",
-                          "Recursive harness"])
+                         ["CourtRules", "ARDA", "ARDA", "ARDA", "PhishGuard",
+                          "PhishGuard", "SOC Triage AI", "SOC Triage AI",
+                          "SOC Triage AI", "SOC Triage AI", "Recursive harness"])
         for r in rows:
             if r["kind"] == "manual":
                 self.assertEqual(r["rederive"], "")
@@ -275,14 +275,101 @@ class RealDataSchemaTests(unittest.TestCase):
             else:
                 self.assertTrue(r["rederive"])
 
-    def test_real_regexes_do_not_read_a_decimal_as_a_test_count(self):
+
+ARDA, SOC, PG = (
+    "src/content/projects/arda.md", "src/content/projects/soc-triage-ai.md",
+    "src/content/projects/phishguard.md")
+ABOUT, RESUME, LLMS = ("src/content/about.md",
+                       "src/content/resume/resume.json", "llms.txt")
+TEST_WORDINGS = ("577 automated tests", "577 Python tests", "577 of 582 tests",
+                 "577 of 582 pass offline", "577+ tests", "**577** tests",
+                 "577-test suite", "577 passed")
+
+
+def in_context(row_id, path, sentence):
+    """Put a sentence where the pattern for this file expects to find it."""
+    if path == LLMS:
+        repo = "phishguard" if row_id.startswith("phishguard.") else "arda"
+        return "- %s Source: https://github.com/SolomonSmith-dev/%s" % (sentence, repo)
+    if path == RESUME and row_id == "arda.tests_passed":
+        return ('"title": "ARDA, multi-agent service",\n"%s"\n'
+                '"title": "SOC Triage AI, RAG alert triage",' % sentence)
+    return sentence
+
+
+# (row id, file, sentence, the number the pattern must read)
+STALE = [("arda.tests_passed", f, text, "577")
+         for f in (ARDA, ABOUT, RESUME, LLMS) for text in TEST_WORDINGS]
+STALE += [("soc.tests", SOC, text.replace("577", "109"), "109")
+          for text in TEST_WORDINGS]
+STALE += [
+    ("arda.tests_collected", ARDA, "608 passed, 13 skipped, 621 collected", "621"),
+    ("soc.tests_offline", SOC, "109 pytest tests, 94 offline", "94"),
+    ("soc.tests_offline", SOC, "109 offline tests", "109"),
+    ("soc.tests_offline", SOC, "**94** offline", "94"),
+]
+STALE += [("phishguard.test_auc", f, text, "0.9940")
+          for f in (PG, RESUME, LLMS)
+          for text in ("test AUC 0.9940", "0.9940 test AUC", "AUC of 0.9940",
+                       "0.9940 ROC AUC", "AUC: 0.9940")]
+STALE += [("phishguard.tranco_fpr", f, text, "1.6%")
+          for f in (PG, RESUME, LLMS)
+          for text in ("1.6% FPR", "1.6% false positives", "FPR of 1.6%",
+                       "false-positive rate of 1.6%", "false positive rate: 1.6%")]
+
+# (row id, file, sentence about something else)
+UNRELATED = [("arda.tests_passed", f, text)
+             for f in (ARDA, ABOUT, RESUME, LLMS)
+             for text in ("0.9943 test AUC", "17 demo-mode safety tests",
+                          "12 of 16 injections leak (mock)")]
+UNRELATED += [
+    ("arda.tests_passed", RESUME, '"title": "DocMind",\n"113 tests."'),
+    ("arda.tests_passed", RESUME,
+     '"title": "SOC Triage AI, RAG alert triage",\n"181 pytest tests"'),
+    ("soc.tests", SOC, "0.9943 test AUC"),
+    ("soc.tests", SOC, "an 11-document corpus (109 chunks)"),
+    ("soc.tests", SOC, "163 offline tests"),
+    ("soc.tests_offline", SOC, "6 in `tests/harness`, run offline"),
+    ("arda.tests_collected", ARDA, "17 routes, 4 MCP tools"),
+    ("phishguard.test_auc", PG, "an AUC above 0.99 on its own holdout"),
+    ("phishguard.test_auc", PG, "the rerun rounds to 0.9942"),
+    ("phishguard.test_auc", PG, "AP 0.9948, F1 0.9782"),
+    ("phishguard.tranco_fpr", PG, "2.52% at 0.5, 0.90% at 0.9"),
+    ("phishguard.tranco_fpr", PG, "`has_https` carried 47.6% of model gain"),
+]
+# Other projects' llms.txt lines end with their own source link.
+UNRELATED += [
+    (row_id, LLMS, "- x; 524 tests, AUC 0.5, 2% FPR. Source: "
+                   "https://github.com/SolomonSmith-dev/agentic-engineering-os")
+    for row_id in ("arda.tests_passed", "phishguard.test_auc",
+                   "phishguard.tranco_fpr")]
+
+
+class RealPatternTests(unittest.TestCase):
+    """The patterns in featured.json, run against sentences."""
+
+    def found(self, row_id, path, text):
         data = json.loads((ROOT / "src" / "data" / "featured.json").read_text())
         rows = {r["id"]: r for r in data["projects"]}
-        for row_id in ("arda.tests_passed", "soc.tests"):
-            for entry in rows[row_id]["on_site"]:
-                with self.subTest(row=row_id, file=entry["file"]):
-                    text = "0.9943 test AUC, see github.com/SolomonSmith-dev/arda"
-                    self.assertIsNone(re.search(entry["regex"], text))
+        self.assertIn(row_id, rows)
+        entries = [e for e in rows[row_id]["on_site"] if e["file"] == path]
+        self.assertTrue(entries, "%s has no pattern for %s" % (row_id, path))
+        return [n for e in entries for n in re.findall(e["regex"], text)]
+
+    def test_stale_wordings_are_caught(self):
+        for row_id, path, sentence, number in STALE:
+            with self.subTest(row=row_id, file=path, text=sentence):
+                text = in_context(row_id, path, sentence)
+                self.assertIn(number, self.found(row_id, path, text))
+
+    def test_unrelated_sentences_are_not_matched(self):
+        for row_id, path, sentence in UNRELATED:
+            with self.subTest(row=row_id, file=path, text=sentence):
+                self.assertEqual(self.found(row_id, path, sentence), [])
+
+    def test_the_total_in_n_of_m_is_not_read_as_the_count(self):
+        self.assertEqual(
+            self.found("arda.tests_passed", ARDA, "618 of 631 tests pass"), ["618"])
 
 
 if __name__ == "__main__":

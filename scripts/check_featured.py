@@ -14,7 +14,9 @@ must equal `value`, with at least one match.
 only the public repos.
 
 SECURITY: the data file is trusted input. Every `rederive` string runs in a
-shell, so only point --data at a file you wrote or reviewed.
+shell, so only point --data at a file you wrote or reviewed. The one
+exception is number-check.yml, which runs a pull request's data unreviewed:
+acceptable there only because the job has a read-only token and no secrets.
 
 Exit codes: 0 all verified, manual or skipped, 1 any drift or error, 2 malformed file.
 Standard library only; Python 3.9 compatible.
