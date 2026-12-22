@@ -99,7 +99,7 @@
           "notes": [],
           "bullets": [
             "Built a LangGraph orchestrator on native Anthropic tool_use with a Redis-backed executor, LlamaIndex RAG, and an MCP server behind 17 documented FastAPI routes.",
-            "Designed a mock LLM and embedder layer so the 577-test suite runs offline in about 30 seconds; runs 24/7 on a self-hosted Debian server."
+            "Designed a mock LLM and embedder layer so 618 tests pass with no API keys or network; self-hosted on a Debian server."
           ]
         },
         {
@@ -109,7 +109,7 @@
           "notes": [],
           "bullets": [
             "Built a six-stage pipeline: regex observable extraction, retrieval over MITRE ATT&CK, a guardrail that refuses out-of-scope alerts, context-constrained generation, and JSON schema validation.",
-            "Raised reliability-harness pass rate from 3 of 7 to 7 of 7 cases by reworking corpus chunking; shipped a Streamlit analyst UI."
+            "Built a 100-case reliability harness (7 cases hand-reviewed so far) and raised its live pass rate from 60 to 85 with a measured prompt change; shipped a Streamlit analyst UI."
           ]
         },
         {

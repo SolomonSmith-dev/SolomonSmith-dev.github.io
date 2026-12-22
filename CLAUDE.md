@@ -46,7 +46,7 @@ scripts/sync-resume.sh         # copy the canonical resume .md and .pdf from ~/P
 ## Active Projects (for portfolio accuracy, aligned to GitHub pin slate)
 
 1. **soc-triage-ai**: RAG-grounded SOC alert triage. Tagged `v1.0-codepath-final`. Streamlit UI, Loom walkthrough.
-2. **arda**: LangGraph orchestrator on native Anthropic tool_use, Redis executor, LlamaIndex RAG, MCP server. 577 of 582 tests pass offline. Deployed 24/7.
+2. **arda**: LangGraph orchestrator on native Anthropic tool_use, Redis executor, LlamaIndex RAG, MCP server. 618 of 631 tests pass offline, 13 skipped. Self-hosted on a Debian server.
 3. **phishguard**: LightGBM URL classifier, test AUC 0.9943, 1.54% FPR on Tranco top-5000. PhiUSIIL leakage found and fixed; 35 test functions, 1 xfail. ONNX Runtime is the production serving path behind FastAPI (README: `POST /predict` runs `onnxruntime.InferenceSession`, max abs diff 8.9e-8 vs the native booster). The HTML and screenshot models are the scaffolded parts.
 4. **DocMind**: RAG document Q&A with prompt injection defense. 113 tests. Active.
 
