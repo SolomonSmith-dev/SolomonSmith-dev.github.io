@@ -77,7 +77,11 @@ Sauron Stack no longer has its own card; it is ARDA's deployment.
 - `/log/` shows the weeks with Solomon's notes from `src/data/log_notes.yml` (keyed by the week's Monday). `/activity.json` is the latest week, for the profile README workflow.
 
 ## Featured numbers
-`src/data/featured.json` holds re-runnable numbers; `python3 scripts/check_featured.py` re-derives each one (exit 0 verified/manual, 1 drift/error, 2 bad data file). The Astro home page does not render this file.
+`src/data/featured.json` holds re-runnable numbers; `python3 scripts/check_featured.py` re-derives each one (exit 0 verified/manual/skipped, 1 drift/error, 2 bad data file). The Astro home page does not render this file.
+
+- A row's `on_site` lists `{"file", "regex"}` pairs: every page that states the number. Each regex has one capture group; every match must equal the row's `value`, and there must be at least one. `--site-root` sets the folder the files are read from (default: this repo).
+- When you add a mention of a listed number to a page, check that a regex covers its wording. When you remove the last mention from a file, remove that file's entry.
+- `.github/workflows/number-check.yml` runs on each pull request, Mondays 16:20 UTC and by hand. It shallow-clones arda, phishguard and soc-triage-ai and runs `python3 scripts/check_featured.py --repo-root <folder> --public-only`, which skips rows with no `public_source`. A red run means a page or a source repo moved: change the `value` and the pages together.
 
 ## Build Notes
 - HTTPS enforced. HSTS set by GitHub Pages once HTTPS enforcement is on.

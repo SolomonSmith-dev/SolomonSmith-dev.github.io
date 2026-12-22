@@ -1,0 +1,34 @@
+name: Number check
+
+# Fails when a number on the site disagrees with src/data/featured.json, or the
+# public source repo no longer gives that number (scripts/check_featured.py).
+# Rows with no public source are skipped here.
+
+on:
+  pull_request:
+  schedule:
+    - cron: "20 16 * * 1" # Monday 16:20 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  numbers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Clone the source repos
+        run: |
+          for repo in arda phishguard soc-triage-ai; do
+            git clone --quiet --depth 1 "https://github.com/SolomonSmith-dev/$repo" "$RUNNER_TEMP/repos/$repo"
+          done
+
+      - name: Check the numbers
+        run: python3 scripts/check_featured.py --repo-root "$RUNNER_TEMP/repos" --public-only

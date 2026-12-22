@@ -6,16 +6,24 @@ command with cwd set to the source repo and CLAIM_REF set to the row's `ref`,
 then compares the last non-empty stdout line to `value`. `manual` rows are
 listed and never fail.
 
+A row of either kind may also have `on_site`, a list of {"file", "regex"}. Each
+file is read under --site-root, and every match of the regex (one capture group)
+must equal `value`, with at least one match.
+
+--public-only skips rows with no `public_source`, for a machine that can clone
+only the public repos.
+
 SECURITY: the data file is trusted input. Every `rederive` string runs in a
 shell, so only point --data at a file you wrote or reviewed.
 
-Exit codes: 0 all verified or manual, 1 any drift or error, 2 malformed file.
+Exit codes: 0 all verified, manual or skipped, 1 any drift or error, 2 malformed file.
 Standard library only; Python 3.9 compatible.
 """
 
 import argparse
 import json
 import os
+import re
 import signal
 import subprocess
 import sys
@@ -29,6 +37,24 @@ KINDS = ("derived", "manual")
 
 class DataError(Exception):
     pass
+
+
+def _validate_on_site(r):
+    entries = r.get("on_site", [])
+    if not isinstance(entries, list):
+        raise DataError("%s on_site must be a list" % r["id"])
+    for e in entries:
+        if not (isinstance(e, dict) and isinstance(e.get("file"), str)
+                and isinstance(e.get("regex"), str)):
+            raise DataError("%s on_site entries need string 'file' and 'regex'"
+                            % r["id"])
+        try:
+            groups = re.compile(e["regex"]).groups
+        except re.error as exc:
+            raise DataError("%s bad on_site regex: %s" % (r["id"], exc))
+        if groups != 1:
+            raise DataError("%s on_site regex needs exactly one capture group: %s"
+                            % (r["id"], e["regex"]))
 
 
 def validate(data):
@@ -50,6 +76,7 @@ def validate(data):
         if r["id"] in seen:
             raise DataError("duplicate id '%s'" % r["id"])
         seen.add(r["id"])
+        _validate_on_site(r)
         if r["kind"] not in KINDS:
             raise DataError("%s unknown kind '%s'" % (r["id"], r["kind"]))
         if r["kind"] == "manual":
@@ -80,6 +107,24 @@ def same(expected, actual):
         return a == b
 
 
+def check_on_site(row, site_root):
+    """Return one problem string per page that disagrees with row['value']."""
+    problems = []
+    for entry in row.get("on_site", []):
+        name = entry["file"]
+        try:
+            text = (Path(site_root) / name).read_text(encoding="utf-8")
+        except (OSError, UnicodeError) as exc:
+            problems.append("cannot read %s: %s" % (name, exc))
+            continue
+        found = [m.group(1) or "" for m in re.finditer(entry["regex"], text)]
+        if not found:
+            problems.append("%s has no match for %s" % (name, entry["regex"]))
+        problems += ["%s says %s, row value is %s" % (name, n, row["value"])
+                     for n in found if not same(row["value"], n)]
+    return problems
+
+
 def _run(command, cwd, ref, timeout):
     env = dict(os.environ, CLAIM_REF=ref)
     proc = subprocess.Popen(command, shell=True, cwd=str(cwd), env=env,
@@ -94,7 +139,26 @@ def _run(command, cwd, ref, timeout):
     return proc.returncode, out, err
 
 
-def check_row(r, repo_root, timeout):
+def check_row(r, repo_root, site_root, timeout):
+    """Check one row against its source repo, then against the pages."""
+    res = check_source(r, repo_root, timeout)
+    problems = check_on_site(r, site_root)
+    if problems:
+        if res["status"] != "error":
+            res["status"] = "drift"
+        # A manual row's detail is its evidence sentence: the problems replace it.
+        kept = [] if res["kind"] == "manual" or not res["detail"] else [res["detail"]]
+        res["detail"] = "; ".join(kept + problems)
+    return res
+
+
+def skipped_row(r):
+    return {"id": r["id"], "name": r["name"], "kind": r["kind"],
+            "expected": r["value"], "actual": "", "sha": "", "status": "skipped",
+            "detail": "no public source"}
+
+
+def check_source(r, repo_root, timeout):
     res = {"id": r["id"], "name": r["name"], "kind": r["kind"],
            "expected": r["value"], "actual": "", "sha": "", "status": "",
            "detail": ""}
@@ -141,6 +205,10 @@ def main(argv=None):
     ap.add_argument("--data", default=str(ROOT / "src" / "data" / "featured.json"))
     ap.add_argument("--repo-root", default=os.environ.get(
         "CLAIMS_REPO_ROOT", str(Path.home() / "Projects")))
+    ap.add_argument("--site-root", default=str(ROOT),
+                    help="folder the on_site files are read from (default: repo root)")
+    ap.add_argument("--public-only", action="store_true",
+                    help="skip rows with no public_source")
     ap.add_argument("--json", action="store_true", help="print JSON")
     ap.add_argument("--timeout", type=float, default=60,
                     help="seconds per command (default 60)")
@@ -152,9 +220,13 @@ def main(argv=None):
         print("malformed data file: %s" % exc, file=sys.stderr)
         return 2
 
-    results = [check_row(r, args.repo_root, args.timeout) for r in rows]
-    summary = {k: sum(1 for x in results if x["status"] == k)
-               for k in ("verified", "drift", "error", "manual")}
+    results = [skipped_row(r) if args.public_only and not r["public_source"]
+               else check_row(r, args.repo_root, args.site_root, args.timeout)
+               for r in rows]
+    statuses = ["verified", "drift", "error", "manual"]
+    if args.public_only:
+        statuses.append("skipped")
+    summary = {k: sum(1 for x in results if x["status"] == k) for k in statuses}
     ok = summary["drift"] == 0 and summary["error"] == 0
 
     if args.json:
@@ -168,9 +240,7 @@ def main(argv=None):
             line = "%-8s %-*s  %-8s %-9s %s" % (
                 x["status"], width, x["id"], shown, x["sha"] or "-", tail)
             print(line.rstrip())
-        print("%d verified, %d drift, %d error, %d manual" % (
-            summary["verified"], summary["drift"], summary["error"],
-            summary["manual"]))
+        print(", ".join("%d %s" % (summary[k], k) for k in statuses))
     return 0 if ok else 1
 
 

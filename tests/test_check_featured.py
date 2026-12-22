@@ -8,6 +8,7 @@ Every test builds throwaway git repos in a temp dir. None touch the real repos.
 import contextlib
 import io
 import json
+import re
 import subprocess
 import tempfile
 import unittest
@@ -188,6 +189,58 @@ class MalformedTests(CheckFeaturedBase):
         self.assertEqual(self.run_check([], raw=raw)[0], 2)
 
 
+SITE = [{"file": "page.md", "regex": r"(\d+) tests"}]
+
+
+class OnSiteTests(CheckFeaturedBase):
+    def check_page(self, text, **over):
+        site = self.tmp / "site"
+        site.mkdir()
+        if text is not None:
+            (site / "page.md").write_text(text)
+        over.setdefault("on_site", SITE)
+        return self.run_check([row(**over)], "--site-root", str(site))
+
+    def test_on_site_match_is_verified(self):
+        code, out, _ = self.check_page("3 tests")
+        self.assertEqual(code, 0)
+        self.assertIn("verified", out)
+
+    def test_on_site_wrong_number_is_drift(self):
+        code, out, _ = self.check_page("2 tests")
+        self.assertEqual(code, 1)
+        self.assertIn("drift", out)
+        self.assertIn("page.md says 2", out)
+
+    def test_on_site_second_stale_mention_fails(self):
+        code, out, _ = self.check_page("3 tests. Later: 2 tests")
+        self.assertEqual(code, 1)
+        self.assertIn("page.md says 2", out)
+
+    def test_on_site_no_match_fails(self):
+        code, out, _ = self.check_page("no number")
+        self.assertEqual(code, 1)
+        self.assertIn("page.md", out)
+
+    def test_on_site_missing_file_fails(self):
+        code, out, _ = self.check_page(None)
+        self.assertEqual(code, 1)
+        self.assertIn("page.md", out)
+
+    def test_on_site_regex_without_one_group_exit_2(self):
+        for i, regex in enumerate((r"\d+ tests", r"(\d+) (tests)", r"(\d+")):
+            with self.subTest(regex=regex):
+                bad = [{"file": "page.md", "regex": regex}]
+                self.assertEqual(self.run_check([row(on_site=bad)])[0], 2)
+
+    def test_public_only_skips_private_rows(self):
+        private = row(id="demo.private", repo="absent", public_source="",
+                      evidence="Private repo.")
+        code, out, _ = self.run_check([row(), private], "--public-only")
+        self.assertEqual(code, 0)
+        self.assertIn("1 skipped", out)
+
+
 class JsonOutputTests(CheckFeaturedBase):
     def test_json_shape(self):
         manual = row(id="demo.manual", kind="manual", rederive="", repo="",
@@ -212,13 +265,24 @@ class RealDataSchemaTests(unittest.TestCase):
         data = json.loads((ROOT / "src" / "data" / "featured.json").read_text())
         rows = check_featured.validate(data)
         self.assertEqual([r["name"] for r in rows],
-                         ["CourtRules", "ARDA", "PhishGuard", "Recursive harness"])
+                         ["CourtRules", "ARDA", "ARDA", "PhishGuard", "PhishGuard",
+                          "SOC Triage AI", "SOC Triage AI", "SOC Triage AI",
+                          "Recursive harness"])
         for r in rows:
             if r["kind"] == "manual":
                 self.assertEqual(r["rederive"], "")
                 self.assertTrue(r["evidence"])
             else:
                 self.assertTrue(r["rederive"])
+
+    def test_real_regexes_do_not_read_a_decimal_as_a_test_count(self):
+        data = json.loads((ROOT / "src" / "data" / "featured.json").read_text())
+        rows = {r["id"]: r for r in data["projects"]}
+        for row_id in ("arda.tests_passed", "soc.tests"):
+            for entry in rows[row_id]["on_site"]:
+                with self.subTest(row=row_id, file=entry["file"]):
+                    text = "0.9943 test AUC, see github.com/SolomonSmith-dev/arda"
+                    self.assertIsNone(re.search(entry["regex"], text))
 
 
 if __name__ == "__main__":
