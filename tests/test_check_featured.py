@@ -269,6 +269,37 @@ class FloorTests(CheckFeaturedBase):
                 self.assertEqual(code, 1)
                 self.assertIn("page.md says %s" % stated, out)
 
+    def from_source(self, command):
+        """Run a "600+" row whose source command is `command`."""
+        return self.check_page("600+ tests", value="600+", on_site=self.SITE,
+                               rederive=command)
+
+    def test_source_599_fails_and_600_passes(self):
+        for command, expected in (("echo 599", 1), ("echo 600", 0)):
+            with self.subTest(command=command):
+                self.setUp()
+                self.assertEqual(self.from_source(command)[0], expected)
+
+    def test_non_numeric_or_empty_source_fails(self):
+        for command, status in (("echo many", "drift"), ("echo 600+", "drift"),
+                                ("echo", "error"), ("true", "error")):
+            with self.subTest(command=command):
+                self.setUp()
+                code, out, _ = self.from_source(command)
+                self.assertEqual(code, 1)
+                self.assertTrue(out.startswith(status), out)
+
+    def test_exact_count_beside_the_floor_is_flagged(self):
+        data = json.loads((ROOT / "src" / "data" / "featured.json").read_text())
+        floor = next(r for r in data["projects"] if r["id"] == "arda.tests_floor")
+        regex = next(e["regex"] for e in floor["on_site"]
+                     if e["file"] == "src/content/about.md")
+        code, out, _ = self.check_page(
+            "600+ tests pass. Later: 618 tests pass.", value="600+",
+            rederive="echo 631", on_site=[{"file": "page.md", "regex": regex}])
+        self.assertEqual(code, 1)
+        self.assertIn("page.md says 618, row value is 600+", out)
+
 
 class JsonOutputTests(CheckFeaturedBase):
     def test_json_shape(self):
