@@ -24,6 +24,8 @@ export function leadProjects(entries: ReadonlyArray<{id: string; data: Project}>
 export const hero = {
   name: 'Solomon Smith',
   role: 'Forward Deployed Engineer',
+  /** The core line: under the role here, and the heading of the About page. */
+  line: "In a kitchen, nothing leaves the pass until it's right. I build AI the same way: it quotes its source or it refuses.",
   sub: ['ML and AI systems', 'B.S. Computer Science, CSUSB (Dec 2026)', 'Available January 2027'],
   availability: 'Based in Montclair, CA. Open to relocation or remote.',
 } as const;

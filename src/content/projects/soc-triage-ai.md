@@ -21,12 +21,12 @@ result:
   value: "1.0"
   label: "refusal precision: none of 84 labelled real alerts refused wrongly"
 evidence:
-  - result: "109 pytest tests, 94 offline"
-    reproduce: "`pytest tests/unit packages/contracts/tests` needs no key; the rest run in CI against Postgres 16"
+  - result: "257 pytest tests, 234 offline"
+    reproduce: "`pytest tests/unit packages/contracts/tests` needs no key; the rest also run in CI, the API tests against Postgres 16"
   - result: "100 harness cases, 60 standard and 40 adversarial"
     reproduce: "`python -m tests.harness.loader --validate`. 7 reviewed by me, 93 drafted by Claude and pending review"
-  - result: "76 of 100 passing, live, 0.59 USD"
-    reproduce: "`tests/harness/harness_results.json`, run 2026-10-09 on `claude-sonnet-4-5`"
+  - result: "85 of 100 passing, live, 1.51 USD"
+    reproduce: "`tests/harness/harness_results.json`, run 2026-12-05 on `claude-opus-5-5`"
   - result: "Refusal precision 1.0, recall 0.438"
     reproduce: "`retrieval_results.json`; retrieval hit@4 0.893 on 84 labelled queries"
 evidenceNotes: |

@@ -27,6 +27,11 @@ const styles = stylex.create({
     letterSpacing: '0.02em',
     color: 'var(--color-text-secondary)',
   },
+  // A heading that is a whole sentence or two: one step down the type scale.
+  longHeading: {
+    fontSize: 'var(--font-size-2xl)',
+    lineHeight: 'var(--text-heading-2-leading)',
+  },
   measure: {
     maxInlineSize: 'var(--a3-measure)',
   },
@@ -42,16 +47,17 @@ type Props = {
   /** A small mono line above the heading. Only where it adds to the heading. */
   label?: ReactNode;
   heading: string;
+  isLongHeading?: boolean;
   lede?: string;
   children?: ReactNode;
 };
 
-export function Page({label, heading, lede, children}: Props) {
+export function Page({label, heading, isLongHeading, lede, children}: Props) {
   return (
     <article {...stylex.props(styles.article)}>
       <header {...stylex.props(styles.intro)}>
         {label ? <span {...stylex.props(styles.label)}>{label}</span> : null}
-        <Heading level={1} textWrap="balance">
+        <Heading level={1} textWrap="balance" xstyle={isLongHeading && styles.longHeading}>
           {heading}
         </Heading>
         {lede ? (

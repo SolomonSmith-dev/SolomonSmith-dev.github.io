@@ -28,6 +28,73 @@
       "evidence": ""
     },
     {
+      "id": "arda.tests_passed",
+      "name": "ARDA",
+      "url": "/projects/arda/",
+      "value": "631",
+      "label": "tests pass with no API keys or network",
+      "kind": "derived",
+      "repo": "arda",
+      "ref": "origin/main",
+      "rederive": "git show \"$CLAIM_REF\":README.md | sed -nE 's/.*[0-9]+ collected, ([0-9]+) passed, [0-9]+ skipped.*/\\1/p'",
+      "public_source": "https://github.com/SolomonSmith-dev/arda",
+      "evidence": "",
+      "on_site": [
+        {"file": "src/content/projects/arda.md", "regex": "(?i)(?<![\\d.,])(?<!\\d of )(\\d[\\d,]*)(?=(?:\\+|\\*\\*)?(?: of \\d[\\d,]*\\+?)?(?:[ -](?:offline|passing|pytest|unit|automated|python))*[ -](?:tests?|passed|pass)\\b)"},
+        {"file": "src/content/projects/arda.md", "regex": "(?m)^  value: \"([^\"]*)\""}
+      ]
+    },
+    {
+      "id": "arda.tests_floor",
+      "name": "ARDA",
+      "url": "/projects/arda/",
+      "value": "600+",
+      "label": "floor stated away from the project page: at least this many tests pass",
+      "kind": "derived",
+      "repo": "arda",
+      "ref": "origin/main",
+      "rederive": "git show \"$CLAIM_REF\":README.md | sed -nE 's/.*[0-9]+ collected, ([0-9]+) passed, [0-9]+ skipped.*/\\1/p'",
+      "public_source": "https://github.com/SolomonSmith-dev/arda",
+      "evidence": "",
+      "on_site": [
+        {"file": "src/content/about.md", "regex": "(?i)(?<![\\d.,])(?<!\\d of )(\\d[\\d,]*\\+?)(?=(?:\\*\\*)?(?: of \\d[\\d,]*\\+?)?(?:[ -](?:offline|passing|pytest|unit|automated|python))*[ -](?:tests?|passed|pass)\\b)"},
+        {"file": "src/content/resume/resume.json", "regex": "(?i)(?<![\\d.,])(?<!\\d of )(\\d[\\d,]*\\+?)(?=(?:\\*\\*)?(?: of \\d[\\d,]*\\+?)?(?:[ -](?:offline|passing|pytest|unit|automated|python))*[ -](?:tests?|passed|pass)\\b)(?=(?:(?!\"title\":)[\\s\\S])*\"title\": \"SOC Triage AI)"},
+        {"file": "llms.txt", "regex": "(?i)(?<![\\d.,])(?<!\\d of )(\\d[\\d,]*\\+?)(?=(?:\\*\\*)?(?: of \\d[\\d,]*\\+?)?(?:[ -](?:offline|passing|pytest|unit|automated|python))*[ -](?:tests?|passed|pass)\\b)(?=[^\\n]*github\\.com/SolomonSmith-dev/arda(?![\\w-]))"}
+      ]
+    },
+    {
+      "id": "arda.tests_collected",
+      "name": "ARDA",
+      "url": "/projects/arda/",
+      "value": "644",
+      "label": "tests collected, passed and skipped together",
+      "kind": "derived",
+      "repo": "arda",
+      "ref": "origin/main",
+      "rederive": "git show \"$CLAIM_REF\":README.md | sed -nE 's/.*[^0-9]([0-9]+) collected, [0-9]+ passed, [0-9]+ skipped.*/\\1/p'",
+      "public_source": "https://github.com/SolomonSmith-dev/arda",
+      "evidence": "",
+      "on_site": [
+        {"file": "src/content/projects/arda.md", "regex": "(?<![\\d.,])(\\d[\\d,]*)(?:\\+|\\*\\*)?(?=(?: tests?)? collected\\b)"}
+      ]
+    },
+    {
+      "id": "arda.allowlisted_commands",
+      "name": "ARDA",
+      "url": "/projects/arda/",
+      "value": "9",
+      "label": "commands on the executor's default allowlist",
+      "kind": "derived",
+      "repo": "arda",
+      "ref": "origin/main",
+      "rederive": "git show \"$CLAIM_REF\":core/shell_policy.py | sed -n '/^ALLOWED_COMMANDS/,/^)/p' | grep -cE '^ +\"'",
+      "public_source": "https://github.com/SolomonSmith-dev/arda",
+      "evidence": "",
+      "on_site": [
+        {"file": "src/content/projects/arda.md", "regex": "(?<![\\d.,])(\\d+) read-only commands\\b"}
+      ]
+    },
+    {
       "id": "phishguard.test_auc",
       "name": "PhishGuard",
       "url": "/projects/phishguard/",
@@ -38,7 +105,127 @@
       "ref": "origin/main",
       "rederive": "git show \"$CLAIM_REF\":reports/url_baseline_v0_2.txt | grep -E '^test +AUC=' | sed -E 's/^test +AUC=([0-9.]+).*/\\1/'",
       "public_source": "https://github.com/SolomonSmith-dev/phishguard",
-      "evidence": ""
+      "evidence": "",
+      "on_site": [
+        {"file": "src/content/projects/phishguard.md", "regex": "(?i)(?:\\bAUC(?:\\s+(?:of|is)|:|=)?\\s*|(?<![\\d.,])(?=0\\.\\d+(?:\\s+(?:test|ROC))*\\s+AUC\\b))(0\\.\\d+)"},
+        {"file": "src/content/projects/phishguard.md", "regex": "(?m)^  value: \"([^\"]*)\""},
+        {"file": "src/content/resume/resume.json", "regex": "(?i)(?:\\bAUC(?:\\s+(?:of|is)|:|=)?\\s*|(?<![\\d.,])(?=0\\.\\d+(?:\\s+(?:test|ROC))*\\s+AUC\\b))(0\\.\\d+)"},
+        {"file": "llms.txt", "regex": "(?i)(?:\\bAUC(?:\\s+(?:of|is)|:|=)?\\s*|(?<![\\d.,])(?=0\\.\\d+(?:\\s+(?:test|ROC))*\\s+AUC\\b))(0\\.\\d+)(?=[^\\n]*github\\.com/SolomonSmith-dev/phishguard(?![\\w-]))"}
+      ]
+    },
+    {
+      "id": "phishguard.tranco_fpr",
+      "name": "PhishGuard",
+      "url": "/projects/phishguard/",
+      "value": "1.54%",
+      "label": "false positives on Tranco top-5,000 at threshold 0.7",
+      "kind": "derived",
+      "repo": "phishguard",
+      "ref": "origin/main",
+      "rederive": "git show \"$CLAIM_REF\":reports/evaluation_v0_2.md | awk -F'|' '$2 ~ /fpr_at_0\\.7/ {printf \"%.2f%%\\n\", $3*100}'",
+      "public_source": "https://github.com/SolomonSmith-dev/phishguard",
+      "evidence": "",
+      "on_site": [
+        {"file": "src/content/projects/phishguard.md", "regex": "(?i)(?:\\b(?:FPR|false[- ]positives?(?:\\s+rate)?)(?:\\s+(?:of|is)|:|=)?\\s*|(?<![\\d.,])(?=\\d+(?:\\.\\d+)?%\\s+(?:FPR|false[- ]positives?(?:\\s+rate)?)))(?<![\\d.,])(\\d+(?:\\.\\d+)?%)"},
+        {"file": "src/content/resume/resume.json", "regex": "(?i)(?:\\b(?:FPR|false[- ]positives?(?:\\s+rate)?)(?:\\s+(?:of|is)|:|=)?\\s*|(?<![\\d.,])(?=\\d+(?:\\.\\d+)?%\\s+(?:FPR|false[- ]positives?(?:\\s+rate)?)))(?<![\\d.,])(\\d+(?:\\.\\d+)?%)"},
+        {"file": "llms.txt", "regex": "(?i)(?:\\b(?:FPR|false[- ]positives?(?:\\s+rate)?)(?:\\s+(?:of|is)|:|=)?\\s*|(?<![\\d.,])(?=\\d+(?:\\.\\d+)?%\\s+(?:FPR|false[- ]positives?(?:\\s+rate)?)))(?<![\\d.,])(\\d+(?:\\.\\d+)?%)(?=[^\\n]*github\\.com/SolomonSmith-dev/phishguard(?![\\w-]))"}
+      ]
+    },
+    {
+      "id": "phishguard.has_https_gain",
+      "name": "PhishGuard",
+      "url": "/projects/phishguard/",
+      "value": "34.91%",
+      "label": "model gain still on has_https after the label and URL fixes (v0.1)",
+      "kind": "derived",
+      "repo": "phishguard",
+      "ref": "origin/main",
+      "rederive": "git show \"$CLAIM_REF\":reports/url_baseline_v0_1.txt | awk -F'|' '$2 ~ /has_https/ {gsub(/ /, \"\", $4); print $4}'",
+      "public_source": "https://github.com/SolomonSmith-dev/phishguard",
+      "evidence": "",
+      "on_site": [
+        {"file": "src/content/projects/phishguard.md", "regex": "`has_https`[^.\\n]{0,40}?(?<![\\d.])(\\d+(?:\\.\\d+)?%) of (?:the )?(?:model )?gain\\b"}
+      ]
+    },
+    {
+      "id": "phishguard.numeric_features",
+      "name": "PhishGuard",
+      "url": "/projects/phishguard/",
+      "value": "41",
+      "label": "numeric URL features in the served v0.2 model, beside the TLD",
+      "kind": "derived",
+      "repo": "phishguard",
+      "ref": "origin/main",
+      "rederive": "git show \"$CLAIM_REF\":MODEL_CARD.md | sed -nE 's/.*trains on ([0-9]+) numeric \\+ TLD.*/\\1/p'",
+      "public_source": "https://github.com/SolomonSmith-dev/phishguard",
+      "evidence": "",
+      "on_site": [
+        {"file": "src/content/projects/phishguard.md", "regex": "(?<![\\d.,])(\\d+) numeric (?:URL )?features\\b"}
+      ]
+    },
+    {
+      "id": "soc.harness_live",
+      "name": "SOC Triage AI",
+      "url": "/projects/soc-triage-ai/",
+      "value": "85 of 100",
+      "label": "harness cases passing in the recorded live run",
+      "kind": "derived",
+      "repo": "soc-triage-ai",
+      "ref": "origin/main",
+      "rederive": "git show \"$CLAIM_REF\":tests/harness/harness_results.json | python3 -c 'import json,sys; m=json.load(sys.stdin)[\"metrics\"]; r=[m[\"pass_rate_standard\"],m[\"pass_rate_adversarial\"]]; print(\"%d of %d\" % (sum(x[\"passed\"] for x in r), sum(x[\"n\"] for x in r)))'",
+      "public_source": "https://github.com/SolomonSmith-dev/soc-triage-ai",
+      "evidence": "",
+      "on_site": [
+        {"file": "src/content/projects/soc-triage-ai.md", "regex": "\\b(\\d+ (?:out )?of 100)\\b(?!(?: cases)?(?: are| were)? (?:hand-)?(?:reviewed|read))"}
+      ]
+    },
+    {
+      "id": "soc.harness_live_passed",
+      "name": "SOC Triage AI",
+      "url": "/projects/soc-triage-ai/",
+      "value": "85",
+      "label": "live harness passes, where a page gives the count without the total",
+      "kind": "derived",
+      "repo": "soc-triage-ai",
+      "ref": "origin/main",
+      "rederive": "git show \"$CLAIM_REF\":tests/harness/harness_results.json | python3 -c 'import json,sys; m=json.load(sys.stdin)[\"metrics\"]; r=[m[\"pass_rate_standard\"],m[\"pass_rate_adversarial\"]]; print(sum(x[\"passed\"] for x in r))'",
+      "public_source": "https://github.com/SolomonSmith-dev/soc-triage-ai",
+      "evidence": "",
+      "on_site": [
+        {"file": "src/content/resume/resume.json", "regex": "pass rate from \\d+(?: of \\d+)? to (\\d+(?: of \\d+)?)"}
+      ]
+    },
+    {
+      "id": "soc.tests",
+      "name": "SOC Triage AI",
+      "url": "/projects/soc-triage-ai/",
+      "value": "257",
+      "label": "pytest tests",
+      "kind": "derived",
+      "repo": "soc-triage-ai",
+      "ref": "origin/main",
+      "rederive": "git show \"$CLAIM_REF\":README.md | sed -nE 's/.*\\*\\*([0-9]+) pytest tests\\*\\*.*/\\1/p'",
+      "public_source": "https://github.com/SolomonSmith-dev/soc-triage-ai",
+      "evidence": "",
+      "on_site": [
+        {"file": "src/content/projects/soc-triage-ai.md", "regex": "(?i)(?<![\\d.,])(?<!\\d of )(\\d[\\d,]*)(?=(?:\\+|\\*\\*)?(?: of \\d[\\d,]*\\+?)?(?:[ -](?:passing|pytest|unit|automated|python))*[ -](?:tests?|passed|pass)\\b)"}
+      ]
+    },
+    {
+      "id": "soc.tests_offline",
+      "name": "SOC Triage AI",
+      "url": "/projects/soc-triage-ai/",
+      "value": "234",
+      "label": "pytest tests that run offline with no key",
+      "kind": "derived",
+      "repo": "soc-triage-ai",
+      "ref": "origin/main",
+      "rederive": "git show \"$CLAIM_REF\":README.md | sed -nE 's/^pytest .*# ([0-9]+) offline tests.*/\\1/p'",
+      "public_source": "https://github.com/SolomonSmith-dev/soc-triage-ai",
+      "evidence": "",
+      "on_site": [
+        {"file": "src/content/projects/soc-triage-ai.md", "regex": "(?<![\\d.,])(\\d[\\d,]*)(?:\\+|\\*\\*)?(?=(?: pytest)? offline\\b)"}
+      ]
     },
     {
       "id": "recursive_harness.unit_tests",

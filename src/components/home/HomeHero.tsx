@@ -1,6 +1,7 @@
-// The home page opening: the name and the role line, the proof points as one
-// paragraph, then the contact route and the resume. Left-aligned on the
-// reading measure; never centred.
+// The home page opening: the name, the role line and the core line, the facts,
+// then the contact route and the resume, then the proof points as one paragraph.
+// The buttons come before the paragraph so a phone shows them without scrolling.
+// Left-aligned on the reading measure; never centred.
 
 import * as stylex from '@stylexjs/stylex';
 import {Button} from '@astryxdesign/core/Button';
@@ -100,6 +101,11 @@ export function HomeHero({courtrulesUrl}: {courtrulesUrl?: string}) {
           <span {...stylex.props(styles.name)}>{hero.name}</span>{' '}
           <span {...stylex.props(styles.role)}>{hero.role}</span>
         </Heading>
+        <div {...stylex.props(styles.lede)}>
+          <Text type="body" as="p" display="block" textWrap="pretty">
+            {hero.line}
+          </Text>
+        </div>
         <ul role="list" {...stylex.props(styles.sub)} aria-label="At a glance">
           {hero.sub.map((item, i) => (
             <li key={item} {...stylex.props(styles.subItem)}>
@@ -116,6 +122,20 @@ export function HomeHero({courtrulesUrl}: {courtrulesUrl?: string}) {
         </ul>
       </div>
 
+      <div {...stylex.props(styles.actions)}>
+        <div {...stylex.props(styles.buttons)}>
+          <Button variant="primary" label="Email me" href={contactHref} />
+          <Button label="Download resume" href={site.resumePdf} />
+        </div>
+        <div {...stylex.props(styles.profiles)}>
+          <Link href={site.github} rel="noopener">
+            GitHub
+          </Link>
+          <Link href={site.linkedin} rel="noopener">
+            LinkedIn
+          </Link>
+        </div>
+      </div>
       <div {...stylex.props(styles.lede)}>
         <Text type="large" weight="normal" as="p" display="block">
           Founding Engineer building grounded, fail-closed legal AI at Recursa AI /{' '}
@@ -130,21 +150,6 @@ export function HomeHero({courtrulesUrl}: {courtrulesUrl?: string}) {
           . Before Computer Science, I spent 10+ years leading high-pressure kitchens, from dishwasher to Head Chef.
           Now I ship production AI systems directly with end users, under real-world constraints.
         </Text>
-      </div>
-
-      <div {...stylex.props(styles.actions)}>
-        <div {...stylex.props(styles.buttons)}>
-          <Button variant="primary" label="Email me" href={contactHref} />
-          <Button label="Download resume" href={site.resumePdf} />
-        </div>
-        <div {...stylex.props(styles.profiles)}>
-          <Link href={site.github} rel="noopener">
-            GitHub
-          </Link>
-          <Link href={site.linkedin} rel="noopener">
-            LinkedIn
-          </Link>
-        </div>
       </div>
       <Text type="supporting" color="secondary" as="p" display="block">
         {hero.availability}
