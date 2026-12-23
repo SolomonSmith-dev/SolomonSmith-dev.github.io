@@ -1,5 +1,54 @@
 [
   {
+    "week_start": "2026-12-07",
+    "week_end": "2026-12-13",
+    "repos": [
+      {
+        "name": "SolomonSmith-dev.github.io",
+        "url": "https://github.com/SolomonSmith-dev/SolomonSmith-dev.github.io",
+        "new": false,
+        "commits": 3,
+        "commit_messages": [],
+        "prs": [
+          {
+            "number": 52,
+            "title": "Add PostHog web analytics (pageviews and pageleaves)",
+            "url": "https://github.com/SolomonSmith-dev/SolomonSmith-dev.github.io/pull/52"
+          },
+          {
+            "number": 53,
+            "title": "Add Sentry: errors, tracing and logs",
+            "url": "https://github.com/SolomonSmith-dev/SolomonSmith-dev.github.io/pull/53"
+          }
+        ],
+        "releases": []
+      },
+      {
+        "name": "arda",
+        "url": "https://github.com/SolomonSmith-dev/arda",
+        "new": false,
+        "commits": 1,
+        "commit_messages": [],
+        "prs": [
+          {
+            "number": 160,
+            "title": "feat: Sentry errors, tracing and logs for the API",
+            "url": "https://github.com/SolomonSmith-dev/arda/pull/160"
+          }
+        ],
+        "releases": []
+      }
+    ],
+    "private": null,
+    "totals": {
+      "repos": 2,
+      "commits": 4,
+      "prs": 3,
+      "releases": 0,
+      "new_repos": 0
+    }
+  },
+  {
     "week_start": "2026-11-30",
     "week_end": "2026-12-06",
     "repos": [
