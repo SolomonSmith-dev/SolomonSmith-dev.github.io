@@ -123,6 +123,21 @@ describe('about page', () => {
     expect(headings).toEqual(['Before engineering', 'How I work', "What I'm looking for", 'Education']);
   });
 
+  it('keeps engineering work out of the kitchen section', () => {
+    const main = documentOf('/about/').querySelector('main')!;
+    const [before, how] = [...main.querySelectorAll('h2')];
+    // The Markdown blocks are siblings: the kitchen paragraph is the only one
+    // between the two headings, with no divider.
+    expect(before.nextElementSibling!.textContent).toContain('professional kitchens');
+    expect(before.nextElementSibling!.nextElementSibling).toBe(how);
+    // The two introductory paragraphs open "How I work", above its points.
+    const text = main.textContent!;
+    const order = ['How I work', 'I build LLM-backed features', "I'm a founding engineer", 'Measure first.'];
+    const positions = order.map((part) => text.indexOf(part));
+    expect(positions).not.toContain(-1);
+    expect(positions).toEqual([...positions].sort((a, b) => a - b));
+  });
+
   it('ends How I work with the values line, said once', () => {
     const main = documentOf('/about/').querySelector('main')!;
     const line = "I don't build weapons or mass surveillance.";
