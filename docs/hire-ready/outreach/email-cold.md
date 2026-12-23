@@ -11,7 +11,7 @@ I'm Solomon Smith, an AI/Backend engineer (CSUSB, Dec 2026) open to full-time ro
 
 Quick proof points from my work:
 - At Recursa AI / CourtRules I shipped a retrieval-grounded judge assistant that only renders a claim when the quote appears verbatim in the filed order (platform covers 1,653 judges).
-- ARDA, my LangGraph orchestrator, has 618 tests that pass offline with no API keys or network.
+- ARDA, my LangGraph orchestrator, has 600+ tests that pass offline with no API keys or network.
 - PhishGuard URL classifier: test AUC 0.9943.
 
 Portfolio: https://solomonsmith.dev  

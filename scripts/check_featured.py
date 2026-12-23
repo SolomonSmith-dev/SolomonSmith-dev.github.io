@@ -10,6 +10,9 @@ A row of either kind may also have `on_site`, a list of {"file", "regex"}. Each
 file is read under --site-root, and every match of the regex (one capture group)
 must equal `value`, with at least one match.
 
+A `value` such as "600+" is a floor: the command may print that number or more,
+and every match on a page must still read "600+".
+
 --public-only skips rows with no `public_source`, for a machine that can clone
 only the public repos.
 
@@ -109,6 +112,16 @@ def same(expected, actual):
         return a == b
 
 
+def holds(value, actual):
+    """True when the source's output supports value, which may be a floor."""
+    if not value.endswith("+"):
+        return same(value, actual)
+    try:
+        return float(_norm(actual)) >= float(_norm(value[:-1]))
+    except ValueError:
+        return False
+
+
 def check_on_site(row, site_root):
     """Return one problem string per page that disagrees with row['value']."""
     problems = []
@@ -193,7 +206,7 @@ def check_source(r, repo_root, timeout):
         res.update(status="error", detail="command printed nothing")
         return res
     res["actual"] = lines[-1].strip()
-    if same(r["value"], res["actual"]):
+    if holds(r["value"], res["actual"]):
         res["status"] = "verified"
     else:
         res["status"] = "drift"

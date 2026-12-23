@@ -60,7 +60,7 @@ Single-context: root `GLOSSARY.md` plus `docs/adr/`, created lazily. See `docs/a
 ## Active Projects (for portfolio accuracy, aligned to GitHub pin slate)
 
 1. **soc-triage-ai**: RAG-grounded SOC alert triage. Tagged `v1.0-codepath-final`. Streamlit UI, Loom walkthrough.
-2. **arda**: LangGraph orchestrator on native Anthropic tool_use, Redis executor, LlamaIndex RAG, MCP server. 618 of 631 tests pass offline, 13 skipped. Self-hosted on a Debian server.
+2. **arda**: LangGraph orchestrator on native Anthropic tool_use, Redis executor, LlamaIndex RAG, MCP server. 600+ tests pass offline. Self-hosted on a Debian server.
 3. **phishguard**: LightGBM URL classifier, test AUC 0.9943, 1.54% FPR on Tranco top-5000. PhiUSIIL leakage found and fixed; 35 test functions, 1 xfail. ONNX Runtime is the production serving path behind FastAPI (README: `POST /predict` runs `onnxruntime.InferenceSession`, max abs diff 8.9e-8 vs the native booster). The HTML and screenshot models are the scaffolded parts.
 4. **DocMind**: RAG document Q&A with prompt injection defense. 113 tests. Active.
 
@@ -94,6 +94,7 @@ Sauron Stack no longer has its own card; it is ARDA's deployment.
 `src/data/featured.json` holds re-runnable numbers; `python3 scripts/check_featured.py` re-derives each one (exit 0 verified/manual/skipped, 1 drift/error, 2 bad data file). The Astro home page does not render this file.
 
 - A row's `on_site` lists `{"file", "regex"}` pairs: every page that states the number. Each regex has one capture group; every match must equal the row's `value`, and there must be at least one. `--site-root` sets the folder the files are read from (default: this repo).
+- A `value` ending in `+` is a floor (`arda.tests_floor`, "600+"): the source count may be that number or more, and every match must read it as written. Exact ARDA test counts go only on the ARDA project page; say "600+ tests" everywhere else.
 - When you add a mention of a listed number to a page, check that a regex covers its wording. When you remove the last mention from a file, remove that file's entry.
 - `.github/workflows/number-check.yml` runs on each pull request, Mondays 16:20 UTC and by hand. It shallow-clones arda, phishguard and soc-triage-ai and runs `python3 scripts/check_featured.py --repo-root <folder> --public-only`, which skips rows with no `public_source`. A red run means a page or a source repo moved: change the `value` and the pages together.
 

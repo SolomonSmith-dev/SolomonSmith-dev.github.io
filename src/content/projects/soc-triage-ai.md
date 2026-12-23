@@ -21,7 +21,7 @@ result:
   value: "1.0"
   label: "refusal precision: none of 84 labelled real alerts refused wrongly"
 evidence:
-  - result: "181 pytest tests, 163 offline"
+  - result: "257 pytest tests, 234 offline"
     reproduce: "`pytest tests/unit packages/contracts/tests` needs no key; the rest also run in CI, the API tests against Postgres 16"
   - result: "100 harness cases, 60 standard and 40 adversarial"
     reproduce: "`python -m tests.harness.loader --validate`. 7 reviewed by me, 93 drafted by Claude and pending review"

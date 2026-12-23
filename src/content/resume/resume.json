@@ -99,7 +99,7 @@
           "notes": [],
           "bullets": [
             "Built a LangGraph orchestrator on native Anthropic tool_use with a Redis-backed executor, LlamaIndex RAG, and an MCP server behind 17 documented FastAPI routes.",
-            "Designed a mock LLM and embedder layer so 618 tests pass with no API keys or network; self-hosted on a Debian server."
+            "Designed a mock LLM and embedder layer so 600+ tests pass with no API keys or network; self-hosted on a Debian server."
           ]
         },
         {

@@ -241,6 +241,35 @@ class OnSiteTests(CheckFeaturedBase):
         self.assertIn("1 skipped", out)
 
 
+class FloorTests(CheckFeaturedBase):
+    """A value such as "3+" is a floor. The demo source count is 3."""
+
+    SITE = [{"file": "page.md", "regex": r"(\d+\+?) tests"}]
+    check_page = OnSiteTests.check_page
+
+    def floor(self, value, text):
+        return self.check_page(text, value=value, on_site=self.SITE)
+
+    def test_source_at_the_floor_is_verified(self):
+        self.assertEqual(self.floor("3+", "3+ tests")[0], 0)
+
+    def test_source_above_the_floor_is_verified(self):
+        self.assertEqual(self.floor("2+", "2+ tests")[0], 0)
+
+    def test_source_below_the_floor_is_drift(self):
+        code, out, _ = self.floor("4+", "4+ tests")
+        self.assertEqual(code, 1)
+        self.assertIn("site says 4+, command printed 3", out)
+
+    def test_page_must_state_the_floor_itself(self):
+        for i, stated in enumerate(("618", "3", "2+")):
+            with self.subTest(stated=stated):
+                self.setUp()
+                code, out, _ = self.floor("3+", "%s tests" % stated)
+                self.assertEqual(code, 1)
+                self.assertIn("page.md says %s" % stated, out)
+
+
 class JsonOutputTests(CheckFeaturedBase):
     def test_json_shape(self):
         manual = row(id="demo.manual", kind="manual", rederive="", repo="",
@@ -265,7 +294,7 @@ class RealDataSchemaTests(unittest.TestCase):
         data = json.loads((ROOT / "src" / "data" / "featured.json").read_text())
         rows = check_featured.validate(data)
         self.assertEqual([r["name"] for r in rows],
-                         ["CourtRules", "ARDA", "ARDA", "ARDA", "ARDA",
+                         ["CourtRules", "ARDA", "ARDA", "ARDA", "ARDA", "ARDA",
                           "PhishGuard", "PhishGuard", "PhishGuard", "PhishGuard",
                           "SOC Triage AI", "SOC Triage AI", "SOC Triage AI",
                           "SOC Triage AI", "Recursive harness"])
@@ -292,15 +321,19 @@ def in_context(row_id, path, sentence):
     if path == LLMS:
         repo = "phishguard" if row_id.startswith("phishguard.") else "arda"
         return "- %s Source: https://github.com/SolomonSmith-dev/%s" % (sentence, repo)
-    if path == RESUME and row_id == "arda.tests_passed":
+    if path == RESUME and row_id == "arda.tests_floor":
         return ('"title": "ARDA, multi-agent service",\n"%s"\n'
                 '"title": "SOC Triage AI, RAG alert triage",' % sentence)
     return sentence
 
 
 # (row id, file, sentence, the number the pattern must read)
-STALE = [("arda.tests_passed", f, text, "577")
-         for f in (ARDA, ABOUT, RESUME, LLMS) for text in TEST_WORDINGS]
+STALE = [("arda.tests_passed", ARDA, text, "577") for text in TEST_WORDINGS]
+# A floor pattern reads the "+" too, so "577+" is not mistaken for "577".
+STALE += [("arda.tests_floor", f, text, "577+" if "577+" in text else "577")
+          for f in (ABOUT, RESUME, LLMS) for text in TEST_WORDINGS]
+STALE += [("arda.tests_floor", f, "%s tests pass" % n, n)
+          for f in (ABOUT, RESUME, LLMS) for n in ("618", "631", "700+")]
 STALE += [("soc.tests", SOC, text.replace("577", "109"), "109")
           for text in TEST_WORDINGS]
 STALE += [
@@ -319,13 +352,16 @@ STALE += [("phishguard.tranco_fpr", f, text, "1.6%")
                        "false-positive rate of 1.6%", "false positive rate: 1.6%")]
 
 # (row id, file, sentence about something else)
-UNRELATED = [("arda.tests_passed", f, text)
-             for f in (ARDA, ABOUT, RESUME, LLMS)
+UNRELATED = [(row_id, f, text)
+             for row_id, f in (("arda.tests_passed", ARDA),
+                               ("arda.tests_floor", ABOUT),
+                               ("arda.tests_floor", RESUME),
+                               ("arda.tests_floor", LLMS))
              for text in ("0.9943 test AUC", "17 demo-mode safety tests",
                           "12 of 16 injections leak (mock)")]
 UNRELATED += [
-    ("arda.tests_passed", RESUME, '"title": "DocMind",\n"113 tests."'),
-    ("arda.tests_passed", RESUME,
+    ("arda.tests_floor", RESUME, '"title": "DocMind",\n"113 tests."'),
+    ("arda.tests_floor", RESUME,
      '"title": "SOC Triage AI, RAG alert triage",\n"181 pytest tests"'),
     ("soc.tests", SOC, "0.9943 test AUC"),
     ("soc.tests", SOC, "an 11-document corpus (109 chunks)"),
@@ -342,7 +378,7 @@ UNRELATED += [
 UNRELATED += [
     (row_id, LLMS, "- x; 524 tests, AUC 0.5, 2% FPR. Source: "
                    "https://github.com/SolomonSmith-dev/agentic-engineering-os")
-    for row_id in ("arda.tests_passed", "phishguard.test_auc",
+    for row_id in ("arda.tests_floor", "phishguard.test_auc",
                    "phishguard.tranco_fpr")]
 
 
@@ -382,6 +418,15 @@ class RealPatternTests(unittest.TestCase):
         for row_id, path, sentence in UNRELATED:
             with self.subTest(row=row_id, file=path, text=sentence):
                 self.assertEqual(self.found(row_id, path, sentence), [])
+
+    def test_the_floor_wording_is_read_with_its_plus(self):
+        for path, text in ((ABOUT, "ARDA's 600+ passing tests run"),
+                           (RESUME, "so 600+ tests pass"),
+                           (LLMS, "600+ tests pass offline")):
+            with self.subTest(file=path):
+                page = in_context("arda.tests_floor", path, text)
+                self.assertEqual(
+                    self.found("arda.tests_floor", path, page), ["600+"])
 
     def test_the_total_in_n_of_m_is_not_read_as_the_count(self):
         self.assertEqual(
