@@ -30,6 +30,20 @@ scripts/sync-resume.sh         # copy the canonical resume .md and .pdf from ~/P
 - `.github/workflows/site-check.yml` builds and runs every test on each pull request.
 - The way back to the old Jekyll site is written on issue #33.
 
+## Agent skills
+
+### Issue tracker
+
+Issues live in GitHub Issues for SolomonSmith-dev/SolomonSmith-dev.github.io (`gh` CLI). See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+Default five roles: needs-triage, needs-info, ready-for-agent, ready-for-human, wontfix. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context: root `GLOSSARY.md` plus `docs/adr/`, created lazily. See `docs/agents/domain.md`.
+
 ## Key Content Rules
 - **No em dashes anywhere** -- in frontmatter, body copy, descriptions, or commit messages. Use a colon, a period, or rewrite. Do not use `--` as a substitute.
 - No emojis on the rendered site unless explicitly requested.
