@@ -64,6 +64,22 @@
       ]
     },
     {
+      "id": "arda.allowlisted_commands",
+      "name": "ARDA",
+      "url": "/projects/arda/",
+      "value": "9",
+      "label": "commands on the executor's default allowlist",
+      "kind": "derived",
+      "repo": "arda",
+      "ref": "origin/main",
+      "rederive": "git show \"$CLAIM_REF\":core/shell_policy.py | sed -n '/^ALLOWED_COMMANDS/,/^)/p' | grep -cE '^ +\"'",
+      "public_source": "https://github.com/SolomonSmith-dev/arda",
+      "evidence": "",
+      "on_site": [
+        {"file": "src/content/projects/arda.md", "regex": "(?<![\\d.,])(\\d+) read-only commands\\b"}
+      ]
+    },
+    {
       "id": "phishguard.test_auc",
       "name": "PhishGuard",
       "url": "/projects/phishguard/",
@@ -98,6 +114,38 @@
         {"file": "src/content/projects/phishguard.md", "regex": "(?i)(?:\\b(?:FPR|false[- ]positives?(?:\\s+rate)?)(?:\\s+(?:of|is)|:|=)?\\s*|(?<![\\d.,])(?=\\d+(?:\\.\\d+)?%\\s+(?:FPR|false[- ]positives?(?:\\s+rate)?)))(?<![\\d.,])(\\d+(?:\\.\\d+)?%)"},
         {"file": "src/content/resume/resume.json", "regex": "(?i)(?:\\b(?:FPR|false[- ]positives?(?:\\s+rate)?)(?:\\s+(?:of|is)|:|=)?\\s*|(?<![\\d.,])(?=\\d+(?:\\.\\d+)?%\\s+(?:FPR|false[- ]positives?(?:\\s+rate)?)))(?<![\\d.,])(\\d+(?:\\.\\d+)?%)"},
         {"file": "llms.txt", "regex": "(?i)(?:\\b(?:FPR|false[- ]positives?(?:\\s+rate)?)(?:\\s+(?:of|is)|:|=)?\\s*|(?<![\\d.,])(?=\\d+(?:\\.\\d+)?%\\s+(?:FPR|false[- ]positives?(?:\\s+rate)?)))(?<![\\d.,])(\\d+(?:\\.\\d+)?%)(?=[^\\n]*github\\.com/SolomonSmith-dev/phishguard(?![\\w-]))"}
+      ]
+    },
+    {
+      "id": "phishguard.has_https_gain",
+      "name": "PhishGuard",
+      "url": "/projects/phishguard/",
+      "value": "34.91%",
+      "label": "model gain still on has_https after the label and URL fixes (v0.1)",
+      "kind": "derived",
+      "repo": "phishguard",
+      "ref": "origin/main",
+      "rederive": "git show \"$CLAIM_REF\":reports/url_baseline_v0_1.txt | awk -F'|' '$2 ~ /has_https/ {gsub(/ /, \"\", $4); print $4}'",
+      "public_source": "https://github.com/SolomonSmith-dev/phishguard",
+      "evidence": "",
+      "on_site": [
+        {"file": "src/content/projects/phishguard.md", "regex": "`has_https`[^.\\n]{0,40}?(?<![\\d.])(\\d+(?:\\.\\d+)?%) of (?:the )?(?:model )?gain\\b"}
+      ]
+    },
+    {
+      "id": "phishguard.numeric_features",
+      "name": "PhishGuard",
+      "url": "/projects/phishguard/",
+      "value": "41",
+      "label": "numeric URL features in the served v0.2 model, beside the TLD",
+      "kind": "derived",
+      "repo": "phishguard",
+      "ref": "origin/main",
+      "rederive": "git show \"$CLAIM_REF\":MODEL_CARD.md | sed -nE 's/.*trains on ([0-9]+) numeric \\+ TLD.*/\\1/p'",
+      "public_source": "https://github.com/SolomonSmith-dev/phishguard",
+      "evidence": "",
+      "on_site": [
+        {"file": "src/content/projects/phishguard.md", "regex": "(?<![\\d.,])(\\d+) numeric (?:URL )?features\\b"}
       ]
     },
     {

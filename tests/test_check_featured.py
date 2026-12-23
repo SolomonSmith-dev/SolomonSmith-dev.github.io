@@ -265,9 +265,10 @@ class RealDataSchemaTests(unittest.TestCase):
         data = json.loads((ROOT / "src" / "data" / "featured.json").read_text())
         rows = check_featured.validate(data)
         self.assertEqual([r["name"] for r in rows],
-                         ["CourtRules", "ARDA", "ARDA", "ARDA", "PhishGuard",
-                          "PhishGuard", "SOC Triage AI", "SOC Triage AI",
-                          "SOC Triage AI", "SOC Triage AI", "Recursive harness"])
+                         ["CourtRules", "ARDA", "ARDA", "ARDA", "ARDA",
+                          "PhishGuard", "PhishGuard", "PhishGuard", "PhishGuard",
+                          "SOC Triage AI", "SOC Triage AI", "SOC Triage AI",
+                          "SOC Triage AI", "Recursive harness"])
         for r in rows:
             if r["kind"] == "manual":
                 self.assertEqual(r["rederive"], "")
@@ -343,6 +344,21 @@ UNRELATED += [
                    "https://github.com/SolomonSmith-dev/agentic-engineering-os")
     for row_id in ("arda.tests_passed", "phishguard.test_auc",
                    "phishguard.tranco_fpr")]
+
+
+# The two PhishGuard errors the page once had, and an old shell-list size.
+STALE += [
+    ("phishguard.has_https_gain", PG,
+     "And even after those fixes, `has_https` carried 47.6% of model gain.", "47.6%"),
+    ("phishguard.numeric_features", PG,
+     "a probability from 47 numeric URL features plus the TLD", "47"),
+    ("arda.allowlisted_commands", ARDA, "a list of 8 read-only commands", "8"),
+]
+UNRELATED += [
+    ("phishguard.has_https_gain", PG,
+     "v0.2 drops `has_https`, and tests enforce a 50% single-feature cap."),
+    ("phishguard.has_https_gain", PG, "Top feature gain 27.16% (`subdomain_depth`)"),
+]
 
 
 class RealPatternTests(unittest.TestCase):
