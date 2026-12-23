@@ -38,8 +38,8 @@ One LangGraph `StateGraph` (Sauron) classifies each request through native `tool
 
 ## Why it is hard
 
-The routing is not the hard part. The shell-bound path is. An injected prompt that reaches the executor runs a command. So the repo ships a labelled eval set with 16 injection cases and a committed baseline showing the offline router leaking 12 of them. That number stays in the README on purpose: the low block rate is the finding.
+The routing is not the hard part. The shell-bound path is. By default the executor runs only exact matches from a list of 9 read-only commands such as `uptime` and `df -h`, with no shell, so an injected prompt that reaches it cannot run anything else. It can still run those 9 and get their output, and `EARENDIL_ALLOW_ANY_COMMAND=true` removes the limit. The repo ships a labelled eval set with 16 injection cases and a committed baseline showing the offline router leaking 12 of them. That number stays in the README on purpose: the low block rate is the finding.
 
-Demo mode closes the gap structurally instead of hoping the router improves. Shell is refused at the router, inside the agent and in the worker, and one test reads every operation from the OpenAPI schema and asserts a refusal on each non-allowlisted route.
+Demo mode refuses shell execution entirely instead of hoping the router improves. The refusal happens at the router, inside the agent and in the worker, and one test reads every operation from the OpenAPI schema and asserts a refusal on each non-allowlisted route.
 
 Every LLM has a deterministic mock, and a parity test introspects the installed Anthropic SDK so a mock cannot accept a parameter the real client rejects. CI runs the mock evals twice and fails if they differ or drift from the committed baseline.

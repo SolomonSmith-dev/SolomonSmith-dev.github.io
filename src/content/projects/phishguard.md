@@ -33,10 +33,10 @@ evidenceNotes: |
 
 ## What it does
 
-Hand it a URL and `POST /predict` returns a calibrated phishing probability from 47 numeric URL features plus the TLD. Predictions log to Postgres with credentials redacted. The HTML and screenshot models are scaffolded, not trained; the service answers on the URL alone today, and the README says so.
+Hand it a URL and `POST /predict` returns a calibrated phishing probability from 41 numeric URL features plus the TLD. Predictions log to Postgres with credentials redacted. The HTML and screenshot models are scaffolded, not trained; the service answers on the URL alone today, and the README says so.
 
 ## Why it is hard
 
-PhiUSIIL (about 235k URLs) hands a URL-only model an AUC above 0.99 on its own holdout. Three things made that number worthless, and hand-written smoke tests caught all three. Raw `label=1` meant legitimate, so obvious phishing URLs scored 0.0. Every legitimate URL was `https://www.` with no path, so the model was learning "has www, no path." And even after those fixes, `has_https` carried 47.6% of model gain.
+PhiUSIIL (about 235k URLs) hands a URL-only model an AUC above 0.99 on its own holdout. Three things made that number worthless, and hand-written smoke tests caught all three. Raw `label=1` meant legitimate, so obvious phishing URLs scored 0.0. Every legitimate URL was `https://www.` with no path, so the model was learning "has www, no path." And even after those fixes, `has_https` still carried 34.91% of model gain.
 
 The fixes are code and tests, not a footnote. Label polarity is normalized in the loader and locked by `tests/test_label_polarity.py`. URLs are canonicalized at train and serve time. v0.2 drops `has_https`, `has_http` and the length features, and `tests/test_no_leakage.py` enforces a 50% single-feature cap and an 80% top-3 cap. The leaky v0.1 model is kept as an xfail regression marker.
