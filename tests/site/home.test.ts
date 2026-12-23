@@ -80,6 +80,16 @@ describe('/', () => {
     expect(read(doc().querySelector('main h1'))).toBe('Solomon Smith Forward Deployed Engineer');
   });
 
+  it('puts the core line under the role, outside the heading', () => {
+    const hero = doc().querySelector('section[aria-labelledby="home-title"]')!;
+    const paragraphs = [...hero.querySelectorAll('p')].map(read);
+    // First paragraph of the opening, so it comes before the proof points.
+    expect(paragraphs[0]).toBe(
+      "In a kitchen, nothing leaves the pass until it's right. I build AI the same way: it quotes its source or it refuses.",
+    );
+    expect(hero.querySelector('h1')!.nextElementSibling?.textContent).toBe(paragraphs[0]);
+  });
+
   it('shows the proof points', () => {
     const text = read(doc().querySelector('main section'));
     expect(text).toContain('Founding Engineer building grounded, fail-closed legal AI at Recursa AI / CourtRules.');

@@ -102,6 +102,41 @@ describe('about page', () => {
     expect(text).not.toContain('AI/ML and backend engineering roles');
   });
 
+  it('opens on the core line as its one heading', () => {
+    expect(documentOf('/about/').querySelector('main h1')!.textContent).toBe(
+      "In a kitchen, nothing leaves the pass until it's right. I build AI the same way: it quotes its source or it refuses.",
+    );
+  });
+
+  it('still says who he is in the title, the description and the link preview', () => {
+    const doc = documentOf('/about/');
+    const content = (selector: string) => doc.querySelector(selector)!.getAttribute('content');
+    expect(doc.title).toBe('About: Solomon Smith');
+    expect(content('meta[property="og:title"]')).toBe(doc.title);
+    for (const selector of ['meta[name="description"]', 'meta[property="og:description"]']) {
+      expect(content(selector)).toContain('Solomon Smith, Forward Deployed Engineer');
+    }
+  });
+
+  it('puts the kitchen before how he works', () => {
+    const headings = [...documentOf('/about/').querySelectorAll('main h2')].map((h) => h.textContent);
+    expect(headings).toEqual(['Before engineering', 'How I work', "What I'm looking for", 'Education']);
+  });
+
+  it('ends How I work with the values line, said once', () => {
+    const main = documentOf('/about/').querySelector('main')!;
+    const line = "I don't build weapons or mass surveillance.";
+    const text = main.textContent!;
+    expect(text.split(line)).toHaveLength(2);
+    // After the last point of "How I work" and before the next heading.
+    expect(text.indexOf(line)).toBeGreaterThan(text.indexOf('understand my decisions without asking me.'));
+    expect(text.indexOf(line)).toBeLessThan(text.indexOf("What I'm looking for"));
+  });
+
+  it('still says the degree is expected', () => {
+    expect(documentOf('/about/').querySelector('main')!.textContent).toContain('Expected December 2026');
+  });
+
   it('shows the portrait with its alt text', () => {
     const img = documentOf('/about/').querySelector('main img')!;
     expect(img.getAttribute('alt')).toBe('Portrait of Solomon Smith');

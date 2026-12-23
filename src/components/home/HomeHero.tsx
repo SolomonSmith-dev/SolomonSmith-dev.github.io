@@ -100,6 +100,11 @@ export function HomeHero({courtrulesUrl}: {courtrulesUrl?: string}) {
           <span {...stylex.props(styles.name)}>{hero.name}</span>{' '}
           <span {...stylex.props(styles.role)}>{hero.role}</span>
         </Heading>
+        <div {...stylex.props(styles.lede)}>
+          <Text type="body" as="p" display="block" textWrap="pretty">
+            {hero.line}
+          </Text>
+        </div>
         <ul role="list" {...stylex.props(styles.sub)} aria-label="At a glance">
           {hero.sub.map((item, i) => (
             <li key={item} {...stylex.props(styles.subItem)}>

@@ -8,6 +8,7 @@ import {Text} from '@astryxdesign/core/Text';
 import {contactHref, site} from '../site';
 import {BogolanRule} from './BogolanRule';
 import {Entry} from './Entry';
+import {hero} from './home/homeContent';
 import {Actions, Page, Prose} from './Page';
 
 const styles = stylex.create({
@@ -30,7 +31,8 @@ export function AboutPage({body, portrait}: {body: string; portrait: string}) {
   return (
     <Page
       label="About"
-      heading="I build LLM systems that hold up in production."
+      heading={hero.line}
+      isLongHeading
       lede="Forward Deployed Engineer and Computer Science senior at Cal State San Bernardino, graduating December 2026."
     >
       <img
