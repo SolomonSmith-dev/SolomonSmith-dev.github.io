@@ -108,6 +108,11 @@ describe('about page', () => {
     );
   });
 
+  it('says the core line once', () => {
+    const main = documentOf('/about/').querySelector('main')!.textContent!;
+    expect(main.split("In a kitchen, nothing leaves the pass until it's right. I build AI the same way: it quotes its source or it refuses.")).toHaveLength(2);
+  });
+
   it('still says who he is in the title, the description and the link preview', () => {
     const doc = documentOf('/about/');
     const content = (selector: string) => doc.querySelector(selector)!.getAttribute('content');
@@ -143,9 +148,9 @@ describe('about page', () => {
     const line = "I don't build weapons or mass surveillance.";
     const text = main.textContent!;
     expect(text.split(line)).toHaveLength(2);
-    // After the last point of "How I work" and before the next heading.
-    expect(text.indexOf(line)).toBeGreaterThan(text.indexOf('understand my decisions without asking me.'));
-    expect(text.indexOf(line)).toBeLessThan(text.indexOf("What I'm looking for"));
+    // The last thing in "How I work": right before the next heading.
+    const next = [...main.querySelectorAll('h2')].find((h) => h.textContent === "What I'm looking for")!;
+    expect(next.previousElementSibling!.textContent).toBe(line);
   });
 
   it('still says the degree is expected', () => {

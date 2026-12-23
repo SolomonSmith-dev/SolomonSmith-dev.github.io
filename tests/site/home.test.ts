@@ -90,6 +90,20 @@ describe('/', () => {
     expect(hero.querySelector('h1')!.nextElementSibling?.textContent).toBe(paragraphs[0]);
   });
 
+  it('says the core line once', () => {
+    const main = doc().querySelector('main')!.textContent!;
+    expect(main.split("In a kitchen, nothing leaves the pass until it's right. I build AI the same way: it quotes its source or it refuses.")).toHaveLength(2);
+  });
+
+  it('puts the email and resume buttons before the proof paragraph, for the eye and the Tab key', () => {
+    const hero = doc().querySelector('section[aria-labelledby="home-title"]')!;
+    const proof = [...hero.querySelectorAll('p')].find((p) => read(p).startsWith('Founding Engineer'))!;
+    for (const href of ['mailto:', '/assets/resume/SolomonSmithResume.pdf']) {
+      const button = hero.querySelector(`a[href^="${href}"]`)!;
+      expect(button.compareDocumentPosition(proof) & 4, href).toBe(4);
+    }
+  });
+
   it('shows the proof points', () => {
     const text = read(doc().querySelector('main section'));
     expect(text).toContain('Founding Engineer building grounded, fail-closed legal AI at Recursa AI / CourtRules.');
