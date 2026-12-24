@@ -21,12 +21,13 @@ npm test                       # vitest: tests/site/ (build output tests need `n
 npm run parity -- --strict     # after a build: every live address and file is there, no repo file leaked
 npm run preview                # serve dist/ locally; stop with `npx astro preview stop`
 npm run theme                  # rebuild src/themes/a3sthetic after editing tokens.ts
-python3 -m unittest discover -s tests   # activity, featured check, resume generator
+python3 -m unittest discover -s tests   # activity, featured check, resume generator, Health check
 scripts/sync-resume.sh         # copy the canonical resume .md and .pdf from ~/Projects/swe-job-hunt/MATERIALS and regenerate src/content/resume/resume.json
 ```
 
 ## Deploy
-- `.github/workflows/deploy.yml` runs on every push to `main` (and on workflow_dispatch). It builds, runs the strict parity check, and deploys `dist/` to GitHub Pages. The Pages source must be "GitHub Actions".
+- `.github/workflows/deploy.yml` runs on every push to `main` (and on workflow_dispatch). It builds, runs the strict parity check, and deploys `dist/` to GitHub Pages. The Pages source must be "GitHub Actions". Then the Health check (`python3 docs/hire-ready/scripts/link_qa.py --health`) requests the Site's URLs and fails the run if one does not succeed.
+- `docs/runbook.md` is the Runbook: deploy, roll back, monitor, on-call.
 - `.github/workflows/site-check.yml` builds and runs every test on each pull request.
 - The way back to the old Jekyll site is written on issue #33.
 
@@ -70,7 +71,7 @@ Sauron Stack no longer has its own card; it is ARDA's deployment.
 - **Update resume PDF**: `scripts/sync-resume.sh` copies it to `assets/resume/SolomonSmithResume.pdf` (same filename and address).
 
 ## Weekly Activity
-- `.github/workflows/weekly-activity.yml` runs Monday 15:00 UTC (and on workflow_dispatch with an optional `week_start`). It runs `scripts/activity.py` and commits only `src/data/activity.json` and `src/data/activity_log.json` straight to `main` (standing approval for those bot commits only). A commit made with the workflow token starts no workflow, so it then starts `deploy.yml` itself with workflow_dispatch.
+- `.github/workflows/weekly-activity.yml` runs Monday 15:00 UTC (and on workflow_dispatch with an optional `week_start`). It runs `scripts/activity.py` and commits only `src/data/activity.json` and `src/data/activity_log.json` on a `weekly-activity/<YYYY-MM-DD>` branch (standing approval for those bot commits only), then opens a pull request into the branch the run started on (`main` for the Monday run). If the data did not change, it opens none. It does not push to `main` and does not start `deploy.yml`. Merging the pull request into `main` is a normal push: that starts the deploy and publishes the week.
 - Never hand-edit those two JSON files. Rerun the workflow for a week instead; it upserts by `week_start`.
 - Token: `ACTIVITY_TOKEN` secret (fine-grained PAT, read-only Metadata, Contents, Pull requests on all repos) adds private repos; without it the run is public only. Private repos are totals only unless listed in `.github/activity-config.json` `private_named`. The script refuses to write if an anonymized repo name appears as a listed repo or link.
 - Commits are counted on default branches, authored by SolomonSmith-dev. Forks are skipped.
@@ -85,7 +86,7 @@ Sauron Stack no longer has its own card; it is ARDA's deployment.
 - `.github/workflows/number-check.yml` runs on each pull request, Mondays 16:20 UTC and by hand. It shallow-clones arda, phishguard and soc-triage-ai and runs `python3 scripts/check_featured.py --repo-root <folder> --public-only`, which skips rows with no `public_source`. A red run means a page or a source repo moved: change the `value` and the pages together.
 
 ## Build Notes
-- HTTPS enforced. HSTS set by GitHub Pages once HTTPS enforcement is on.
+- HTTPS: the Pages setting `https_enforced` was false when last read. Live response headers were not checked. Only Solomon can turn enforcement on, in Settings > Pages.
 - Custom domain: `solomonsmith.dev`, set in Settings > Pages. If the domain lapses, remove it there, delete `CNAME`, and change `site` in `astro.config.mjs` and `url` in `src/site.ts` to `https://solomonsmith-dev.github.io`.
 - `docs/` holds plans and specs. It is not published.
 

@@ -17,7 +17,7 @@ Goal: make https://solomonsmith.dev convert hiring managers ASAP for full-time A
 
 ## Current gate
 
-**DI-01 Positioning** is `open`. No hero/about/outreach edits until it is locked.
+None is open. `plan/status.json` says the program is complete.
 
 ## Quick commands
 

@@ -1,12 +1,26 @@
 #!/usr/bin/env python3
-"""Check critical live portfolio URLs."""
+"""Check critical live portfolio URLs.
+
+    python3 docs/hire-ready/scripts/link_qa.py            # every URL; writes audit/link-qa.*
+    python3 docs/hire-ready/scripts/link_qa.py --health   # Health check; writes no file
+
+The Health check requests only the Site's own URLs. deploy.yml runs it after
+each publish. Exit 0 when every URL is good, 1 when one is not.
+"""
 
 from __future__ import annotations
 
 import json
+import sys
+import time
 import urllib.error
 import urllib.request
 from pathlib import Path
+
+SITE = "https://solomonsmith.dev/"
+# A new publish can take a moment to reach every edge server.
+HEALTH_ATTEMPTS = 3
+HEALTH_WAIT_SECONDS = 20
 
 URLS = [
     "https://solomonsmith.dev/",
@@ -37,12 +51,43 @@ def check(url: str) -> dict:
         with urllib.request.urlopen(req, timeout=20) as resp:
             return {"url": url, "status": resp.status, "final": resp.geturl(), "ok": 200 <= resp.status < 400}
     except urllib.error.HTTPError as e:
+        e.close()
         return {"url": url, "status": e.code, "final": url, "ok": False, "error": str(e)}
     except Exception as e:  # noqa: BLE001
         return {"url": url, "status": None, "final": url, "ok": False, "error": str(e)}
 
 
-def main() -> int:
+def check_site(url: str) -> dict:
+    """check(), but a page that ends on another host is not the Site."""
+    row = check(url)
+    if row["ok"] and not row["final"].startswith(SITE):
+        return {**row, "ok": False, "error": f"ended on {row['final']}"}
+    return row
+
+
+def health_check() -> int:
+    """Request every Site URL in URLS. Retry the ones that fail. Write no file."""
+    rows = {u: check_site(u) for u in URLS if u.startswith(SITE)}
+    for _ in range(HEALTH_ATTEMPTS - 1):
+        bad = [u for u, r in rows.items() if not r["ok"]]
+        if not bad:
+            break
+        time.sleep(HEALTH_WAIT_SECONDS)
+        rows.update({u: check_site(u) for u in bad})
+    for url, row in rows.items():
+        if row["ok"]:
+            print(f"ok {row['status']} {url}")
+        else:
+            print(f"FAIL {row['status']} {url}: {row.get('error')}")
+    return 0 if all(r["ok"] for r in rows.values()) else 1
+
+
+def main(argv: list[str]) -> int:
+    if argv == ["--health"]:
+        return health_check()
+    if argv:
+        print(f"Unknown arguments: {' '.join(argv)}", file=sys.stderr)
+        return 2
     rows = [check(u) for u in URLS]
     out = Path(__file__).resolve().parents[1] / "audit" / "link-qa.json"
     out.write_text(json.dumps({"results": rows}, indent=2) + "\n")
@@ -60,4 +105,4 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    raise SystemExit(main(sys.argv[1:]))

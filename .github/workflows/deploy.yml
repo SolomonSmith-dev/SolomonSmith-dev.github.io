@@ -5,9 +5,19 @@ name: Deploy
 # (solomonsmith.dev) is the one set in Settings > Pages; a custom workflow
 # ignores the CNAME file.
 #
-# Runs on every push to main. The weekly activity job starts it with
-# workflow_dispatch after it commits data, because a commit made with the
-# workflow token starts no workflow.
+# Runs on every push to main. The weekly activity job does not push to main and
+# does not start this workflow: when the data changed it opens a pull request, and
+# merging that into main is a normal push to main.
+#
+# Production is https://solomonsmith.dev. The fallback address is
+# https://solomonsmith-dev.github.io. After each publish the health job requests
+# the Site's URLs. How to deploy, roll back and monitor: docs/runbook.md.
+#
+# Environment variables, by name only. This workflow sets neither.
+#   ACTIVITY_TOKEN        optional secret, read by weekly-activity.yml for private
+#                         repo totals. Unset: the Actions token, public repos only.
+#   SITE_ANALYTICS_TOKEN  optional public Cloudflare Web Analytics token, read by
+#                         the build. Empty: Cloudflare analytics is off.
 
 on:
   push:
@@ -17,8 +27,9 @@ on:
 permissions:
   contents: read
 
-# One whole run at a time, build and deploy together, so runs deploy in the
-# order they started; a newer run waits instead of cancelling one in flight.
+# One whole run at a time, build and deploy together. A newer run waits instead
+# of cancelling one in flight. This does not guarantee that the newest commit is
+# the one left live: see issue #42.
 concurrency:
   group: pages
   cancel-in-progress: false
@@ -74,3 +85,20 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  # Fails when a Site URL does not succeed. It does not undo the publish.
+  health:
+    needs: deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Health check
+        run: python3 docs/hire-ready/scripts/link_qa.py --health
