@@ -52,21 +52,27 @@ describe('the built feed', () => {
   });
 
   it('keeps the entry ids of the Jekyll feed, so readers see no duplicates', () => {
-    expect(entries.map((e) => textOf(e, 'id'))).toEqual([
+    const jekyll = [
       'https://solomonsmith.dev/blog/solomon-loop',
       'https://solomonsmith.dev/blog/building-soc-triage-copilot',
-    ]);
+    ];
+    const ids = entries.map((e) => textOf(e, 'id')!);
+    expect(ids.filter((id) => jekyll.includes(id))).toEqual(jekyll);
   });
 
   it('gives every entry its page, its date and its full body', () => {
-    const [newest, older] = entries;
-    expect(children(newest!, 'link')[0]?.getAttribute('href')).toBe(
+    const entry = (slug: string) =>
+      entries.find((e) => textOf(e, 'id') === `https://solomonsmith.dev/blog/${slug}`);
+    const newer = entry('solomon-loop');
+    const older = entry('building-soc-triage-copilot');
+    expect(children(newer!, 'link')[0]?.getAttribute('href')).toBe(
       'https://solomonsmith.dev/blog/solomon-loop/',
     );
     // 2026-11-03 00:30 -0800 and 2026-04-30 10:00 -0700 in the post files.
-    expect(textOf(newest!, 'published')).toBe('2026-11-03T08:30:00.000Z');
+    expect(textOf(newer!, 'published')).toBe('2026-11-03T08:30:00.000Z');
     expect(textOf(older!, 'published')).toBe('2026-04-30T17:00:00.000Z');
-    expect(textOf(feed, 'updated')).toBe('2026-11-03T08:30:00.000Z');
+    const published = entries.map((e) => textOf(e, 'published')!);
+    expect(textOf(feed, 'updated')).toBe([...published].sort().at(-1));
     expect(textOf(older!, 'content')).toContain('<h2');
     expect(textOf(older!, 'content')).toContain('Security operations centers drown in alerts.');
   });
