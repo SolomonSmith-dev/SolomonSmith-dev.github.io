@@ -1,134 +1,53 @@
 {
-  "week_start": "2026-11-30",
-  "week_end": "2026-12-06",
+  "week_start": "2026-12-21",
+  "week_end": "2026-12-27",
   "repos": [
-    {
-      "name": "SolomonSmith-dev.github.io",
-      "url": "https://github.com/SolomonSmith-dev/SolomonSmith-dev.github.io",
-      "new": false,
-      "commits": 49,
-      "commit_messages": [
-        "Add PostHog web analytics for pageviews and pageleaves",
-        "Open a pull request for the weekly activity update",
-        "merge main into the secret-scan branch",
-        "merge the old ARDA count branch onto the Astro site",
-        "fix(arda): publish 608 offline tests on the Astro pages"
-      ],
-      "prs": [
-        {
-          "number": 19,
-          "title": "docs(claude): drop -- as an em dash substitute",
-          "url": "https://github.com/SolomonSmith-dev/SolomonSmith-dev.github.io/pull/19"
-        },
-        {
-          "number": 22,
-          "title": "fix(arda): test count 577 -> 608 on the published pages",
-          "url": "https://github.com/SolomonSmith-dev/SolomonSmith-dev.github.io/pull/22"
-        },
-        {
-          "number": 23,
-          "title": "chore(security): gitleaks secret-scan CI + hygiene",
-          "url": "https://github.com/SolomonSmith-dev/SolomonSmith-dev.github.io/pull/23"
-        },
-        {
-          "number": 34,
-          "title": "Astro skeleton: Astryx A3sthetic theme, site shell and PhishGuard page (#26)",
-          "url": "https://github.com/SolomonSmith-dev/SolomonSmith-dev.github.io/pull/34"
-        },
-        {
-          "number": 41,
-          "title": "Switch solomonsmith.dev to the Astro site (combined #35 to #40, deploy with Actions)",
-          "url": "https://github.com/SolomonSmith-dev/SolomonSmith-dev.github.io/pull/41"
-        },
-        {
-          "number": 43,
-          "title": "ci: open a pull request for weekly activity",
-          "url": "https://github.com/SolomonSmith-dev/SolomonSmith-dev.github.io/pull/43"
-        }
-      ],
-      "releases": []
-    },
-    {
-      "name": "DocMind",
-      "url": "https://github.com/SolomonSmith-dev/DocMind",
-      "new": false,
-      "commits": 3,
-      "commit_messages": [],
-      "prs": [
-        {
-          "number": 41,
-          "title": "Add a 20-question page-citation retrieval eval",
-          "url": "https://github.com/SolomonSmith-dev/DocMind/pull/41"
-        },
-        {
-          "number": 43,
-          "title": "chore: set up agent skills config (GitHub tracker, triage labels, domain docs)",
-          "url": "https://github.com/SolomonSmith-dev/DocMind/pull/43"
-        },
-        {
-          "number": 44,
-          "title": "docs: add glossary and first two ADRs",
-          "url": "https://github.com/SolomonSmith-dev/DocMind/pull/44"
-        }
-      ],
-      "releases": []
-    },
-    {
-      "name": "agentic-engineering-os",
-      "url": "https://github.com/SolomonSmith-dev/agentic-engineering-os",
-      "new": false,
-      "commits": 1,
-      "commit_messages": [],
-      "prs": [
-        {
-          "number": 66,
-          "title": "fix(security): never load canonical/ from the working directory",
-          "url": "https://github.com/SolomonSmith-dev/agentic-engineering-os/pull/66"
-        }
-      ],
-      "releases": []
-    },
     {
       "name": "arda",
       "url": "https://github.com/SolomonSmith-dev/arda",
       "new": false,
-      "commits": 1,
+      "commits": 8,
       "commit_messages": [],
       "prs": [
         {
-          "number": 131,
-          "title": "Gwaihir: fail closed when Telegram allowlist is empty",
-          "url": "https://github.com/SolomonSmith-dev/arda/pull/131"
-        }
-      ],
-      "releases": []
-    },
-    {
-      "name": "phishguard",
-      "url": "https://github.com/SolomonSmith-dev/phishguard",
-      "new": false,
-      "commits": 1,
-      "commit_messages": [],
-      "prs": [
+          "number": 127,
+          "title": "galadriel-redact: handler-level logging filter (Codex round G1)",
+          "url": "https://github.com/SolomonSmith-dev/arda/pull/127"
+        },
         {
-          "number": 36,
-          "title": "docs(readme): show measured AUC and FPR on the first screen",
-          "url": "https://github.com/SolomonSmith-dev/phishguard/pull/36"
-        }
-      ],
-      "releases": []
-    },
-    {
-      "name": "sentinel",
-      "url": "https://github.com/SolomonSmith-dev/sentinel",
-      "new": false,
-      "commits": 1,
-      "commit_messages": [],
-      "prs": [
+          "number": 132,
+          "title": "chore(deps): upgrade uv.lock, pin mcp<2",
+          "url": "https://github.com/SolomonSmith-dev/arda/pull/132"
+        },
         {
-          "number": 30,
-          "title": "ci: pin actions to commit SHAs and add monthly Dependabot",
-          "url": "https://github.com/SolomonSmith-dev/sentinel/pull/30"
+          "number": 133,
+          "title": "docs: genericize home-server details in public docs",
+          "url": "https://github.com/SolomonSmith-dev/arda/pull/133"
+        },
+        {
+          "number": 136,
+          "title": "docs: generic agent guide and re-measured test count",
+          "url": "https://github.com/SolomonSmith-dev/arda/pull/136"
+        },
+        {
+          "number": 137,
+          "title": "ci: gitleaks allowlist for the Anthropic beta header value",
+          "url": "https://github.com/SolomonSmith-dev/arda/pull/137"
+        },
+        {
+          "number": 140,
+          "title": "chore(security): gitleaks secret-scan CI + hygiene",
+          "url": "https://github.com/SolomonSmith-dev/arda/pull/140"
+        },
+        {
+          "number": 161,
+          "title": "docs: update test count to 618 and fix the setup command",
+          "url": "https://github.com/SolomonSmith-dev/arda/pull/161"
+        },
+        {
+          "number": 162,
+          "title": "docs: match the README to the shell allowlist and the current test count",
+          "url": "https://github.com/SolomonSmith-dev/arda/pull/162"
         }
       ],
       "releases": []
@@ -137,13 +56,258 @@
       "name": "soc-triage-ai",
       "url": "https://github.com/SolomonSmith-dev/soc-triage-ai",
       "new": false,
+      "commits": 7,
+      "commit_messages": [],
+      "prs": [
+        {
+          "number": 29,
+          "title": "Pre-public scrub: repo-relative paths in plan docs",
+          "url": "https://github.com/SolomonSmith-dev/soc-triage-ai/pull/29"
+        },
+        {
+          "number": 30,
+          "title": "docs: replace tool-specific agent notes with a generic AGENTS.md",
+          "url": "https://github.com/SolomonSmith-dev/soc-triage-ai/pull/30"
+        },
+        {
+          "number": 33,
+          "title": "chore(security): gitleaks secret-scan CI + hygiene",
+          "url": "https://github.com/SolomonSmith-dev/soc-triage-ai/pull/33"
+        },
+        {
+          "number": 48,
+          "title": "fix(deps): patch browserslist and the postcss copy that next pins",
+          "url": "https://github.com/SolomonSmith-dev/soc-triage-ai/pull/48"
+        },
+        {
+          "number": 49,
+          "title": "test: cover schema validation, JSON parsing, empty-alert refusal and live-run evaluation",
+          "url": "https://github.com/SolomonSmith-dev/soc-triage-ai/pull/49"
+        },
+        {
+          "number": 50,
+          "title": "docs: match the README and model card to the code and the December run",
+          "url": "https://github.com/SolomonSmith-dev/soc-triage-ai/pull/50"
+        },
+        {
+          "number": 51,
+          "title": "Security patches 2026-12-23",
+          "url": "https://github.com/SolomonSmith-dev/soc-triage-ai/pull/51"
+        }
+      ],
+      "releases": []
+    },
+    {
+      "name": "phishguard",
+      "url": "https://github.com/SolomonSmith-dev/phishguard",
+      "new": false,
+      "commits": 6,
+      "commit_messages": [],
+      "prs": [
+        {
+          "number": 24,
+          "title": "phishguard #6/#7: train-track multimodal status (no fake metrics) + detector demo capture tool",
+          "url": "https://github.com/SolomonSmith-dev/phishguard/pull/24"
+        },
+        {
+          "number": 28,
+          "title": "Pre-public scrub: remove personal email from v0.3 data plan",
+          "url": "https://github.com/SolomonSmith-dev/phishguard/pull/28"
+        },
+        {
+          "number": 29,
+          "title": "docs: replace tool-specific agent notes with a generic AGENTS.md",
+          "url": "https://github.com/SolomonSmith-dev/phishguard/pull/29"
+        },
+        {
+          "number": 31,
+          "title": "ci: SHA-pin checkout and setup-python",
+          "url": "https://github.com/SolomonSmith-dev/phishguard/pull/31"
+        },
+        {
+          "number": 32,
+          "title": "chore(security): gitleaks secret-scan CI + hygiene",
+          "url": "https://github.com/SolomonSmith-dev/phishguard/pull/32"
+        },
+        {
+          "number": 37,
+          "title": "docs: state the measured false positive rate in the model card",
+          "url": "https://github.com/SolomonSmith-dev/phishguard/pull/37"
+        }
+      ],
+      "releases": []
+    },
+    {
+      "name": "SolomonSmith-dev.github.io",
+      "url": "https://github.com/SolomonSmith-dev/SolomonSmith-dev.github.io",
+      "new": false,
+      "commits": 5,
+      "commit_messages": [],
+      "prs": [
+        {
+          "number": 21,
+          "title": "docs: replace tool-specific agent notes with a generic AGENTS.md",
+          "url": "https://github.com/SolomonSmith-dev/SolomonSmith-dev.github.io/pull/21"
+        },
+        {
+          "number": 44,
+          "title": "chore: set up agent skills config (GitHub tracker, triage labels, domain docs)",
+          "url": "https://github.com/SolomonSmith-dev/SolomonSmith-dev.github.io/pull/44"
+        },
+        {
+          "number": 45,
+          "title": "docs: add the portfolio glossary and the first two ADRs",
+          "url": "https://github.com/SolomonSmith-dev/SolomonSmith-dev.github.io/pull/45"
+        },
+        {
+          "number": 57,
+          "title": "Correct the public numbers and put the chef first",
+          "url": "https://github.com/SolomonSmith-dev/SolomonSmith-dev.github.io/pull/57"
+        },
+        {
+          "number": 58,
+          "title": "Check the live Site after each deploy and add the v1.0.0 docs",
+          "url": "https://github.com/SolomonSmith-dev/SolomonSmith-dev.github.io/pull/58"
+        }
+      ],
+      "releases": []
+    },
+    {
+      "name": "DocMind",
+      "url": "https://github.com/SolomonSmith-dev/DocMind",
+      "new": false,
+      "commits": 4,
+      "commit_messages": [],
+      "prs": [
+        {
+          "number": 40,
+          "title": "chore(security): gitleaks secret-scan CI + hygiene",
+          "url": "https://github.com/SolomonSmith-dev/DocMind/pull/40"
+        },
+        {
+          "number": 59,
+          "title": "feat(field): DocMind Field deployment for Harbor Ridge",
+          "url": "https://github.com/SolomonSmith-dev/DocMind/pull/59"
+        },
+        {
+          "number": 60,
+          "title": "feat(field): local demo of the field stack on one Mac",
+          "url": "https://github.com/SolomonSmith-dev/DocMind/pull/60"
+        },
+        {
+          "number": 64,
+          "title": "feat: sources vs cited pages, persistent documents and sessions, no env passwords (tickets 47, 48 rest, 53)",
+          "url": "https://github.com/SolomonSmith-dev/DocMind/pull/64"
+        }
+      ],
+      "releases": []
+    },
+    {
+      "name": "agentic-engineering-os",
+      "url": "https://github.com/SolomonSmith-dev/agentic-engineering-os",
+      "new": false,
+      "commits": 3,
+      "commit_messages": [],
+      "prs": [
+        {
+          "number": 58,
+          "title": "Add gitleaks pre-push hook (fails push on leaked secret)",
+          "url": "https://github.com/SolomonSmith-dev/agentic-engineering-os/pull/58"
+        },
+        {
+          "number": 61,
+          "title": "docs: replace tool-specific agent notes with a generic AGENTS.md",
+          "url": "https://github.com/SolomonSmith-dev/agentic-engineering-os/pull/61"
+        },
+        {
+          "number": 64,
+          "title": "ci: pin actions to commit SHAs and add monthly Dependabot",
+          "url": "https://github.com/SolomonSmith-dev/agentic-engineering-os/pull/64"
+        }
+      ],
+      "releases": []
+    },
+    {
+      "name": "sentinel",
+      "url": "https://github.com/SolomonSmith-dev/sentinel",
+      "new": false,
+      "commits": 3,
+      "commit_messages": [],
+      "prs": [
+        {
+          "number": 24,
+          "title": "docs: replace tool-specific agent notes with a generic AGENTS.md",
+          "url": "https://github.com/SolomonSmith-dev/sentinel/pull/24"
+        },
+        {
+          "number": 34,
+          "title": "Test hardening 2026-12-18",
+          "url": "https://github.com/SolomonSmith-dev/sentinel/pull/34"
+        },
+        {
+          "number": 44,
+          "title": "Move private deploy details out of tracked files",
+          "url": "https://github.com/SolomonSmith-dev/sentinel/pull/44"
+        }
+      ],
+      "releases": []
+    },
+    {
+      "name": "adversarial-search-csp",
+      "url": "https://github.com/SolomonSmith-dev/adversarial-search-csp",
+      "new": false,
       "commits": 1,
       "commit_messages": [],
       "prs": [
         {
-          "number": 34,
-          "title": "docs(harness): classify the 24 live-run failures",
-          "url": "https://github.com/SolomonSmith-dev/soc-triage-ai/pull/34"
+          "number": 5,
+          "title": "chore(security): gitleaks secret-scan CI + hygiene",
+          "url": "https://github.com/SolomonSmith-dev/adversarial-search-csp/pull/5"
+        }
+      ],
+      "releases": []
+    },
+    {
+      "name": "codenav",
+      "url": "https://github.com/SolomonSmith-dev/codenav",
+      "new": false,
+      "commits": 1,
+      "commit_messages": [],
+      "prs": [
+        {
+          "number": 33,
+          "title": "feat(builder): build a Flask Snapshot, with CI",
+          "url": "https://github.com/SolomonSmith-dev/codenav/pull/33"
+        }
+      ],
+      "releases": []
+    },
+    {
+      "name": "solomon-loop",
+      "url": "https://github.com/SolomonSmith-dev/solomon-loop",
+      "new": false,
+      "commits": 1,
+      "commit_messages": [],
+      "prs": [
+        {
+          "number": 8,
+          "title": "chore(security): gitleaks secret-scan CI + hygiene",
+          "url": "https://github.com/SolomonSmith-dev/solomon-loop/pull/8"
+        }
+      ],
+      "releases": []
+    },
+    {
+      "name": "SolomonSmith-dev",
+      "url": "https://github.com/SolomonSmith-dev/SolomonSmith-dev",
+      "new": false,
+      "commits": 1,
+      "commit_messages": [],
+      "prs": [
+        {
+          "number": 8,
+          "title": "docs: correct the ARDA and SOC Triage AI rows",
+          "url": "https://github.com/SolomonSmith-dev/SolomonSmith-dev/pull/8"
         }
       ],
       "releases": []
@@ -151,9 +315,9 @@
   ],
   "private": null,
   "totals": {
-    "repos": 7,
-    "commits": 57,
-    "prs": 14,
+    "repos": 11,
+    "commits": 40,
+    "prs": 40,
     "releases": 0,
     "new_repos": 0
   }
