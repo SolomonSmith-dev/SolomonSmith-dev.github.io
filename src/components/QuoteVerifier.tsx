@@ -141,6 +141,11 @@ export default function QuoteVerifier() {
   const ids = {source: `${id}-source`, quote: `${id}-quote`, policy: `${id}-policy`};
 
   const changed = () => show({state: 'pending', message: INPUT_CHANGED});
+  const check = (candidateSourceId: string, candidateQuote: string) => {
+    const verdict = verifyQuote(candidateSourceId, candidateQuote);
+    show(verdict);
+    window.posthog?.capture?.('demo-verify', {state: verdict.state});
+  };
 
   return (
     <Theme theme={a3stheticTheme} mode={mode}>
@@ -153,7 +158,7 @@ export default function QuoteVerifier() {
               onClick={() => {
                 setSourceId(SOURCE_ID);
                 setQuote(preset.quote);
-                show(verifyQuote(SOURCE_ID, preset.quote));
+                check(SOURCE_ID, preset.quote);
               }}
               {...stylex.props(styles.button)}
             >
@@ -200,7 +205,7 @@ export default function QuoteVerifier() {
         <div {...stylex.props(styles.row)}>
           <button
             type="button"
-            onClick={() => show(verifyQuote(sourceId, quote))}
+            onClick={() => check(sourceId, quote)}
             {...stylex.props(styles.button, styles.primary)}
           >
             Verify quote
