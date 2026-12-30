@@ -1,6 +1,6 @@
 # Solomon Smith
 
-> Forward Deployed Engineer for ML and AI systems. Founding Engineer at Recursa AI / CourtRules (Jul 2026 to present), building grounded, fail-closed legal AI. CS senior at CSU San Bernardino, graduating December 2026. Available January 2027. Based in Montclair, CA, open to relocation or remote.
+> AI & Backend Engineer for ML and AI systems. Founding Engineer at Recursa AI / CourtRules (Jul 2026 to present), building grounded, fail-closed legal AI. CS senior at CSU San Bernardino, graduating December 2026. Available January 2027. Based in Montclair, CA, open to relocation or remote.
 
 - Site: https://solomonsmith.dev
 - Email: solomonsmithdev@gmail.com

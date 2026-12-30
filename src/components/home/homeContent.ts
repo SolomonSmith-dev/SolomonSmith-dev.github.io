@@ -5,6 +5,7 @@
 // measured result come from the project content collection.
 
 import type {Project} from '../../content/schema';
+import {site} from '../../site';
 
 export type LeadProject = {slug: string; data: Project};
 
@@ -23,18 +24,22 @@ export function leadProjects(entries: ReadonlyArray<{id: string; data: Project}>
 
 export const hero = {
   name: 'Solomon Smith',
-  role: 'Forward Deployed Engineer',
-  sub: ['ML and AI systems', 'B.S. Computer Science, CSUSB (Dec 2026)', 'Available January 2027'],
-  availability: 'Based in Montclair, CA. Open to relocation or remote.',
+  role: site.role,
+  sub: [
+    'ML and AI systems',
+    'B.S. Computer Science, CSUSB (Dec 2026)',
+    'Available January 2027',
+    'Montclair, CA (Remote or Relocate)',
+  ],
 } as const;
 
 export const contact = {
-  heading: 'Hiring a Forward Deployed Engineer?',
-  body: "I'm available full-time from January 2027, based in Montclair, CA, and open to remote work or relocation. Email reaches me fastest.",
+  heading: `Hiring an ${site.role}?`,
+  body: 'Available full-time from January 2027. Email reaches me fastest.',
 } as const;
 
 export const homeMeta = {
-  title: 'Solomon Smith: Forward Deployed Engineer',
+  title: `Solomon Smith: ${site.role}`,
   description:
-    'Solomon Smith, Forward Deployed Engineer for ML and AI systems. Founding Engineer at Recursa AI / CourtRules, building grounded, fail-closed legal AI. B.S. Computer Science, CSU San Bernardino, December 2026. Available January 2027. Based in Montclair, CA, open to relocation or remote.',
+    'Solomon Smith, AI & Backend Engineer for ML and AI systems. Founding Engineer at Recursa AI / CourtRules, building legal AI that refuses rather than hallucinates. B.S. Computer Science, CSU San Bernardino, December 2026. Available January 2027. Based in Montclair, CA, open to relocation or remote.',
 } as const;

@@ -14,4 +14,4 @@ I spent more than ten years in professional kitchens and worked my way from dish
 
 ## What I'm looking for
 
-Full-time Forward Deployed Engineer and AI/ML engineering roles starting January 2027, especially retrieval-grounded LLM features, LLM evaluation, or AI platform work. I'm based in Montclair, CA, and open to remote work or relocation.
+Full-time AI & Backend Engineer and AI/ML engineering roles starting January 2027, especially retrieval-grounded LLM features, LLM evaluation, or AI platform work. I'm based in Montclair, CA, and open to remote work or relocation.

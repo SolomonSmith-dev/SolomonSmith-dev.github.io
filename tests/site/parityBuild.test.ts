@@ -35,12 +35,6 @@ describe('files at fixed addresses', () => {
     expect(readFileSync(join(dist, path)).equals(readFileSync(join(root, path)))).toBe(true);
   });
 
-  it('serves the latest activity week at /activity.json', () => {
-    expect(JSON.parse(read('activity.json'))).toEqual(
-      JSON.parse(readFileSync(join(root, 'src/data/activity.json'), 'utf8')),
-    );
-  });
-
   it('names only icons that exist in the web manifest', () => {
     const {icons} = JSON.parse(read('site.webmanifest')) as {icons: {src: string}[]};
     for (const {src} of icons) expect(existsSync(join(dist, src)), src).toBe(true);
@@ -104,7 +98,7 @@ describe('head data', () => {
     expect(person).toMatchObject({
       '@type': 'Person',
       '@id': `${ORIGIN}/#person`,
-      jobTitle: 'Forward Deployed Engineer',
+      jobTitle: 'AI & Backend Engineer',
       image: `${ORIGIN}/assets/images/headshot.jpg`,
       sameAs: ['https://github.com/SolomonSmith-dev', 'https://linkedin.com/in/solomonsmithdev'],
     });

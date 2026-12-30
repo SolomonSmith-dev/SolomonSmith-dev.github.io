@@ -3,7 +3,7 @@
 export const site = {
   title: 'Solomon Smith',
   url: 'https://solomonsmith.dev',
-  role: 'Forward Deployed Engineer',
+  role: 'AI & Backend Engineer',
   location: 'Montclair, CA',
   // Sentry browser DSN. Public: it ships in the bundle. Empty means off, and
   // PUBLIC_SENTRY_DSN replaces it for one build (src/lib/sentry.ts).
@@ -27,7 +27,6 @@ export const nav: ReadonlyArray<{label: string; href: string}> = [
   {label: 'Work', href: '/projects/'},
   {label: 'About', href: '/about/'},
   {label: 'Resume', href: '/resume/'},
-  {label: 'Writing', href: '/blog/'},
 ];
 
 export const contactHref = `mailto:${site.email}?subject=Opportunity%20for%20Solomon%20Smith`;

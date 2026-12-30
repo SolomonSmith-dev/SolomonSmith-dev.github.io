@@ -118,7 +118,7 @@ export function HomeHero({courtrulesUrl}: {courtrulesUrl?: string}) {
 
       <div {...stylex.props(styles.lede)}>
         <Text type="large" weight="normal" as="p" display="block">
-          Founding Engineer building grounded, fail-closed legal AI at Recursa AI /{' '}
+          Founding Engineer at Recursa AI /{' '}
           {courtrulesUrl ? (
             // Underlined: inside a paragraph, colour alone does not mark a link.
             <Link href={courtrulesUrl} rel="noopener" type="inherit" hasUnderline>
@@ -127,15 +127,16 @@ export function HomeHero({courtrulesUrl}: {courtrulesUrl?: string}) {
           ) : (
             'CourtRules'
           )}
-          . Before Computer Science, I spent 10+ years leading high-pressure kitchens, from dishwasher to Head Chef.
-          Now I ship production AI systems directly with end users, under real-world constraints.
+          , building legal AI that refuses rather than hallucinates. Before Computer Science, I spent 10+ years leading
+          high-pressure kitchens, from dishwasher to Head Chef. Now I ship production AI systems directly with end
+          users, under real-world constraints.
         </Text>
       </div>
 
       <div {...stylex.props(styles.actions)}>
         <div {...stylex.props(styles.buttons)}>
           <Button variant="primary" label="Email me" href={contactHref} />
-          <Button label="Download resume" href={site.resumePdf} />
+          <Button label="Resume (PDF)" href={site.resumePdf} />
         </div>
         <div {...stylex.props(styles.profiles)}>
           <Link href={site.github} rel="noopener">
@@ -146,9 +147,6 @@ export function HomeHero({courtrulesUrl}: {courtrulesUrl?: string}) {
           </Link>
         </div>
       </div>
-      <Text type="supporting" color="secondary" as="p" display="block">
-        {hero.availability}
-      </Text>
     </section>
   );
 }

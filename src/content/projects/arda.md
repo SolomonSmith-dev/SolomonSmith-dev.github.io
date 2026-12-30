@@ -4,6 +4,7 @@ heading: "A Claude orchestrator in front of a shell, with numbers on where the r
 lede: "A multi-agent service on one FastAPI surface: a LangGraph orchestrator on native Anthropic tool_use, a Redis-backed shell executor, LlamaIndex retrieval and an MCP server. The whole test suite runs with no API key."
 description: "ARDA by Solomon Smith: LangGraph multi-agent service on FastAPI with 608 offline tests, labelled prompt-injection evals and a demo mode that refuses shell execution structurally."
 order: 2
+tier: flagship
 status: "Deployed"
 live: true
 stack: [Python, FastAPI, LangGraph, LlamaIndex, Redis, MCP, Docker]

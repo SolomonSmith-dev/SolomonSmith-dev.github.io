@@ -19,7 +19,6 @@ const PAGES: Record<string, string> = {
   '/blog/building-soc-triage-copilot/': 'blog/building-soc-triage-copilot/index.html',
   '/blog/solomon-loop/': 'blog/solomon-loop/index.html',
   '/resume/': 'resume/index.html',
-  '/log/': 'log/index.html',
   // GitHub Pages serves 404.html for any unknown address.
   '/404.html': '404.html',
 };
@@ -87,19 +86,19 @@ describe('every plain page', () => {
   }
 
   it('marks the nav item for its own page as current', () => {
-    for (const [address, label] of [['/about/', 'About'], ['/resume/', 'Resume'], ['/blog/', 'Writing']]) {
+    for (const [address, label] of [['/about/', 'About'], ['/resume/', 'Resume']]) {
       const current = documentOf(address).querySelectorAll('[aria-current="page"]');
       expect(current.length, address).toBeGreaterThan(0);
       for (const el of current) expect(el.textContent).toContain(label);
     }
+    expect(documentOf('/about/').querySelector('footer a[href="/blog/"]')?.textContent).toContain('Writing');
   });
 });
 
 describe('about page', () => {
-  it('names Forward Deployed Engineer as the target role', () => {
+  it('names AI & Backend Engineer as the target role', () => {
     const text = documentOf('/about/').querySelector('main')!.textContent!;
-    expect(text).toContain('Full-time Forward Deployed Engineer and AI/ML engineering roles starting January 2027');
-    expect(text).not.toContain('AI/ML and backend engineering roles');
+    expect(text).toContain('Full-time AI & Backend Engineer and AI/ML engineering roles starting January 2027');
   });
 
   it('shows the portrait with its alt text', () => {
@@ -166,13 +165,13 @@ describe('resume page', () => {
     );
     const front = readFileSync(join(root, 'tests/fixtures/resume/before-page.md'), 'utf8').split('\n---\n')[0];
     const field = (name: string) => new RegExp(`^${name}: "(.*)"$`, 'm').exec(front)![1];
-    const buttons = ['Download PDF', 'Email me'];
+    const buttons = ['Resume (PDF)', 'Email me'];
+    const lede = field('lede').replace('AI/Backend Engineer.', 'AI & Backend Engineer.');
     const expected = [
       field('eyebrow'),
       field('heading'),
-      field('lede'),
+      lede,
       ...buttons,
-      ...resume.tagline,
       ...resume.contact.map((c) => c.text),
       ...resume.sections.flatMap((s) => [
         s.title,
@@ -201,35 +200,12 @@ describe('resume page', () => {
   });
 });
 
-describe('log page', () => {
-  type Week = {
-    week_start: string;
-    totals: {commits: number; repos: number};
-    repos: Array<{name: string}>;
-  };
-  const weeks: Week[] = JSON.parse(readFileSync(join(root, 'src/data/activity_log.json'), 'utf8'));
-
-  it('shows every week in the activity data, newest first, with its repos', () => {
-    const doc = documentOf('/log/');
-    const sections = [...doc.querySelectorAll('main section[aria-labelledby^="week-"]')];
-    expect(sections.map((s) => s.getAttribute('aria-labelledby'))).toEqual(
-      weeks.map((w) => `week-${w.week_start}`),
-    );
-    weeks.forEach((week, i) => {
-      const text = sections[i].textContent!;
-      if (week.totals.repos === 0) {
-        expect(text).toContain('No GitHub activity this week.');
-        return;
-      }
-      expect(text).toContain(`${week.totals.commits} commit`);
-      for (const repo of week.repos) expect(text).toContain(repo.name);
-    });
-  });
-
-  it('says where the counts come from', () => {
-    expect(documentOf('/log/').querySelector('main')!.textContent).toContain(
-      "Commits are counted on each repo's default branch. Private repos are shown as totals only.",
-    );
+describe('retired log address', () => {
+  it('redirects to /projects/ with noindex and canonical link', () => {
+    const html = read('log/index.html');
+    expect(html).toContain('http-equiv="refresh" content="0; url=/projects/"');
+    expect(html).toContain('rel="canonical" href="https://solomonsmith.dev/projects/"');
+    expect(html).toContain('<meta name="robots" content="noindex">');
   });
 });
 

@@ -53,5 +53,5 @@ jobs:
       - name: Site tests
         run: npm test
 
-      - name: Python tests (activity, featured check, resume)
+      - name: Python tests (featured check, resume)
         run: python -m unittest discover -s tests -v

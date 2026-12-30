@@ -4,14 +4,14 @@
 import {site} from '../site';
 
 export const siteDescription =
-  'Solomon Smith, Forward Deployed Engineer for ML and AI systems. Founding Engineer at Recursa AI / CourtRules, building grounded, fail-closed legal AI. Graduating December 2026, B.S. Computer Science, CSU San Bernardino. Available January 2027. Based in Montclair, CA, open to relocation or remote.';
+  'Solomon Smith, AI & Backend Engineer for ML and AI systems. Founding Engineer at Recursa AI / CourtRules, building grounded, fail-closed legal AI. Graduating December 2026, B.S. Computer Science, CSU San Bernardino. Available January 2027. Based in Montclair, CA, open to relocation or remote.';
 
 const personDescription =
-  'Forward Deployed Engineer for ML and AI systems. Founding Engineer at Recursa AI / CourtRules, building grounded, fail-closed legal AI. Ten years leading professional kitchens before Computer Science. Available January 2027.';
+  'AI & Backend Engineer for ML and AI systems. Founding Engineer at Recursa AI / CourtRules, building grounded, fail-closed legal AI. Ten years leading professional kitchens before Computer Science. Available January 2027.';
 
 export const socialImage = {
   path: '/assets/images/og-default.png',
-  alt: 'Solomon Smith. Forward Deployed Engineer. Available January 2027.',
+  alt: 'Solomon Smith. AI & Backend Engineer. Available January 2027.',
 };
 
 export const twitterHandle = '@solomonsmithdev';

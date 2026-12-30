@@ -33,7 +33,7 @@ const slug = (title: string) => title.toLowerCase().replace(/\s+/g, '-');
 function Downloads() {
   return (
     <Actions>
-      <Button variant="primary" label="Download PDF" href={site.resumePdf} />
+      <Button variant="primary" label="Resume (PDF)" href={site.resumePdf} />
       <Button label="Email me" href={contactHref} />
     </Actions>
   );
@@ -44,13 +44,10 @@ export function ResumePage({resume}: {resume: Resume}) {
     <Page
       label="Resume"
       heading="Solomon Smith"
-      lede="AI/Backend Engineer. LLM-backed features for products where a confident wrong answer costs more than no answer, and the tests that prove they refuse correctly."
+      lede={`${site.role}. LLM-backed features for products where a confident wrong answer costs more than no answer, and the tests that prove they refuse correctly.`}
     >
       <Downloads />
       <div {...stylex.props(styles.header)}>
-        <Text weight="medium" as="p" display="block">
-          {resume.tagline.join(' · ')}
-        </Text>
         <Text type="supporting" color="secondary" as="p" display="block">
           {resume.contact.map((item, i) => (
             <Fragment key={item.text}>

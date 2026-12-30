@@ -49,6 +49,7 @@ export const projectSchema = z
     lede: text,
     description: text,
     order: z.number().int().positive(),
+    tier: z.enum(['flagship', 'archive']).default('archive'),
     status: text,
     live: z.boolean().default(false),
     stack: z.array(text).min(1),

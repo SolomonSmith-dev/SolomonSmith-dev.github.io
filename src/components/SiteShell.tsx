@@ -155,7 +155,8 @@ export function SiteShell({currentPath, toggle, children}: Props) {
                 {label: 'Email', href: `mailto:${site.email}`},
                 {label: 'GitHub', href: site.github},
                 {label: 'LinkedIn', href: site.linkedin},
-                {label: 'Resume PDF', href: site.resumePdf},
+                {label: 'Resume (PDF)', href: site.resumePdf},
+                {label: 'Writing', href: '/blog/'},
                 {label: 'RSS', href: site.feed},
               ].map((l) => (
                 <li key={l.label} {...stylex.props(styles.footerLink)}>
