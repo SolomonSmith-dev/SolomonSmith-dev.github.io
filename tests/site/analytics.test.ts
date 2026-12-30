@@ -126,6 +126,30 @@ describe('with no token', () => {
     expect(runPostHog(files.get('index.html')!, '1')).toEqual({queued: undefined, library: undefined});
   });
 
+  it('captures resume PDF and mailto clicks via the delegated listener', () => {
+    const scripts = [...new JSDOM(files.get('index.html')!).window.document.querySelectorAll('head script')]
+      .map((script) => script.textContent ?? '')
+      .filter((code) => code.includes('posthog.init('));
+    expect(scripts).toHaveLength(1);
+    const {window} = new JSDOM(
+      '<head><script></script></head><body>' +
+        '<a id="pdf" href="/assets/resume/SolomonSmithResume.pdf">Resume</a>' +
+        '<a id="mail" href="mailto:solomonsmithdev@gmail.com">Email</a>' +
+        '<a id="nav" href="/projects/">Work</a>' +
+        '</body>',
+      {runScripts: 'outside-only'},
+    );
+    Object.defineProperty(window.navigator, 'doNotTrack', {value: null});
+    window.eval(scripts[0]!);
+    const captured: string[] = [];
+    (window as unknown as {posthog: {capture: (event: string) => void}}).posthog.capture = (event: string) =>
+      captured.push(event);
+    window.document.getElementById('pdf')!.dispatchEvent(new window.MouseEvent('click', {bubbles: true}));
+    window.document.getElementById('mail')!.dispatchEvent(new window.MouseEvent('click', {bubbles: true}));
+    window.document.getElementById('nav')!.dispatchEvent(new window.MouseEvent('click', {bubbles: true}));
+    expect(captured).toEqual(['resume-download', 'email-click']);
+  });
+
   it('has no Cloudflare script anywhere in the build', () => {
     for (const [path, text] of files) {
       expect(text, path).not.toContain('cloudflareinsights');
