@@ -15,7 +15,6 @@
     "/blog/solomon-loop/",
     "/about/",
     "/resume/",
-    "/log/",
     "/card/",
     "/404.html"
   ],
@@ -26,7 +25,6 @@
     "/site.webmanifest",
     "/feed.xml",
     "/sitemap.xml",
-    "/activity.json",
     "/assets/resume/SolomonSmithResume.pdf",
     "/assets/images/og-default.png",
     "/assets/images/favicon.svg",
@@ -38,6 +36,7 @@
     "/assets/img/projects/soc-triage-streamlit-ui.png"
   ],
   "redirects": {
+    "/log/": "/projects/",
     "/projects/ai/security/2026/04/30/building-soc-triage-copilot.html": "/blog/building-soc-triage-copilot/",
     "/2026/04/30/building-soc-triage-copilot.html": "/blog/building-soc-triage-copilot/"
   },

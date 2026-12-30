@@ -4,6 +4,7 @@ heading: "A phishing URL classifier I had to break before I could trust it."
 lede: "A LightGBM URL classifier served by FastAPI through ONNX Runtime. The public dataset's labels were upside down and every legitimate URL in it began with https://www. The model that ships is the one that still passes the leakage tests after those shortcuts were removed."
 description: "PhishGuard by Solomon Smith: LightGBM phishing URL classifier, test AUC 0.9943 and 1.54% false positives on Tranco top-5,000, with the PhiUSIIL dataset leakage found, fixed and locked by regression tests."
 order: 5
+tier: flagship
 status: "Active"
 stack: [Python, LightGBM, scikit-learn, ONNX Runtime, FastAPI, Docker, PostgreSQL]
 links:

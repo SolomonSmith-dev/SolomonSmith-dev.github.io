@@ -72,8 +72,34 @@ const styles = stylex.create({
     display: 'flex',
     flexWrap: 'wrap',
     alignItems: 'center',
-    columnGap: 'var(--spacing-6)',
+    columnGap: 'var(--spacing-4)',
     rowGap: 'var(--spacing-3)',
+  },
+  copyButton: {
+    outlineStyle: {default: 'none', ':focus-visible': 'var(--focus-outline-style)'},
+    outlineWidth: 'var(--focus-outline-width)',
+    outlineColor: 'var(--focus-outline-color)',
+    outlineOffset: 'var(--focus-outline-offset)',
+    minBlockSize: 'var(--size-element-md)',
+    paddingInline: 'var(--spacing-4)',
+    borderWidth: '1px',
+    borderStyle: 'solid',
+    borderColor: 'var(--color-border-emphasized)',
+    borderRadius: 'var(--radius-full)',
+    backgroundColor: {
+      default: 'transparent',
+      ':hover': 'var(--color-overlay-hover)',
+      ':active': 'var(--color-overlay-pressed)',
+    },
+    color: 'var(--color-text-primary)',
+    fontFamily: 'var(--font-family-body)',
+    fontSize: 'var(--font-size-sm)',
+    fontWeight: 500,
+    cursor: 'pointer',
+  },
+  copyStatus: {
+    fontSize: 'var(--font-size-sm)',
+    color: 'var(--color-text-secondary)',
   },
 });
 
@@ -128,8 +154,14 @@ export function Home({projects}: {projects: LeadProject[]}) {
         </Text>
         <div {...stylex.props(styles.contactActions)}>
           <Button variant="primary" label="Email me" href={contactHref} />
-          <Link href={`mailto:${site.email}`}>{site.email}</Link>
-          <Link href={site.resumePdf}>Download resume (PDF)</Link>
+          <button type="button" data-copy-email={site.email} {...stylex.props(styles.copyButton)}>
+            Copy email
+          </button>
+          <span data-copy-status="" role="status" aria-live="polite" {...stylex.props(styles.copyStatus)} />
+          <Text type="supporting" color="secondary">
+            {site.email}
+          </Text>
+          <Link href={site.resumePdf}>Resume (PDF)</Link>
         </div>
       </section>
     </div>

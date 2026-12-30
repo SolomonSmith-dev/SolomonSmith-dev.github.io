@@ -77,12 +77,14 @@ describe('/', () => {
   };
 
   it('opens on the name and the role line', () => {
-    expect(read(doc().querySelector('main h1'))).toBe('Solomon Smith Forward Deployed Engineer');
+    expect(read(doc().querySelector('main h1'))).toBe('Solomon Smith AI & Backend Engineer');
   });
 
   it('shows the proof points', () => {
     const text = read(doc().querySelector('main section'));
-    expect(text).toContain('Founding Engineer building grounded, fail-closed legal AI at Recursa AI / CourtRules.');
+    expect(text).toContain(
+      'Founding Engineer at Recursa AI / CourtRules, building legal AI that refuses rather than hallucinates.',
+    );
     expect(text).toContain('10+ years leading high-pressure kitchens, from dishwasher to Head Chef.');
   });
 
@@ -120,11 +122,51 @@ describe('/', () => {
     for (const ul of lists) expect(ul.getAttribute('role')).toBe('list');
   });
 
-  it('has a contact route and the resume link in the page body', () => {
+  it('has a contact route, copy email button and the resume link in the page body', () => {
     const main = doc().querySelector('main')!;
     const hrefs = [...main.querySelectorAll('a')].map((a) => a.getAttribute('href'));
     expect(hrefs.some((h) => h?.startsWith('mailto:solomonsmithdev@gmail.com'))).toBe(true);
     expect(hrefs).toContain('/assets/resume/SolomonSmithResume.pdf');
+    expect(main.querySelector('button[data-copy-email="solomonsmithdev@gmail.com"]')).not.toBeNull();
+    expect(main.textContent).toContain('solomonsmithdev@gmail.com');
+  });
+
+  it('copies the email and handles clipboard rejection via the inline script', async () => {
+    const html = readFileSync(file, 'utf8');
+    const scripts = [...new JSDOM(html).window.document.querySelectorAll('body script')]
+      .map((s) => s.textContent ?? '')
+      .filter((code) => code.includes('data-copy-email'));
+    expect(scripts).toHaveLength(1);
+    const {window} = new JSDOM(
+      '<div><button type="button" data-copy-email="solomonsmithdev@gmail.com">Copy email</button><span data-copy-status=""></span></div>',
+      {runScripts: 'outside-only'},
+    );
+    const copied: string[] = [];
+    const captured: string[] = [];
+    Object.defineProperty(window.navigator, 'clipboard', {
+      configurable: true,
+      value: {writeText: (text: string) => { copied.push(text); return Promise.resolve(); }},
+    });
+    (window as unknown as {posthog: {capture: (event: string) => void}}).posthog = {
+      capture: (event: string) => captured.push(event),
+    };
+    window.eval(scripts[0]!);
+    const btn = window.document.querySelector('button')!;
+    const status = window.document.querySelector('[data-copy-status]')!;
+    btn.dispatchEvent(new window.MouseEvent('click', {bubbles: true}));
+    await Promise.resolve();
+    expect(copied).toEqual(['solomonsmithdev@gmail.com']);
+    expect(status.textContent).toBe('Copied');
+    expect(captured).toEqual(['copy-email']);
+
+    Object.defineProperty(window.navigator, 'clipboard', {
+      configurable: true,
+      value: {writeText: () => Promise.reject(new Error('denied'))},
+    });
+    btn.dispatchEvent(new window.MouseEvent('click', {bubbles: true}));
+    await new Promise((r) => setTimeout(r, 0));
+    expect(status.textContent).toBe('Copy unavailable');
+    expect(captured).toEqual(['copy-email']);
   });
 
   it('ships one island (the theme toggle) and no other page JavaScript', () => {

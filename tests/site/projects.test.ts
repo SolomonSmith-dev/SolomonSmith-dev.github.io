@@ -37,14 +37,21 @@ const read = (el: Element | null) => (el?.textContent ?? '').replace(/\s+/g, ' '
 describe('/projects/', () => {
   const doc = () => page('projects');
 
-  it('lists all seven projects from the collection, in order', () => {
+  it('lists all seven projects from the collection, flagship first then archive', () => {
     const rows = [...doc().querySelectorAll('main ol > li')];
+    const ordered = [
+      ...projects.filter((p) => p.data.tier === 'flagship'),
+      ...projects.filter((p) => p.data.tier === 'archive'),
+    ];
     expect(projects).toHaveLength(7);
+    expect(projects.filter((p) => p.data.tier === 'flagship')).toHaveLength(5);
+    expect(projects.filter((p) => p.data.tier === 'archive')).toHaveLength(2);
     expect(rows).toHaveLength(7);
     rows.forEach((row, i) => {
-      const {slug, data} = projects[i];
-      expect(read(row.querySelector('h2'))).toBe(data.title);
-      expect(row.querySelector('h2 a')?.getAttribute('href')).toBe(`/projects/${slug}/`);
+      const {slug, data} = ordered[i];
+      const heading = row.querySelector('h2, h3');
+      expect(read(heading)).toBe(data.title);
+      expect(heading?.querySelector('a')?.getAttribute('href')).toBe(`/projects/${slug}/`);
       expect(read(row)).toContain(data.result.value);
       expect(read(row)).toContain(plain(data.result.label));
       expect(read(row)).toContain(data.heading);

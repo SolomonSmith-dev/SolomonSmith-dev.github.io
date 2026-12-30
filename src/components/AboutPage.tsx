@@ -31,7 +31,7 @@ export function AboutPage({body, portrait}: {body: string; portrait: string}) {
     <Page
       label="About"
       heading="I build LLM systems that hold up in production."
-      lede="Forward Deployed Engineer and Computer Science senior at Cal State San Bernardino, graduating December 2026."
+      lede="AI & Backend Engineer and Computer Science senior at Cal State San Bernardino, graduating December 2026."
     >
       <img
         src={portrait}

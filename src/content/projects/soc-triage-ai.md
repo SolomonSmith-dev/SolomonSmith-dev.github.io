@@ -4,6 +4,7 @@ heading: "Paste a security alert. Get severity, ATT&CK techniques and the eviden
 lede: "Retrieval-grounded alert triage over a threat-intel corpus, with Claude held to the retrieved context and a strict JSON schema. It never invents a triage."
 description: "SOC Triage AI by Solomon Smith: RAG-grounded SOC alert triage with MITRE ATT&CK mapping, a fail-closed refusal path and a 100-case harness replayed in CI."
 order: 3
+tier: flagship
 status: "Shipped v1.0"
 stack: [Python, Claude API, sentence-transformers, FastAPI, PostgreSQL, Streamlit]
 links:

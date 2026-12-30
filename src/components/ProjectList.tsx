@@ -85,6 +85,26 @@ const styles = stylex.create({
     alignItems: 'center',
     minBlockSize: 'var(--size-element-md)',
   },
+  archiveSection: {
+    display: 'flex',
+    flexDirection: 'column',
+    gap: 'var(--spacing-4)',
+    paddingBlockStart: 'var(--spacing-6)',
+  },
+  archiveRow: {
+    display: 'flex',
+    flexDirection: 'column',
+    gap: 'var(--spacing-2)',
+    paddingBlock: 'var(--spacing-4)',
+    maxInlineSize: 'var(--a3-measure)',
+  },
+  archiveHead: {
+    display: 'flex',
+    flexWrap: 'wrap',
+    alignItems: 'baseline',
+    columnGap: 'var(--spacing-3)',
+    rowGap: 'var(--spacing-1)',
+  },
 });
 
 function Row({slug, data}: ListedProject) {
@@ -142,7 +162,48 @@ function Row({slug, data}: ListedProject) {
   );
 }
 
+function ArchiveRow({slug, data}: ListedProject) {
+  const href = `/projects/${slug}/`;
+  const [primary] = data.links;
+  return (
+    <div {...stylex.props(styles.archiveRow)}>
+      <div {...stylex.props(styles.archiveHead)}>
+        <Heading level={3}>
+          <Link href={href} type="inherit" color="inherit">
+            {data.title}
+          </Link>
+        </Heading>
+        <Text type="supporting" color="secondary">
+          {data.status}
+        </Text>
+      </div>
+      <Text as="p" display="block">
+        {data.heading}
+      </Text>
+      <Text type="supporting" color="secondary" as="p" display="block">
+        {data.result.value} <Markdown display="inline">{data.result.label}</Markdown>
+      </Text>
+      <div {...stylex.props(styles.meta)}>
+        <span {...stylex.props(styles.metaItem)}>
+          <Link href={href} type="supporting" label={`Case study: ${data.title}`}>
+            Case study
+          </Link>
+        </span>
+        {primary ? (
+          <span {...stylex.props(styles.metaItem)}>
+            <Link href={primary.url} type="supporting" label={`${primary.label}: ${data.title}`} rel="noopener">
+              {primary.label}
+            </Link>
+          </span>
+        ) : null}
+      </div>
+    </div>
+  );
+}
+
 export function ProjectList({lede, projects}: {lede: string; projects: ListedProject[]}) {
+  const flagship = projects.filter((p) => p.data.tier === 'flagship');
+  const archive = projects.filter((p) => p.data.tier === 'archive');
   return (
     <div {...stylex.props(styles.page)}>
       <header {...stylex.props(styles.intro)}>
@@ -153,13 +214,28 @@ export function ProjectList({lede, projects}: {lede: string; projects: ListedPro
       </header>
       {/* Safari VoiceOver drops list semantics when list-style is none. */}
       <ol role="list" {...stylex.props(styles.list)}>
-        {projects.map((p) => (
+        {flagship.map((p) => (
           <li key={p.slug}>
             <BogolanRule />
             <Row {...p} />
           </li>
         ))}
       </ol>
+      {archive.length > 0 ? (
+        <section aria-labelledby="archive-title" {...stylex.props(styles.archiveSection)}>
+          <Heading level={2} id="archive-title">
+            Archive
+          </Heading>
+          <ol role="list" {...stylex.props(styles.list)}>
+            {archive.map((p) => (
+              <li key={p.slug}>
+                <BogolanRule />
+                <ArchiveRow {...p} />
+              </li>
+            ))}
+          </ol>
+        </section>
+      ) : null}
     </div>
   );
 }

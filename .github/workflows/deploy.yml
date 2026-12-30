@@ -5,9 +5,7 @@ name: Deploy
 # (solomonsmith.dev) is the one set in Settings > Pages; a custom workflow
 # ignores the CNAME file.
 #
-# Runs on every push to main. The weekly activity job starts it with
-# workflow_dispatch after it commits data, because a commit made with the
-# workflow token starts no workflow.
+# Runs on every push to main or via workflow_dispatch.
 
 on:
   push:

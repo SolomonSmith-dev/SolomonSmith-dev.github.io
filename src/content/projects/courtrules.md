@@ -4,6 +4,7 @@ heading: "Ask a judge's page a filing question. Get the judge's own words back, 
 lede: "The retrieval-grounded Q&A feature on CourtRules, a legal-data platform covering filing rules for 1,653 judges. I shipped it as the second engineer at Recursa AI."
 description: "CourtRules judge assistant by Solomon Smith: retrieval-grounded Q&A over filed court orders with a fail-closed citation verifier, built as founding engineer at Recursa AI."
 order: 1
+tier: flagship
 status: "Production"
 live: true
 stack: [TypeScript, Next.js, Supabase, PostgreSQL, NDJSON streaming]

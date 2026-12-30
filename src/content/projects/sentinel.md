@@ -4,6 +4,7 @@ heading: "A security monitor for my own LAN, built so no IP, MAC or payload leav
 lede: "A C++17 libpcap sensor and Suricata feed a Python shipper that runs detection rules and an isolation-forest anomaly score, then ships anonymized one-minute rollups to a Cloudflare Worker and D1 behind a private dashboard."
 description: "Sentinel by Solomon Smith: home-network security monitor with a C++ libpcap sensor, Suricata, isolation-forest anomaly scoring and a Cloudflare Workers + D1 dashboard. 119 vitest, 197 pytest, 4 ctest."
 order: 4
+tier: flagship
 status: "In production"
 live: true
 stack: [C++17, libpcap, Python, scikit-learn, Suricata, TypeScript, Hono, Cloudflare Workers, D1, React]
